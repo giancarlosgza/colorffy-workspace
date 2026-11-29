@@ -70,6 +70,10 @@ $indicator-max-items: 16;
         --_btn-padding-block: var(--cffy-space-6);
 
         @include m.btn-size('md');
+
+        & {
+          --_btn-icon-size: 1rem;
+        }
       }
     }
 
@@ -154,6 +158,8 @@ $indicator-max-items: 16;
 
         & {
           @include m.btn-size('lg');
+
+          --_btn-icon-size: 1rem;
         }
 
         & {
