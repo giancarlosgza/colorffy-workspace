@@ -776,6 +776,8 @@ const modal = ref<IDialogDisplay | null>(null)
 
 **Exposed:** `showDialog()`, `closeDialog()`
 
+**Footer:** buttons sit at the end at their natural width, in every mode. Put `me-auto` on a secondary or destructive button to move it to the start edge, or pass `custom-class="dialog-footer-fluid"` to make every footer button share the row equally (one button fills it)
+
 **Focus on open:** the browser focuses the first focusable element; put `autofocus` on a field component (`<UiInputText autofocus>`) and `showDialog()` focuses its control
 
 **Events:** `close` - emitted whenever the dialog closes: `closeDialog()`, an outside click, or Esc

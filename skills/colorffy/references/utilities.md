@@ -65,7 +65,7 @@ Colorffy uses a consistent spacing system with sizes: `px`, `0`–`10`, `auto` (
 
 ### Margin
 
-**Pattern:** `m{side}-{size}` where size is `px` (1px), `0` (0), `1` (0.25rem), `2` (0.5rem), `3` (1rem), `4` (1.5rem), `5` (3rem), `6` (4.5rem), `7` (6rem), `8` (7.5rem), `9` (9rem), `10` (12rem), or `auto`
+**Pattern:** `m{side}-{size}` where size is `px` (1px), `0` (0), `1` (0.25rem), `2` (0.5rem), `3` (1rem), `4` (1.5rem), `5` (3rem), `6` (4.5rem), `7` (6rem), `8` (7.5rem), `9` (9rem), `10` (12rem); `auto` exists for `m`, `mx`, `my`, `ms` and `me` only
 
 ```html
 <div class="m-3">All sides</div>

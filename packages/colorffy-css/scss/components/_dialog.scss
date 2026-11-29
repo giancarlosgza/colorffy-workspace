@@ -120,6 +120,15 @@
       }
     }
 
+    // Fluid footer
+    &.dialog-footer-fluid > .dialog-content > .dialog-footer > * {
+      flex: 1;
+
+      & > .btn {
+        width: 100%;
+      }
+    }
+
     // Modal
     &.dialog-modal {
       border-radius: var(--_dialog-radius);
@@ -219,16 +228,6 @@
       @supports not (transition-behavior: allow-discrete) {
         animation: opacity-in var(--cffy-duration-300) ease-in-out both;
         animation-timing-function: var(--_dialog-easing);
-      }
-
-      & .dialog-content {
-        & .dialog-footer {
-          :nth-child(1 of .btn) {
-            padding-inline: var(--cffy-space-16);
-            flex: 1;
-            order: 0;
-          }
-        }
       }
     }
 
