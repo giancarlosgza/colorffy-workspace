@@ -273,13 +273,13 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
         <UiCard variant="pane">
           <template #header>
             <p class="card-title">Profile</p>
-            <p class="caption text-muted mb-0">This is how teammates see you.</p>
+            <p class="subtitle-2 text-muted mb-0">This is how teammates see you.</p>
           </template>
           <template #body>
             <div class="row">
               <div class="col-12 col-md-4">
                 <p class="fw-700 mb-1">Personal details</p>
-                <p class="caption text-muted mb-3 mb-md-0">Used for @mentions and email.</p>
+                <p class="subtitle-2 text-muted mb-3 mb-md-0">Used for @mentions and email.</p>
               </div>
               <div class="col-12 col-md-8 d-grid grid-repeat-cols-1 grid-repeat-cols-sm-2 gap-inline-4">
                 <UiInputText id="profile-name" v-model="profile.name" label="Full name" required :error-messages="errors.name" />

@@ -265,7 +265,7 @@ onMounted(() => {
               <p class="card-title">
                 Usage this period
               </p>
-              <p class="caption text-muted mb-0">
+              <p class="subtitle-2 text-muted mb-0">
                 Sep 16 – Oct 15
               </p>
             </div>
@@ -315,7 +315,7 @@ onMounted(() => {
               <h2 id="plans-title" class="fs-lg fw-700 mb-1">
                 Plans
               </h2>
-              <p class="caption text-muted mb-0">
+              <p class="subtitle-2 text-muted mb-0">
                 Switch any time. Changes are prorated on your next invoice.
               </p>
             </div>

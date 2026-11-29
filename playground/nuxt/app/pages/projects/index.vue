@@ -360,7 +360,7 @@ onMounted(() => {
             <p class="subtitle-2 text-muted mb-3">
               {{ project.description }}
             </p>
-            <div class="d-flex justify-content-between caption mb-1">
+            <div class="d-flex justify-content-between subtitle-2 mb-1">
               <span class="text-muted">{{ project.tasksDone }} of {{ project.tasksTotal }} tasks</span>
               <span class="fw-600 tabular-numbers">{{ project.progress }}%</span>
             </div>
@@ -658,7 +658,7 @@ onMounted(() => {
                 <p class="subtitle-1 fw-700 mb-0">
                   {{ draft.name || 'Untitled project' }}
                 </p>
-                <p class="caption mb-0">
+                <p class="subtitle-2 mb-0">
                   {{ draft.description || 'No description yet' }}
                 </p>
               </div>

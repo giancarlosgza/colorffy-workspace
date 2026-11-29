@@ -568,7 +568,7 @@ watch(() => route.params.id, () => {
           <p class="subtitle-1 fw-700 mb-0">
             Shared files
           </p>
-          <span class="caption text-muted">{{ fileList.length }} files</span>
+          <span class="subtitle-2 text-muted">{{ fileList.length }} files</span>
         </div>
         <UiListGroup>
           <TransitionGroup name="list">

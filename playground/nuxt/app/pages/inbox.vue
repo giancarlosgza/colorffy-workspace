@@ -394,7 +394,7 @@ function enableDesktopNotifications() {
                   <p class="fw-700 mb-0">
                     {{ selectedActor.name }}
                   </p>
-                  <p class="caption text-muted mb-0">
+                  <p class="subtitle-2 text-muted mb-0">
                     {{ selectedActor.title }} · {{ selectedActor.lastActive }}
                   </p>
                 </div>
@@ -428,7 +428,7 @@ function enableDesktopNotifications() {
                       <p class="fw-700 mb-0 text-truncate">
                         {{ selectedProject.name }}
                       </p>
-                      <p class="caption text-muted mb-0">
+                      <p class="subtitle-2 text-muted mb-0">
                         {{ selectedProject.key }} · Due {{ selectedProject.dueDate }} · {{ selectedProject.tasksDone }}/{{ selectedProject.tasksTotal }} tasks
                       </p>
                     </div>

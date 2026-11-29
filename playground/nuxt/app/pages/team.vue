@@ -267,7 +267,7 @@ watch(() => [...inviteForm.emails], () => {
               <p class="fw-700 mb-0">
                 {{ seatsUsed }} of {{ workspace.seatsTotal }} seats used
               </p>
-              <p class="caption mb-0" :class="seatsLeft > 0 ? 'text-muted' : 'text-danger-emphasis'">
+              <p class="subtitle-2 mb-0" :class="seatsLeft > 0 ? 'text-muted' : 'text-danger-emphasis'">
                 {{ seatsLeftLabel }}
               </p>
             </div>

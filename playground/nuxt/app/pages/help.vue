@@ -281,7 +281,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
                     <p class="fw-700 fs-sm mb-2">
                       {{ article.title }}
                     </p>
-                    <p class="caption text-muted mb-0">
+                    <p class="subtitle-2 text-muted mb-0">
                       {{ article.excerpt }}
                     </p>
                   </template>

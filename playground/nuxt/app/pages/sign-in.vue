@@ -107,7 +107,7 @@ onBeforeUnmount(() => clearTimeout(timer))
           <UiAvatar initials="PN" color="accent" variant="filled" size="menu" />
           <span class="d-grid">
             <span class="fw-700 fs-xs">Priya Nair</span>
-            <span class="caption">Head of Product, Lumen Health</span>
+            <span class="subtitle-2">Head of Product, Lumen Health</span>
           </span>
         </figcaption>
       </figure>

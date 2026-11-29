@@ -66,32 +66,37 @@ onMounted(() => {
       </template>
 
       <template #body>
-        <UiSidebarLink :as="NuxtLink" to="/" text="Home" icon="&#xe88a;" tooltip-text="Home" />
-        <UiSidebarLink :as="NuxtLink" to="/inbox" text="Inbox" icon="&#xe156;" tooltip-text="Inbox">
-          <template #badge>
-            <UiBadge v-if="unreadCount" :text="String(unreadCount)" variant="primary" size="sm" pill />
-          </template>
-        </UiSidebarLink>
-        <UiSidebarLink :as="NuxtLink" to="/projects" text="Projects" icon="&#xe2c7;" tooltip-text="Projects" />
-        <UiSidebarLink :as="NuxtLink" to="/team" text="Team" icon="&#xe7ef;" tooltip-text="Team" />
+        <UiSidebarGroup>
+          <UiSidebarLink :as="NuxtLink" to="/" text="Home" icon="&#xe88a;" tooltip-text="Home" />
+          <UiSidebarLink :as="NuxtLink" to="/inbox" text="Inbox" icon="&#xe156;" tooltip-text="Inbox">
+            <template #badge>
+              <UiBadge v-if="unreadCount" :text="String(unreadCount)" variant="primary" size="sm" pill />
+            </template>
+          </UiSidebarLink>
+          <UiSidebarLink :as="NuxtLink" to="/projects" text="Projects" icon="&#xe2c7;" tooltip-text="Projects" />
+          <UiSidebarLink :as="NuxtLink" to="/team" text="Team" icon="&#xe7ef;" tooltip-text="Team" />
+        </UiSidebarGroup>
 
-        <UiSidebarText text="Favorites" />
-        <UiSidebarLink
-          v-for="project in projects.slice(0, 3)"
-          :key="project.id"
-          :as="NuxtLink"
-          :to="`/projects/${project.id}`"
-          :text="project.name"
-          :icon="project.icon"
-          :tooltip-text="project.name"
-        />
+        <UiSidebarGroup text="Favorites">
+          <UiSidebarLink
+            v-for="project in projects.slice(0, 3)"
+            :key="project.id"
+            :as="NuxtLink"
+            :to="`/projects/${project.id}`"
+            :text="project.name"
+            :icon="project.icon"
+            :tooltip-text="project.name"
+          />
+        </UiSidebarGroup>
 
         <UiSidebarGroup text="Workspace" icon="&#xe8b8;" collapsible :default-open="true">
           <UiSidebarLink :as="NuxtLink" to="/billing" text="Billing" icon="&#xe870;" tooltip-text="Billing" child />
           <UiSidebarLink :as="NuxtLink" to="/settings" text="Settings" icon="&#xe8b8;" tooltip-text="Settings" child />
         </UiSidebarGroup>
 
-        <UiSidebarLink :as="NuxtLink" to="/help" text="Help center" icon="&#xe887;" tooltip-text="Help center" />
+        <UiSidebarGroup>
+          <UiSidebarLink :as="NuxtLink" to="/help" text="Help center" icon="&#xe887;" tooltip-text="Help center" />
+        </UiSidebarGroup>
       </template>
 
       <template #footer>

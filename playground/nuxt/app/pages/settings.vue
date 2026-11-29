@@ -383,7 +383,7 @@ onBeforeUnmount(() => {
             <p class="card-title">
               Profile
             </p>
-            <p class="caption text-muted mb-0">
+            <p class="subtitle-2 text-muted mb-0">
               This is how teammates see you across {{ workspace.name }}.
             </p>
           </template>
@@ -394,7 +394,7 @@ onBeforeUnmount(() => {
                 <p class="fw-700 mb-1">
                   Photo
                 </p>
-                <p class="caption text-muted mb-3 mb-md-0">
+                <p class="subtitle-2 text-muted mb-3 mb-md-0">
                   JPG, PNG or WebP, at least 400 × 400 px. Up to 5 MB.
                 </p>
               </div>
@@ -428,7 +428,7 @@ onBeforeUnmount(() => {
                 <p class="fw-700 mb-1">
                   Personal details
                 </p>
-                <p class="caption text-muted mb-3 mb-md-0">
+                <p class="subtitle-2 text-muted mb-3 mb-md-0">
                   Used for @mentions, invites and email notifications.
                 </p>
               </div>
@@ -473,7 +473,7 @@ onBeforeUnmount(() => {
                 <p class="fw-700 mb-1">
                   About
                 </p>
-                <p class="caption text-muted mb-3 mb-md-0">
+                <p class="subtitle-2 text-muted mb-3 mb-md-0">
                   Shown on your profile card when someone hovers your name.
                 </p>
               </div>
@@ -547,7 +547,7 @@ onBeforeUnmount(() => {
                 <p class="card-title">
                   Theme presets
                 </p>
-                <p class="caption text-muted mb-0">
+                <p class="subtitle-2 text-muted mb-0">
                   Each preset pairs a brand color with a shape. Pick one, then fine-tune its color and corners below.
                 </p>
               </div>
@@ -580,7 +580,7 @@ onBeforeUnmount(() => {
                   </span>
                 </span>
                 <span class="d-block fw-700 fs-xs mt-3">{{ preset.name }}</span>
-                <span class="d-block caption text-muted">{{ preset.description }}</span>
+                <span class="d-block subtitle-2 text-muted">{{ preset.description }}</span>
               </label>
             </div>
           </template>
@@ -591,7 +591,7 @@ onBeforeUnmount(() => {
             <p class="card-title">
               Brand color
             </p>
-            <p class="caption text-muted mb-0">
+            <p class="subtitle-2 text-muted mb-0">
               Orbit tints buttons, links and highlights with this color. Text on top of it switches between light and dark by itself, so it stays readable whatever you pick.
             </p>
           </template>
@@ -649,7 +649,7 @@ onBeforeUnmount(() => {
                       <p class="fw-700 mb-1">
                         Sprint 14 starts Monday
                       </p>
-                      <p class="caption mb-0">
+                      <p class="subtitle-2 mb-0">
                         Planning is at 10:00 AM. Bring your estimates.
                       </p>
                     </div>
@@ -679,7 +679,7 @@ onBeforeUnmount(() => {
             <p class="card-title">
               Shape
             </p>
-            <p class="caption text-muted mb-0">
+            <p class="subtitle-2 text-muted mb-0">
               Sets the corners of panels, fields and buttons across Orbit. Badges and avatars keep their round shape.
             </p>
           </template>
@@ -726,7 +726,7 @@ onBeforeUnmount(() => {
             <p class="card-title">
               Density
             </p>
-            <p class="caption text-muted mb-0">
+            <p class="subtitle-2 text-muted mb-0">
               Sets the spacing and the height of fields and buttons across Orbit. Text keeps its size, and touch screens keep full-size controls.
             </p>
           </template>
@@ -741,7 +741,7 @@ onBeforeUnmount(() => {
             <p class="card-title">
               Interface
             </p>
-            <p class="caption text-muted mb-0">
+            <p class="subtitle-2 text-muted mb-0">
               Changes apply right away on this device.
             </p>
           </template>
@@ -752,7 +752,7 @@ onBeforeUnmount(() => {
                 <p class="fw-700 mb-1">
                   Theme
                 </p>
-                <p class="caption text-muted mb-3 mb-md-0">
+                <p class="subtitle-2 text-muted mb-3 mb-md-0">
                   Pick a theme or follow your operating system.
                 </p>
               </div>
@@ -768,7 +768,7 @@ onBeforeUnmount(() => {
                 <p class="fw-700 mb-1">
                   Component language
                 </p>
-                <p class="caption text-muted mb-3 mb-md-0">
+                <p class="subtitle-2 text-muted mb-3 mb-md-0">
                   Dates, field hints and button names in Colorffy components. Orbit's own text stays in English.
                 </p>
               </div>
@@ -822,7 +822,7 @@ onBeforeUnmount(() => {
                 <p class="fw-700 mb-1">
                   Reduce motion
                 </p>
-                <p class="caption text-muted mb-3 mb-md-0">
+                <p class="subtitle-2 text-muted mb-3 mb-md-0">
                   Turns off animated transitions between boards and pages.
                 </p>
               </div>
@@ -852,7 +852,7 @@ onBeforeUnmount(() => {
             <p class="card-title">
               Notify me about
             </p>
-            <p class="caption text-muted mb-0">
+            <p class="subtitle-2 text-muted mb-0">
               Slack messages go to you as direct messages from the Orbit app.
             </p>
           </template>
@@ -876,7 +876,7 @@ onBeforeUnmount(() => {
                       <p class="fw-700 fs-xs mb-0">
                         {{ event.label }}
                       </p>
-                      <p class="caption text-muted mb-0">
+                      <p class="subtitle-2 text-muted mb-0">
                         {{ event.description }}
                       </p>
                     </td>
@@ -902,7 +902,7 @@ onBeforeUnmount(() => {
             <p class="card-title">
               Quiet hours
             </p>
-            <p class="caption text-muted mb-0">
+            <p class="subtitle-2 text-muted mb-0">
               Pause push and Slack notifications after work. Email still arrives.
             </p>
           </template>
@@ -920,7 +920,7 @@ onBeforeUnmount(() => {
                 <p class="fw-700 mb-1">
                   Starts at {{ quietLabel }}
                 </p>
-                <p class="caption text-muted mb-3 mb-md-0">
+                <p class="subtitle-2 text-muted mb-3 mb-md-0">
                   Ends at 8:00 AM, Monday to Friday.
                 </p>
               </div>
@@ -969,7 +969,7 @@ onBeforeUnmount(() => {
                 <p class="card-title">
                   Two-factor authentication
                 </p>
-                <p class="caption text-muted mb-0">
+                <p class="subtitle-2 text-muted mb-0">
                   Ask for a code from your phone, on top of your password, when you sign in.
                 </p>
               </div>
@@ -1000,7 +1000,7 @@ onBeforeUnmount(() => {
                   <p class="fw-700 mb-1">
                     Two-factor authentication is on
                   </p>
-                  <p class="caption mb-0">
+                  <p class="subtitle-2 mb-0">
                     Orbit asks for a code from your authenticator app when you sign in on a new device.
                   </p>
                 </div>
@@ -1016,7 +1016,7 @@ onBeforeUnmount(() => {
                         <p class="fw-700 mb-0">
                           Install an authenticator app
                         </p>
-                        <p class="caption text-muted mb-0">
+                        <p class="subtitle-2 text-muted mb-0">
                           1Password, Authy and Google Authenticator all work.
                         </p>
                       </div>
@@ -1027,7 +1027,7 @@ onBeforeUnmount(() => {
                         <p class="fw-700 mb-0">
                           Scan the QR code
                         </p>
-                        <p class="caption text-muted mb-0">
+                        <p class="subtitle-2 text-muted mb-0">
                           Or type the setup key <span class="font-code">{{ setupKey }}</span> into the app.
                         </p>
                       </div>
@@ -1038,7 +1038,7 @@ onBeforeUnmount(() => {
                         <p class="fw-700 mb-0">
                           Enter the 6-digit code
                         </p>
-                        <p class="caption text-muted mb-0">
+                        <p class="subtitle-2 text-muted mb-0">
                           The app shows a new code every 30 seconds.
                         </p>
                       </div>
@@ -1083,7 +1083,7 @@ onBeforeUnmount(() => {
                 <p class="card-title">
                   Recovery codes
                 </p>
-                <p class="caption text-muted mb-0">
+                <p class="subtitle-2 text-muted mb-0">
                   Use one of these if you lose your phone. Each code works once.
                 </p>
               </div>
@@ -1122,7 +1122,7 @@ onBeforeUnmount(() => {
             <p class="card-title">
               Active sessions
             </p>
-            <p class="caption text-muted mb-0">
+            <p class="subtitle-2 text-muted mb-0">
               Devices signed in to your Orbit account in the last 30 days.
             </p>
           </template>
@@ -1180,7 +1180,7 @@ onBeforeUnmount(() => {
             <p class="card-title text-danger">
               Danger zone
             </p>
-            <p class="caption text-muted mb-0">
+            <p class="subtitle-2 text-muted mb-0">
               Only workspace owners can see this section.
             </p>
           </template>
