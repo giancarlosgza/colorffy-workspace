@@ -44,6 +44,8 @@ const inviteForm = reactive({ emails: [] as string[], projectIds: [] as string[]
 const inviteErrors = ref<string[]>([])
 const skillsSummary: LabelTemplate = ({ count }) => count === 1 ? '1 skill' : `${count} skills`
 const isSending = ref(false)
+const profileSheet = ref<InstanceType<typeof UiModal> | null>(null)
+const profileId = ref<string | null>(null)
 
 /** Composables */
 const { notify } = useNotify()
@@ -78,6 +80,12 @@ const emptyState = computed(() => {
     return { title: 'No guests yet', subtitle: 'Invite clients or contractors as guests to share single projects.' }
   return { title: 'No members', subtitle: 'Invite your team to start planning together.' }
 })
+const profileMember = computed(() => profileId.value ? findMember(profileId.value) ?? null : null)
+const profileProjects = computed(() => {
+  const id = profileId.value
+  return id ? projects.filter(project => project.ownerId === id || project.memberIds.includes(id)) : []
+})
+const profileTasks = computed(() => tasks.filter(task => task.assigneeId === profileId.value && task.status !== 'done'))
 const seatsUsed = computed(() => teamMembers.value.length)
 const seatsLeft = computed(() => workspace.seatsTotal - seatsUsed.value)
 const seatPercent = computed(() => Math.min(100, Math.round((seatsUsed.value / workspace.seatsTotal) * 100)))
@@ -203,6 +211,16 @@ async function refreshMembers(): Promise<void> {
   await wait(700)
   isRefreshing.value = false
   notify('Team up to date', 'Roles and activity are current.', 'info')
+}
+function openProfile(id: string): void {
+  profileId.value = id
+  profileSheet.value?.showDialog()
+}
+function removeFromProfile(): void {
+  const id = profileId.value
+  profileSheet.value?.closeDialog()
+  if (id)
+    askRemove(id)
 }
 function askRemove(id: string): void {
   memberToRemove.value = findMember(id) ?? null
@@ -452,19 +470,33 @@ watch(() => [...inviteForm.emails], () => {
               />
               <UiButton text="Revoke" variant="tonal" color="danger" size="sm" @click="revokeInvite(item.id)" />
             </div>
-            <UiButtonTooltip
-              v-else-if="item.role !== 'Owner'"
-              variant="text"
-              custom-class="text-neutral"
-              size="sm"
-              icon
-              :tooltip-text="`Remove ${item.name}`"
-              @click="askRemove(item.id)"
-            >
-              <template #icon>
-                <UiIconMaterial icon-code="&#xef66;" />
-              </template>
-            </UiButtonTooltip>
+            <div v-else class="d-flex justify-content-end gap-1">
+              <UiButtonTooltip
+                variant="text"
+                custom-class="text-neutral"
+                size="sm"
+                icon
+                :tooltip-text="`View ${item.name}`"
+                @click="openProfile(item.id)"
+              >
+                <template #icon>
+                  <UiIconMaterial icon-code="&#xe8f4;" />
+                </template>
+              </UiButtonTooltip>
+              <UiButtonTooltip
+                v-if="item.role !== 'Owner'"
+                variant="text"
+                custom-class="text-neutral"
+                size="sm"
+                icon
+                :tooltip-text="`Remove ${item.name}`"
+                @click="askRemove(item.id)"
+              >
+                <template #icon>
+                  <UiIconMaterial icon-code="&#xef66;" />
+                </template>
+              </UiButtonTooltip>
+            </div>
           </template>
         </UiDatatable>
       </template>
@@ -608,6 +640,149 @@ watch(() => [...inviteForm.emails], () => {
         >
           <template #icon>
             <UiIconMaterial icon-code="&#xe163;" />
+          </template>
+        </UiButton>
+      </template>
+    </UiModal>
+
+    <!-- Member profile -->
+    <UiModal ref="profileSheet" mode="side-sheet" size="md">
+      <template #header>
+        <p class="dialog-title">
+          Member profile
+        </p>
+        <UiButton variant="text" custom-class="text-neutral" size="sm" icon aria-label="Close" @click="profileSheet?.closeDialog()">
+          <template #icon>
+            <UiIconMaterial icon-code="&#xe5cd;" />
+          </template>
+        </UiButton>
+      </template>
+
+      <template #body>
+        <template v-if="profileMember">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <UiAvatar
+              :src="profileMember.avatar"
+              :initials="profileMember.avatar ? null : profileMember.initials"
+              :color="avatarColor(profileMember.color)"
+              :alt="profileMember.name"
+              :status="profileMember.lastActive === 'Online' ? 'online' : null"
+              variant="tonal"
+              size="menu"
+            />
+            <div>
+              <p class="subtitle-1 fw-700 mb-0">
+                {{ profileMember.name }}
+              </p>
+              <p class="subtitle-2 text-muted mb-1">
+                {{ profileMember.title || 'No title yet' }}
+              </p>
+              <UiBadge :text="profileMember.role" variant="tonal tonal-primary" size="sm" />
+            </div>
+          </div>
+
+          <dl class="row g-2 subtitle-2 mb-4">
+            <dt class="col-4 fw-500 text-muted">
+              Email
+            </dt>
+            <dd class="col-8 mb-0 text-truncate">
+              {{ profileMember.email }}
+            </dd>
+            <dt class="col-4 fw-500 text-muted">
+              Last active
+            </dt>
+            <dd class="col-8 mb-0" :class="{ 'text-success-emphasis fw-600': profileMember.lastActive === 'Online' }">
+              {{ profileMember.lastActive }}
+            </dd>
+          </dl>
+
+          <!-- Skills -->
+          <p class="fw-700 mb-2">
+            Skills
+          </p>
+          <UiBadgeGroup v-if="profileMember.skills.length" class="mb-4">
+            <UiBadge
+              v-for="skill in profileMember.skills"
+              :key="skill"
+              :text="skill"
+              :variant="`tonal tonal-${skillTone(skill)}`"
+              size="sm"
+            />
+          </UiBadgeGroup>
+          <p v-else class="subtitle-2 text-muted mb-4">
+            No skills added yet.
+          </p>
+
+          <!-- Projects -->
+          <p class="fw-700 mb-2">
+            Projects · {{ profileProjects.length }}
+          </p>
+          <UiListGroup v-if="profileProjects.length" class="mb-4">
+            <UiListItem
+              v-for="project in profileProjects"
+              :key="project.id"
+              :as="NuxtLink"
+              :to="`/projects/${project.id}`"
+              :title="project.name"
+              :text="project.ownerId === profileMember.id ? 'Owner' : `Due ${project.dueDate}`"
+              :icon="project.icon"
+              has-actions
+            >
+              <template #list-action>
+                <UiBadge :text="statusMeta[project.status].label" :variant="`tonal tonal-${statusMeta[project.status].color}`" size="sm" />
+              </template>
+            </UiListItem>
+          </UiListGroup>
+          <p v-else class="subtitle-2 text-muted mb-4">
+            Not on any project yet.
+          </p>
+
+          <!-- Open tasks -->
+          <p class="fw-700 mb-2">
+            Open tasks · {{ profileTasks.length }}
+          </p>
+          <UiListGroup v-if="profileTasks.length">
+            <UiListItem
+              v-for="task in profileTasks"
+              :key="task.id"
+              :title="task.title"
+              :text="`${projectById(task.projectId)?.name ?? 'No project'} · Due ${task.due}`"
+              has-actions
+            >
+              <template #list-action>
+                <UiBadge
+                  :text="task.overdue ? 'Overdue' : taskStatusMeta[task.status].label"
+                  :variant="`tonal tonal-${task.overdue ? 'danger' : taskStatusMeta[task.status].color}`"
+                  size="sm"
+                />
+              </template>
+            </UiListItem>
+          </UiListGroup>
+          <p v-else class="subtitle-2 text-muted mb-0">
+            Nothing assigned right now.
+          </p>
+        </template>
+      </template>
+
+      <template #footer>
+        <UiButton
+          v-if="profileMember && profileMember.role !== 'Owner'"
+          text="Remove"
+          variant="text"
+          color="danger"
+          class="me-auto"
+          @click="removeFromProfile"
+        />
+        <UiButton
+          v-if="profileMember"
+          as="a"
+          :href="`mailto:${profileMember.email}`"
+          text="Send email"
+          variant="filled"
+          color="primary"
+        >
+          <template #icon>
+            <UiIconMaterial icon-code="&#xe158;" />
           </template>
         </UiButton>
       </template>

@@ -141,7 +141,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 
 ## Collection index
 **Use for:** the top-level list of one record type (projects, customers, documents): search, filter, sort, grid or table view, create, rename, archive.
-**Regions:** header → UiHeaderContent + UiButtonGroup, toolbar → UiInputSearch + UiInputSelect (sort) + UiSegmentedControls (grid/list), filters → UiChipGroup (single) + UiChip toggle, loading → UiGridSkeleton / UiDatatable `is-loading`, no results → UiCard pane + UiEmpty, grid → link UiCard + UiBadge + UiProgressBar + UiAvatarGroup, list → UiDatatable + UiButtonMenu (UiButtonMenuSubmenu), create → UiModal + UiStepper, rename → UiModal sm, archive → UiConfirmModal.
+**Regions:** header → UiHeaderContent + UiButtonGroup, toolbar → UiInputSearch + UiInputSelect (sort) + UiSegmentedControls (grid/list), filters → UiChipGroup (single) + UiChip toggle, loading → UiGridSkeleton / UiDatatable `is-loading`, no results → UiCard pane + UiEmpty, grid → link UiCard + UiBadge + UiProgressBar + UiAvatarGroup, list → UiDatatable + UiButtonMenu (UiButtonMenuSubmenu), create → UiModal + UiStepper, rename → UiModal sm, archive → UiConfirmModal, preview → UiModal `mode="side-sheet"` + UiListGroup.
 
 ```vue
 <template>
@@ -198,6 +198,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 - Segmented tabs set `panelId`; the results wrapper is `role="tabpanel"` with `aria-labelledby="tab-<view>"`.
 - Create wizard: `UiModal size="md" :close-on-click-outside="false"`, `UiStepper linear v-model:active-step`, validate in Next (show required errors only after the first attempt via a `showErrors` flag), first field `autofocus`, Back/Cancel `text` + Next/Create `filled primary` with `:loading`. Open it from `?new=1` and strip the query with `router.replace`.
 - Archive via `UiConfirmModal variant="danger"` with `:is-loading`; it stays open on `confirm` until you call `closeDialog()`. Confirm completed actions with the shell's toast.
+- Preview one record without leaving the list: `UiModal mode="side-sheet"` opened from an eye icon `UiButtonTooltip` in the actions cell. Keep only the open id in a ref (`profileId`) and derive the record and its related items in computeds. Body top to bottom: identity (UiAvatar `size="menu"` + `subtitle-1 fw-700` name + `subtitle-2 text-muted` title + role UiBadge), properties as a `<dl class="row g-2 subtitle-2">`, then each related list under a `fw-700` label with its count (UiListGroup of link UiListItems with a status UiBadge in `#list-action`), or a `subtitle-2 text-muted` line when empty. Footer: filled primary last; a destructive `text` button with `class="me-auto"` at the start that closes the sheet before opening the row's UiConfirmModal. Records that need tabs, files or history link to the detail page instead.
 
 ## Detail page
 **Use for:** one record reached by id (`pages/<collection>/[id].vue`) with a summary, related items, files and history in tabs.
