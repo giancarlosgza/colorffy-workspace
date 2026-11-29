@@ -91,10 +91,8 @@
         margin-block: var(--_dialog-spacing);
         color: var(--_dialog-color);
 
-        & p {
-          :not(.alert, .badge) {
-            color: var(--_dialog-color);
-          }
+        & > p:not(.alert, .badge) {
+          color: var(--_dialog-color);
         }
 
         &:is(:empty) {
@@ -267,7 +265,7 @@
       width: clamp(var(--cffy-container-2xs), 90vw, var(--cffy-container-md));
       height: fit-content;
 
-      & .dialog-content {
+      & > .dialog-content {
         height: auto;
         min-height: auto;
       }
@@ -294,8 +292,8 @@
 
     // Headless
     &.dialog-headless {
-      .dialog-content {
-        .dialog-header {
+      > .dialog-content {
+        > .dialog-header {
           text-align: start;
           justify-content: flex-start;
           width: 100%;
@@ -364,7 +362,7 @@
       &:is(.dialog-sm) {
         height: fit-content;
 
-        & .dialog-content {
+        & > .dialog-content {
           max-height: 75dvh;
         }
       }

@@ -56,7 +56,7 @@
     list-style: none;
     background: transparent;
 
-    & .list-group-item {
+    & > .list-group-item {
       --_list-state: 0%;
 
       display: flex;
@@ -83,7 +83,7 @@
       }
 
       // Item
-      & .list-item {
+      & > .list-item {
         --_list-item-gap: var(--cffy-list-item-gap, var(--cffy-space-14));
         --_list-item-padding: var(--cffy-list-item-padding, var(--cffy-space-8));
         --_list-icon-padding: var(--cffy-list-icon-padding, calc(var(--cffy-space-20) / 2));
@@ -154,7 +154,7 @@
         z-index: 2;
         border-width: var(--cffy-border-width-md);
 
-        :where(.list-item-icon-wrapper i) {
+        > .list-item > :where(.list-item-icon-wrapper) > i {
           font-variation-settings: var(--cffy-iw-bold);
         }
       }
@@ -169,7 +169,7 @@
 
         cursor: not-allowed;
 
-        & .list-item:is(a) {
+        & > .list-item:is(a) {
           cursor: not-allowed;
           pointer-events: none;
         }
@@ -186,7 +186,7 @@
         }
       }
 
-      & .list-item-actions {
+      & > .list-item-actions {
         display: flex;
         flex-shrink: 0;
         align-items: center;
@@ -195,8 +195,8 @@
       }
     }
 
-    &:not(:has(.list-group-item:nth-child(2))) {
-      .list-group-item:nth-child(1) {
+    &:not(:has(> .list-group-item:nth-child(2))) {
+      > .list-group-item:nth-child(1) {
         --_list-item-radius: var(--cffy-list-item-radius, min(var(--cffy-radius-md), var(--cffy-shape-container)));
       }
     }
@@ -205,8 +205,8 @@
     // LIST GROUP SIZES (SM, MD)
     // ==========================================================================
     &.list-group-sm {
-      .list-group-item {
-        & .list-item {
+      > .list-group-item {
+        & > .list-item {
           --_list-item-gap: var(--cffy-space-6);
           --_list-item-padding: var(--cffy-space-4);
           --_list-icon-padding: var(--cffy-space-6);
@@ -217,8 +217,8 @@
     }
 
     &.list-group-md {
-      .list-group-item {
-        & .list-item {
+      > .list-group-item {
+        & > .list-item {
           --_list-item-gap: calc(var(--cffy-space-20) / 2);
           --_list-item-padding: var(--cffy-space-6);
           --_list-icon-padding: var(--cffy-space-8);
@@ -237,7 +237,7 @@
 
       gap: 0;
 
-      & .list-group-item {
+      & > .list-group-item {
         --_list-item-radius: var(--cffy-radius-none);
 
         border: transparent;
@@ -259,12 +259,12 @@
     // LIST GROUP INTERACTIVE STATES
     // ==========================================================================
     &.list-group-interactive {
-      & .list-group-item {
+      & > .list-group-item {
         @extend %list-group-item-interactive;
       }
 
       &:is(.list-group-undecorated) {
-        & .list-group-item {
+        & > .list-group-item {
           &:after {
             content: none;
           }

@@ -154,7 +154,7 @@
             @extend .undecorated;
           }
 
-          i {
+          > i {
             font-size: 1rem;
             font-variation-settings: var(--cffy-iw-semi-bold);
             user-select: none;
@@ -171,7 +171,7 @@
           &:hover {
             --_sidebar-item-state: var(--cffy-state-hover-opacity);
 
-            i {
+            > i {
               font-variation-settings: var(--cffy-iw-semi-bold);
             }
           }
@@ -314,7 +314,7 @@
             font-size: var(--cffy-fs-4xs);
             gap: calc(var(--_sidebar-spacing) / 2);
 
-            span {
+            > span {
               display: none;
             }
 

@@ -188,17 +188,17 @@
 
       display: inline-flex;
 
-      .card-body {
+      > .card-body {
         display: flex;
         align-items: center;
         gap: var(--cffy-space-6);
 
-        i {
+        > i {
           font-size: 1.125rem;
           font-variation-settings: var(--cffy-iw-semi-bold);
         }
 
-        p {
+        > p {
           font-weight: var(--cffy-fw-800);
           margin-bottom: 0;
         }
