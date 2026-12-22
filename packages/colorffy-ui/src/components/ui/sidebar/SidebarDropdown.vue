@@ -14,6 +14,14 @@ const props = withDefaults(defineProps<ISidebarDropdownProps>(), {
   customClass: ''
 })
 
+/** Slots */
+defineSlots<{
+  /** Menu items, rendered only when `interactive` */
+  default?: () => unknown
+  /** Logo or avatar before the title; stays visible in the rail */
+  leading?: () => unknown
+}>()
+
 /** Data */
 const isShown = ref(false)
 
@@ -48,6 +56,9 @@ function toggleDropdown() {
       @keydown.enter.prevent="toggleDropdown"
       @keydown.space.prevent="toggleDropdown"
     >
+      <span v-if="$slots.leading" class="drawer-dropdown-leading">
+        <slot name="leading" />
+      </span>
       <div class="drawer-dropdown-text">
         <p class="drawer-dropdown-title">
           {{ title }}
@@ -69,6 +80,9 @@ function toggleDropdown() {
 
   <!-- Without dropdown -->
   <div v-else :class="contentClasses">
+    <span v-if="$slots.leading" class="drawer-dropdown-leading">
+      <slot name="leading" />
+    </span>
     <div class="drawer-dropdown-text">
       <p class="drawer-dropdown-title">
         {{ title }}

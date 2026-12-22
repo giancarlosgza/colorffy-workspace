@@ -18,7 +18,8 @@ export interface ISidebarProps {
   ariaLabel?: string
 
   /**
-   * Rail mode - collapses the sidebar to an icons-only compact view.
+   * Rail mode - shrinks the sidebar to the brand and the item icons, which keep
+   * their position. Set the width with `--cffy-sidebar-rail-width`.
    * Applies the `.drawer-rail` class (primarily a desktop concern).
    */
   rail?: boolean
@@ -169,6 +170,18 @@ export interface ISidebarGroupProps {
    * @default null
    */
   icon?: string | null
+
+  /**
+   * Tooltip text shown on hover and focus, to name the group in the rail.
+   * Only applies when collapsible is true.
+   */
+  tooltipText?: string
+
+  /**
+   * Tooltip placement position.
+   * @default 'right'
+   */
+  tooltipPlacement?: FloatingPlacement
 
   /**
    * Enable collapsible behavior with expand/collapse functionality.

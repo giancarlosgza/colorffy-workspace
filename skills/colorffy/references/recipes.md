@@ -34,16 +34,18 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 <div class="grid-main-content">
   <UiSidebar bordered :rail="collapsed" :open="collapsed" @update:open="collapsed = $event">
     <template #header><UiSidebarDropdown title="Orbit" subtitle="Product team" placement="right-start">
+      <template #leading><img src="/logo.svg" alt=""></template>
       <UiButtonMenuItem item-text="Personal" icon="&#xe7fd;" />
     </UiSidebarDropdown></template>
     <template #body>
       <UiSidebarLink :as="NuxtLink" to="/" text="Home" icon="&#xe88a;" tooltip-text="Home" />
       <UiSidebarText text="Favorites" />
-      <UiSidebarGroup text="Workspace" icon="&#xe8b8;" collapsible :default-open="true">
+      <UiSidebarGroup text="Workspace" icon="&#xe8b8;" tooltip-text="Workspace" collapsible :default-open="true">
         <UiSidebarLink :as="NuxtLink" to="/settings" text="Settings" icon="&#xe8b8;" tooltip-text="Settings" child />
       </UiSidebarGroup>
     </template>
-    <template #footer><UiSidebarDropdown :title="user.name" :subtitle="user.email">
+    <template #footer><UiSidebarDropdown :title="user.name" :subtitle="user.email" placement="right-end">
+      <template #leading><UiAvatar :src="user.avatar" :initials="user.initials" size="navbar" aria-hidden="true" /></template>
       <UiButtonMenuItem item-text="Sign out" icon="&#xe9ba;" is-destructive />
     </UiSidebarDropdown></template>
   </UiSidebar>
@@ -74,13 +76,13 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 ```
 
 **Rules:**
-- One boolean drives `rail` (≥1024px) and `open` (mobile drawer); keep it in `useState`. Every `UiSidebarLink` has `tooltip-text` for rail mode.
-- `UiSidebarDropdown` menu items go in its default slot; `:interactive="false"` makes it a static label and drops them.
+- One boolean drives `rail` (≥1024px) and `open` (mobile drawer); keep it in `useState`. Every `UiSidebarLink` and collapsible `UiSidebarGroup` has `tooltip-text` for rail mode.
+- `UiSidebarDropdown` menu items go in its default slot; `:interactive="false"` makes it a static label and drops them. The logo or avatar goes in `#leading`, which keeps the menu reachable in the rail.
 - Sidebar = destinations, navbar = actions. One filled primary in the navbar (the "New" `UiButtonMenu`, `placement="bottom-end"`).
 - Notifications: `UiButton popovertarget="x" style="anchor-name: --x"` + `UiPopover id="x" anchor-name="--x"`.
 - Color mode picker: `UiTabs mode="radio"` with `id-prefix` set to a `useId()` value from script, `pill-tabs size="sm" rounded fit icon-only aria-label="Color mode"`, tab ids `system|light|dark`, active = `'system'` until mounted (SSR-safe).
 - One `UiAlertToast` in the layout, registered into a `useNotify()` composable on mount; pages call `notify(title, message, variant)`.
-- Sidebar cards (trial, promo) use `border-radius: var(--cffy-shape-container)` and `--cffy-space-*` padding.
+- Sidebar cards (trial, promo) use `border-radius: var(--cffy-shape-container)` and `--cffy-space-*` padding, plus `drawer-rail-hidden`.
 
 ## Dashboard
 **Use for:** a home screen after sign-in: what needs attention today, a few KPIs, the user's tasks, project progress and recent activity.

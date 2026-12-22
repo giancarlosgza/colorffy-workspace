@@ -1683,7 +1683,10 @@ On desktop the drawer is always visible. Below 1024px it slides in while `open`,
 ```vue
 <UiSidebar bordered :rail="rail" v-model:open="open" aria-label="Main navigation">
   <template #header>
-    <UiSidebarDropdown title="Acme" subtitle="Workspace" :interactive="false" />
+    <UiSidebarDropdown title="Acme" subtitle="Workspace" placement="right-start">
+      <template #leading><img src="/logo.svg" alt=""></template>
+      <UiButtonMenuItem item-text="Switch workspace" />
+    </UiSidebarDropdown>
   </template>
 
   <template #body>
@@ -1695,20 +1698,20 @@ On desktop the drawer is always visible. Below 1024px it slides in while `open`,
       </template>
     </UiSidebarLink>
 
-    <UiSidebarGroup text="Account" collapsible :default-open="true" icon="&#xe853;">
+    <UiSidebarGroup text="Account" tooltip-text="Account" collapsible :default-open="true" icon="&#xe853;">
       <UiSidebarLink :as="NuxtLink" to="/account" text="Profile" icon="&#xe853;" child />
       <UiSidebarLink :as="NuxtLink" to="/notifications" text="Notifications" icon="&#xe7f4;" child />
     </UiSidebarGroup>
   </template>
 
   <template #footer>
-    <UiBadge text="v1.0.0" variant="outline" size="sm" />
+    <UiBadge text="v1.0.0" variant="outline" size="sm" class="drawer-rail-hidden" />
   </template>
 </UiSidebar>
 ```
 
 **`UiSidebar` props:**
-- `rail` (boolean, default: false) - Compact icons-only mode (`.drawer-rail`, half width); desktop only, ignored below 1024px; one-way, no `update:rail` emit
+- `rail` (boolean, default: false) - Compact icons-only mode (`.drawer-rail`, `--cffy-sidebar-rail-width`, default brand size + padding = 4.5rem); desktop only, ignored below 1024px; one-way, no `update:rail` emit
 - `open` (boolean, default: false) - Mobile drawer below 1024px (`.drawer-open` / `.drawer-closed`); use `v-model:open`
 - `bordered` (boolean, default: false) - Right border instead of shadow
 - `width` (string) - Sets `--cffy-sidebar-width` (default `--cffy-container-2xs`, 18rem)
@@ -1720,9 +1723,11 @@ On desktop the drawer is always visible. Below 1024px it slides in while `open`,
 
 **Sub-components:**
 - `UiSidebarText` - Section label: `text`, `customClass`
-- `UiSidebarGroup` - `text`, `icon` (shown only when `collapsible`), `collapsible` (default false), `defaultOpen` (default true), `customClass`; default slot holds the links
+- `UiSidebarGroup` - `text`, `icon` (shown only when `collapsible`), `collapsible` (default false), `defaultOpen` (default true), `tooltipText` / `tooltipPlacement` (default `'right'`, collapsible header only), `customClass`; default slot holds the links
 - `UiSidebarLink` - `as` (default `'a'`), `to` / `href`, `text`, `icon`, `child` (indented), `active`, `disabled`, `tooltipText`, `tooltipPlacement` (default `'right'`), `ariaLabelledby`, `customClass`; `#badge` slot after the text
-- `UiSidebarDropdown` - `title`, `subtitle`, `interactive` (default true; `false` renders static text), `placement` (default `'bottom'`), `customClass`; the default slot is the dropdown menu (e.g. `UiButtonMenuItem`s), rendered only when `interactive`
+- `UiSidebarDropdown` - `title`, `subtitle`, `interactive` (default true; `false` renders static text), `placement` (default `'bottom'`), `customClass`; the default slot is the dropdown menu (e.g. `UiButtonMenuItem`s), rendered only when `interactive`. `#leading` slot: logo or avatar before the title, up to `--cffy-sidebar-brand-size` wide
+
+**Rail behavior:** the logo and item icons keep their position; labels, badges and arrows fade out, section labels become a divider, child indent collapses. Every link and group needs an `icon` and `tooltip-text`. In `#header` only the first element stays visible. A `UiSidebarDropdown` shows only its `#leading` slot (still opens the menu) and is hidden without one. Add `drawer-rail-hidden` to cards, badges and other content that doesn't fit. `--cffy-sidebar-padding` must be a single length.
 
 Toggle it from the navbar with `UiNavbarToggle`. The toggle is hidden below 1024px unless `show-toggle-button` is set. Its `collapsed` prop follows the rail: `aria-expanded` is `!collapsed`, and the tooltip switches to `expandText` when true. The usual app shell drives both states from one boolean:
 

@@ -140,13 +140,13 @@ export const WithCollapsibleGroups: Story = {
           <UiSidebarText text="Main" />
           <UiSidebarLink icon="&#xe88a;" text="Dashboard" active tooltip-text="Dashboard" />
           
-          <UiSidebarGroup text="Settings" collapsible :default-open="true" icon="&#xe8b8;">
+          <UiSidebarGroup text="Settings" tooltip-text="Settings" collapsible :default-open="true" icon="&#xe8b8;">
             <UiSidebarLink icon="&#xe853;" text="Profile" child tooltip-text="Profile" />
             <UiSidebarLink icon="&#xe8b8;" text="Account" child tooltip-text="Account" />
             <UiSidebarLink icon="&#xe32a;" text="Security" child tooltip-text="Security" />
           </UiSidebarGroup>
 
-          <UiSidebarGroup text="Resources" collapsible :default-open="false" icon="&#xe873;">
+          <UiSidebarGroup text="Resources" tooltip-text="Resources" collapsible :default-open="false" icon="&#xe873;">
             <UiSidebarLink icon="&#xe873;" text="Documentation" child tooltip-text="Docs" />
             <UiSidebarLink icon="&#xe8ef;" text="API Reference" child tooltip-text="API" />
           </UiSidebarGroup>
@@ -179,8 +179,10 @@ export const WithDropdown: Story = {
     template: `
       <UiSidebar v-bind="args">
         <template #header>
-          <UiIconMaterial icon-code="&#xe88a;" class="drawer-brand-icon" />
           <UiSidebarDropdown title="My Workspace" subtitle="Personal" :interactive="true" placement="right-start">
+            <template #leading>
+              <UiIconMaterial icon-code="&#xe88a;" class="drawer-brand-icon" />
+            </template>
             <UiButtonMenuText item-text="Switch Workspace" />
             <UiButtonMenuItem item-text="Personal" icon="&#xe853;" />
             <UiButtonMenuItem item-text="Enterprise" icon="&#xe70e;" />
