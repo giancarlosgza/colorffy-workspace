@@ -20,9 +20,33 @@ interface Upload {
 }
 
 /** Data */
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const STATUS_ORDER: ProjectStatus[] = ['planning', 'on-track', 'at-risk', 'off-track', 'completed']
-const TASK_ORDER: TaskStatus[] = ['todo', 'in-progress', 'in-review', 'done']
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec'
+]
+const STATUS_ORDER: ProjectStatus[] = [
+  'planning',
+  'on-track',
+  'at-risk',
+  'off-track',
+  'completed'
+]
+const TASK_ORDER: TaskStatus[] = [
+  'todo',
+  'in-progress',
+  'in-review',
+  'done'
+]
 const fileTypeMeta: Record<FileItem['type'], { icon: string, color: Intent }> = {
   pdf: { icon: '&#xe415;', color: 'danger' },
   image: { icon: '&#xe3f4;', color: 'accent' },
@@ -109,7 +133,9 @@ const project = computed(() => projectById(String(route.params.id)))
 const owner = computed(() => memberById(project.value?.ownerId ?? ''))
 const status = computed<ProjectStatus>(() => {
   const current = project.value
-  return current ? statusOverrides.value[current.id] ?? current.status : 'planning'
+  return current
+    ? statusOverrides.value[current.id] ?? current.status
+    : 'planning'
 })
 const notes = computed<ProjectNotes>(() => projectNotes[project.value?.id ?? ''] ?? {
   brief: project.value?.description ?? '',
@@ -120,12 +146,17 @@ const notes = computed<ProjectNotes>(() => projectNotes[project.value?.id ?? '']
 })
 const team = computed(() => (project.value?.memberIds ?? []).map(id => memberById(id)))
 const teamAvatars = computed(() => team.value.map(avatarOf))
-const teamNames = computed(() => team.value.map(member => (member.id === project.value?.ownerId ? `${member.name} (lead)` : member.name)).join(', '))
+const teamNames = computed(() => team.value.map(member => (member.id === project.value?.ownerId
+  ? `${member.name} (lead)`
+  : member.name)).join(', '))
 const projectTasks = computed<Task[]>(() => tasks
   .filter(task => task.projectId === project.value?.id)
   .map(task => ({ ...task, status: taskOverrides.value[task.id] ?? task.status })))
 const taskGroups = computed(() => TASK_ORDER
-  .map(key => ({ status: key, items: projectTasks.value.filter(task => task.status === key) }))
+  .map(key => ({
+    status: key,
+    items: projectTasks.value.filter(task => task.status === key)
+  }))
   .filter(group => group.items.length > 0))
 const openTasks = computed(() => projectTasks.value.filter(task => task.status !== 'done').length)
 const tasksDone = computed(() => {
@@ -136,17 +167,58 @@ const tasksDone = computed(() => {
   const doneNow = projectTasks.value.filter(task => task.status === 'done').length
   return current.tasksDone + doneNow - doneBefore
 })
-const progress = computed(() => (project.value ? Math.round((tasksDone.value / project.value.tasksTotal) * 100) : 0))
-const spentRatio = computed(() => (project.value ? project.value.spent / project.value.budget : 0))
+const progress = computed(() => (project.value
+  ? Math.round((tasksDone.value / project.value.tasksTotal) * 100)
+  : 0))
+const spentRatio = computed(() => (project.value
+  ? project.value.spent / project.value.budget
+  : 0))
 const spentPercent = computed(() => Math.round(spentRatio.value * 100))
-const budgetLeft = computed(() => (project.value ? project.value.budget - project.value.spent : 0))
+const budgetLeft = computed(() => (project.value
+  ? project.value.budget - project.value.spent
+  : 0))
 const budgetAtRisk = computed(() => spentRatio.value > 0.8 && status.value !== 'completed')
-const fileList = computed(() => [...uploaded.value, ...files])
+const fileList = computed(() => [
+  ...uploaded.value,
+  ...files
+])
 const tabs = computed<ITabItem[]>(() => [
-  { id: 'overview', label: 'Overview', icon: '&#xe9b0;', panelId: 'project-panel-overview' },
-  { id: 'tasks', label: 'Tasks', icon: '&#xe2e6;', panelId: 'project-panel-tasks', badge: openTasks.value ? { text: String(openTasks.value), variant: 'tonal tonal-primary', pill: true } : null },
-  { id: 'files', label: 'Files', icon: '&#xe2c7;', panelId: 'project-panel-files', badge: { text: String(fileList.value.length), variant: 'tonal tonal-default', pill: true } },
-  { id: 'activity', label: 'Activity', icon: '&#xe889;', panelId: 'project-panel-activity' }
+  {
+    id: 'overview',
+    label: 'Overview',
+    icon: '&#xe9b0;',
+    panelId: 'project-panel-overview'
+  },
+  {
+    id: 'tasks',
+    label: 'Tasks',
+    icon: '&#xe2e6;',
+    panelId: 'project-panel-tasks',
+    badge: openTasks.value
+      ? {
+          text: String(openTasks.value),
+          variant: 'tonal tonal-primary',
+          pill: true
+        }
+      : null
+  },
+  {
+    id: 'files',
+    label: 'Files',
+    icon: '&#xe2c7;',
+    panelId: 'project-panel-files',
+    badge: {
+      text: String(fileList.value.length),
+      variant: 'tonal tonal-default',
+      pill: true
+    }
+  },
+  {
+    id: 'activity',
+    label: 'Activity',
+    icon: '&#xe889;',
+    panelId: 'project-panel-activity'
+  }
 ])
 const milestones = computed<ITimelineItem[]>(() => {
   const current = project.value
@@ -154,22 +226,66 @@ const milestones = computed<ITimelineItem[]>(() => {
     return []
   const [first, second] = notes.value.milestones
   const phases = [
-    { id: 'kickoff', title: 'Kickoff', time: current.startDate, at: 0 },
-    { id: 'first', title: first, time: dateBetween(current.startDate, current.dueDate, 0.35), at: 30 },
-    { id: 'second', title: second, time: dateBetween(current.startDate, current.dueDate, 0.7), at: 65 },
-    { id: 'launch', title: 'Launch', time: current.dueDate, at: 100 }
+    {
+      id: 'kickoff',
+      title: 'Kickoff',
+      time: current.startDate,
+      at: 0
+    },
+    {
+      id: 'first',
+      title: first,
+      time: dateBetween(current.startDate, current.dueDate, 0.35),
+      at: 30
+    },
+    {
+      id: 'second',
+      title: second,
+      time: dateBetween(current.startDate, current.dueDate, 0.7),
+      at: 65
+    },
+    {
+      id: 'launch',
+      title: 'Launch',
+      time: current.dueDate,
+      at: 100
+    }
   ]
   const isDone = (at: number) => status.value === 'completed' || (status.value !== 'planning' && progress.value >= at)
   const currentIndex = phases.findIndex(phase => !isDone(phase.at))
 
   return phases.map((phase, index): ITimelineItem => {
-    if (isDone(phase.at))
-      return { id: phase.id, time: phase.time, title: phase.title, text: 'Done', icon: '&#xe5ca;', variant: 'success' }
-    if (index === currentIndex) {
-      const variant: ThemeColor = status.value === 'off-track' ? 'danger' : status.value === 'at-risk' ? 'warning' : 'primary'
-      return { id: phase.id, time: phase.time, title: phase.title, text: `${statusMeta[status.value].label} · ${progress.value}% of tasks done`, icon: '&#xe153;', variant }
+    if (isDone(phase.at)) {
+      return {
+        id: phase.id,
+        time: phase.time,
+        title: phase.title,
+        text: 'Done',
+        icon: '&#xe5ca;',
+        variant: 'success'
+      }
     }
-    return { id: phase.id, time: phase.time, title: phase.title, text: 'Planned' }
+    if (index === currentIndex) {
+      const variant: ThemeColor = status.value === 'off-track'
+        ? 'danger'
+        : status.value === 'at-risk'
+          ? 'warning'
+          : 'primary'
+      return {
+        id: phase.id,
+        time: phase.time,
+        title: phase.title,
+        text: `${statusMeta[status.value].label} · ${progress.value}% of tasks done`,
+        icon: '&#xe153;',
+        variant
+      }
+    }
+    return {
+      id: phase.id,
+      time: phase.time,
+      title: phase.title,
+      text: 'Planned'
+    }
   })
 })
 const activityItems = computed<ITimelineItem[]>(() => {
@@ -180,30 +296,67 @@ const activityItems = computed<ITimelineItem[]>(() => {
     .filter(item => item.projectId === current.id)
     .map((item): ITimelineItem => {
       const actor = memberById(item.actorId)
-      return { id: item.id, time: item.time, title: item.title, text: item.body, imageUrl: actor.avatar ?? null, imageAlt: actor.name, icon: notificationMeta[item.type].icon, variant: notificationMeta[item.type].color }
+      return {
+        id: item.id,
+        time: item.time,
+        title: item.title,
+        text: item.body,
+        imageUrl: actor.avatar ?? null,
+        imageAlt: actor.name,
+        icon: notificationMeta[item.type].icon,
+        variant: notificationMeta[item.type].color
+      }
     })
   const completed = tasks
     .filter(task => task.projectId === current.id && task.status === 'done')
-    .map((task): ITimelineItem => ({ id: `done-${task.id}`, time: task.due, title: `${memberById(task.assigneeId).name} completed ${task.title}`, icon: '&#xe86c;', variant: 'success' }))
-  const created: ITimelineItem = { id: 'created', time: current.startDate, title: `${owner.value.name} created ${current.name}`, text: `${current.key} · ${current.memberIds.length} members · ${formatCurrency(current.budget)} budget`, icon: '&#xe145;', variant: 'secondary' }
+    .map((task): ITimelineItem => ({
+      id: `done-${task.id}`,
+      time: task.due,
+      title: `${memberById(task.assigneeId).name} completed ${task.title}`,
+      icon: '&#xe86c;',
+      variant: 'success'
+    }))
+  const created: ITimelineItem = {
+    id: 'created',
+    time: current.startDate,
+    title: `${owner.value.name} created ${current.name}`,
+    text: `${current.key} · ${current.memberIds.length} members · ${formatCurrency(current.budget)} budget`,
+    icon: '&#xe145;',
+    variant: 'secondary'
+  }
 
-  return [...localEvents.value, ...fromInbox, ...completed, created]
+  return [
+    ...localEvents.value,
+    ...fromInbox,
+    ...completed,
+    created
+  ]
 })
 
 /** Methods */
 function tonal(color: Intent): string {
-  return color === 'muted' ? 'tonal tonal-default' : `tonal tonal-${color}`
+  return color === 'muted'
+    ? 'tonal tonal-default'
+    : `tonal tonal-${color}`
 }
 function avatarOf(member: Member): IAvatarProps {
   if (member.avatar)
     return { src: member.avatar, alt: member.name }
-  return { initials: member.initials, alt: member.name, color: member.color === 'muted' ? 'neutral' : member.color }
+  return {
+    initials: member.initials,
+    alt: member.name,
+    color: member.color === 'muted'
+      ? 'neutral'
+      : member.color
+  }
 }
 // Early-year dates belong to next year
 function toDate(label: string): Date {
   const [month = 'Jan', day = '1'] = label.split(' ')
   const index = MONTHS.indexOf(month)
-  return new Date(index < 5 ? 2027 : 2026, index, Number(day))
+  return new Date(index < 5
+    ? 2027
+    : 2026, index, Number(day))
 }
 function dateBetween(start: string, end: string, ratio: number): string {
   const from = toDate(start)
@@ -220,8 +373,17 @@ function fileTypeOf(name: string): FileItem['type'] {
   const extension = name.split('.').pop()?.toLowerCase() ?? ''
   if (extension === 'pdf')
     return 'pdf'
-  if (['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'fig'].includes(extension))
+  if ([
+    'png',
+    'jpg',
+    'jpeg',
+    'gif',
+    'svg',
+    'webp',
+    'fig'
+  ].includes(extension)) {
     return 'image'
+  }
   if (['xls', 'xlsx', 'csv', 'numbers'].includes(extension))
     return 'sheet'
   return 'doc'
@@ -234,7 +396,9 @@ function isWeekend(date: Date): boolean {
 }
 function isBooked(date: Date): boolean {
   const minutes = date.getHours() * 60 + date.getMinutes()
-  const busy = date.getDate() % 2 === 0 ? [600, 780, 810, 900] : [570, 660, 840]
+  const busy = date.getDate() % 2 === 0
+    ? [600, 780, 810, 900]
+    : [570, 660, 840]
   return date < new Date() || busy.includes(minutes)
 }
 function onReviewScheduled(value: unknown): void {
@@ -254,12 +418,22 @@ function setStatus(next: ProjectStatus) {
   if (!current || next === status.value)
     return
   statusOverrides.value = { ...statusOverrides.value, [current.id]: next }
-  addEvent({ title: `${currentUser.name} set the status to ${statusMeta[next].label}`, icon: statusMeta[next].icon, variant: statusMeta[next].color === 'muted' ? 'neutral' : statusMeta[next].color })
+  addEvent({
+    title: `${currentUser.name} set the status to ${statusMeta[next].label}`,
+    icon: statusMeta[next].icon,
+    variant: statusMeta[next].color === 'muted'
+      ? 'neutral'
+      : statusMeta[next].color
+  })
   notify('Status updated', `${current.name} is now ${statusMeta[next].label.toLowerCase()}. Followers get a summary tonight.`, 'info')
 }
 function toggleTask(task: Task, checked: string | boolean | null) {
   const original = tasks.find(item => item.id === task.id)?.status ?? 'todo'
-  const next: TaskStatus = checked ? 'done' : (original === 'done' ? 'todo' : original)
+  const next: TaskStatus = checked
+    ? 'done'
+    : (original === 'done'
+        ? 'todo'
+        : original)
   taskOverrides.value = { ...taskOverrides.value, [task.id]: next }
   if (checked)
     addEvent({ title: `${currentUser.name} completed ${task.title}`, icon: '&#xe86c;', variant: 'success' })
@@ -267,11 +441,22 @@ function toggleTask(task: Task, checked: string | boolean | null) {
 function startUpload(file: File | null) {
   if (!file)
     return
-  const upload: Upload = { id: `upload-${Date.now()}`, name: file.name, size: formatSize(file.size) }
+  const upload: Upload = {
+    id: `upload-${Date.now()}`,
+    name: file.name,
+    size: formatSize(file.size)
+  }
   uploading.value.push(upload)
   setTimeout(() => {
     uploading.value = uploading.value.filter(item => item.id !== upload.id)
-    uploaded.value.unshift({ id: upload.id, name: upload.name, type: fileTypeOf(upload.name), size: upload.size, ownerId: currentUser.id, updated: 'Just now' })
+    uploaded.value.unshift({
+      id: upload.id,
+      name: upload.name,
+      type: fileTypeOf(upload.name),
+      size: upload.size,
+      ownerId: currentUser.id,
+      updated: 'Just now'
+    })
     pendingFile.value = null
     addEvent({ title: `${currentUser.name} uploaded ${upload.name}`, icon: '&#xe2c6;', variant: 'accent' })
     notify('File uploaded', `${upload.name} is now shared with everyone on ${project.value?.name}.`, 'success')

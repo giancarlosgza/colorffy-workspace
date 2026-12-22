@@ -98,7 +98,9 @@ const linkProps = computed(() => {
   }
 
   if (props.as === 'a' || isExternalLink.value) {
-    const href = typeof linkTarget.value === 'string' ? linkTarget.value : ''
+    const href = typeof linkTarget.value === 'string'
+      ? linkTarget.value
+      : ''
     return {
       ...baseProps,
       href: props.disabled ? undefined : href,

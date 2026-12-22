@@ -8,7 +8,10 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     max: { control: 'number' },
-    size: { control: 'select', options: ['sm', 'md', 'lg', 'navbar', 'menu'] }
+    size: {
+      control: 'select',
+      options: ['sm', 'md', 'lg', 'navbar', 'menu']
+    }
   }
 } satisfies Meta<typeof UiAvatarGroup>
 
@@ -24,7 +27,9 @@ const teamAvatars = [
 ]
 
 export const Default: Story = {
-  args: { avatars: teamAvatars.slice(0, 3) }
+  args: {
+    avatars: teamAvatars.slice(0, 3)
+  }
 }
 
 // `max` collapses the remainder into a "+N" overflow avatar

@@ -15,9 +15,18 @@ const selectedId = ref<string | null>(null)
 const showDesktopTip = ref(true)
 const billingProject = projectById('billing-migration')!
 const snoozePresets: IDatePreset[] = [
-  { label: 'Later today', value: () => atHour(0, Math.min(new Date().getHours() + 3, 23)) },
-  { label: 'Tomorrow morning', value: () => atHour(1, 9) },
-  { label: 'Next week', value: () => atHour((8 - new Date().getDay()) % 7 || 7, 9) }
+  {
+    label: 'Later today',
+    value: () => atHour(0, Math.min(new Date().getHours() + 3, 23))
+  },
+  {
+    label: 'Tomorrow morning',
+    value: () => atHour(1, 9)
+  },
+  {
+    label: 'Next week',
+    value: () => atHour((8 - new Date().getDay()) % 7 || 7, 9)
+  }
 ]
 const groupOrder: InboxItem['group'][] = ['Today', 'Yesterday', 'Earlier']
 const typeMeta: Record<NotificationType, { label: string, color: Intent, icon: string }> = {
@@ -28,10 +37,34 @@ const typeMeta: Record<NotificationType, { label: string, color: Intent, icon: s
   system: { label: 'Workspace', color: 'muted', icon: '&#xe88e;' }
 }
 const filters: { id: FilterId, label: string, empty: string, hint: string, icon: string }[] = [
-  { id: 'all', label: 'All', empty: 'Inbox zero', hint: 'Archived notifications stay out of your way.', icon: '&#xe156;' },
-  { id: 'mentions', label: 'Mentions', empty: 'No mentions', hint: 'When a teammate @mentions you, it lands here.', icon: '&#xe0e6;' },
-  { id: 'assigned', label: 'Assigned', empty: 'Nothing assigned', hint: 'Tasks assigned to you will show up here.', icon: '&#xe7fe;' },
-  { id: 'unread', label: 'Unread', empty: 'No unread notifications', hint: 'You have read everything in your inbox.', icon: '&#xe877;' }
+  {
+    id: 'all',
+    label: 'All',
+    empty: 'Inbox zero',
+    hint: 'Archived notifications stay out of your way.',
+    icon: '&#xe156;'
+  },
+  {
+    id: 'mentions',
+    label: 'Mentions',
+    empty: 'No mentions',
+    hint: 'When a teammate @mentions you, it lands here.',
+    icon: '&#xe0e6;'
+  },
+  {
+    id: 'assigned',
+    label: 'Assigned',
+    empty: 'Nothing assigned',
+    hint: 'Tasks assigned to you will show up here.',
+    icon: '&#xe7fe;'
+  },
+  {
+    id: 'unread',
+    label: 'Unread',
+    empty: 'No unread notifications',
+    hint: 'You have read everything in your inbox.',
+    icon: '&#xe877;'
+  }
 ]
 
 /** Composables */
@@ -43,19 +76,32 @@ const currentFilter = computed(() => filters.find(filter => filter.id === active
 // The open item stays listed under Unread
 const filtered = computed(() => items.value.filter(item => matches(item, activeFilter.value) || (activeFilter.value === 'unread' && item.id === selectedId.value)))
 const groups = computed(() => groupOrder
-  .map(label => ({ label, items: filtered.value.filter(item => item.group === label) }))
+  .map(label => ({
+    label,
+    items: filtered.value.filter(item => item.group === label)
+  }))
   .filter(group => group.items.length))
 const filterTabs = computed<ISegmentedTab[]>(() => filters.map((filter) => {
   const count = items.value.filter(item => matches(item, filter.id)).length
   return {
     id: filter.id,
     label: filter.label,
-    badge: count ? { text: String(count), variant: 'tonal tonal-primary', pill: true } : null
+    badge: count
+      ? {
+          text: String(count),
+          variant: 'tonal tonal-primary',
+          pill: true
+        }
+      : null
   }
 }))
 const selected = computed(() => items.value.find(item => item.id === selectedId.value) ?? null)
-const selectedActor = computed(() => (selected.value ? memberById(selected.value.actorId) : null))
-const selectedProject = computed(() => (selected.value?.projectId ? projectById(selected.value.projectId) : undefined))
+const selectedActor = computed(() => (selected.value
+  ? memberById(selected.value.actorId)
+  : null))
+const selectedProject = computed(() => (selected.value?.projectId
+  ? projectById(selected.value.projectId)
+  : undefined))
 const headerSubtitle = computed(() => (unreadCount.value
   ? `${unreadCount.value} unread · ${items.value.length} in your inbox`
   : `You're all caught up · ${items.value.length} in your inbox`))
@@ -66,7 +112,9 @@ const emptyDetail = computed(() => {
     return { title: 'You\'re all caught up', subtitle: 'New mentions, assignments and status changes will show up here.' }
   return {
     title: 'Pick a notification',
-    subtitle: `${unreadCount.value} unread ${unreadCount.value === 1 ? 'notification is' : 'notifications are'} waiting for you.`
+    subtitle: `${unreadCount.value} unread ${unreadCount.value === 1
+      ? 'notification is'
+      : 'notifications are'} waiting for you.`
   }
 })
 
@@ -81,7 +129,9 @@ function matches(item: InboxItem, filter: FilterId): boolean {
   return true
 }
 function themeColor(color: Intent): ThemeColor {
-  return color === 'muted' ? 'neutral' : color
+  return color === 'muted'
+    ? 'neutral'
+    : color
 }
 function containerClass(color: Intent): string {
   return `bg-${color}-container text-on-${color}-container`
@@ -89,19 +139,29 @@ function containerClass(color: Intent): string {
 function avatarFor(member: Member): IAvatarProps {
   return member.avatar
     ? { src: member.avatar, alt: member.name }
-    : { initials: member.initials, alt: member.name, color: themeColor(member.color) }
+    : {
+        initials: member.initials,
+        alt: member.name,
+        color: themeColor(member.color)
+      }
 }
 function presence(member: Member): AvatarStatus {
   if (member.lastActive === 'Online' || member.lastActive.includes('min ago'))
     return 'online'
-  return member.lastActive.includes('hour') ? 'away' : 'offline'
+  return member.lastActive.includes('hour')
+    ? 'away'
+    : 'offline'
 }
 function listPresence(member: Member): AvatarStatus | null {
   const status = presence(member)
-  return status === 'offline' ? null : status
+  return status === 'offline'
+    ? null
+    : status
 }
 function rowText(item: InboxItem): string {
-  const project = item.projectId ? projectById(item.projectId)?.name : 'Workspace'
+  const project = item.projectId
+    ? projectById(item.projectId)?.name
+    : 'Workspace'
   return `${project} · ${item.time}`
 }
 function setFilter(id: string) {
@@ -125,7 +185,13 @@ function snooze(until: Date | Date[] | IDateRange | null) {
   const { id, title } = selected.value
   items.value = items.value.filter(item => item.id !== id)
   selectedId.value = null
-  const when = until.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+  const when = until.toLocaleString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit'
+  })
   notify('Notification snoozed', `"${title}" comes back ${when}.`, 'info')
 }
 function archive() {
@@ -150,7 +216,9 @@ function markAllRead() {
   items.value.forEach((item) => {
     item.unread = false
   })
-  notify('All caught up', `Marked ${count} ${count === 1 ? 'notification' : 'notifications'} as read.`, 'success')
+  notify('All caught up', `Marked ${count} ${count === 1
+    ? 'notification'
+    : 'notifications'} as read.`, 'success')
 }
 function enableDesktopNotifications() {
   showDesktopTip.value = false

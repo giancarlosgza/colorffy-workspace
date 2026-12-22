@@ -17,7 +17,12 @@ interface BorderPreset { id: string, name: string, description: string, color: s
 const DEFAULT_BRAND = '#004617'
 const HEX_PATTERN = /^#[0-9a-f]{6}$/i
 const timers = new Set<ReturnType<typeof setTimeout>>()
-const tabIds: TabId[] = ['profile', 'appearance', 'notifications', 'security']
+const tabIds: TabId[] = [
+  'profile',
+  'appearance',
+  'notifications',
+  'security'
+]
 const twoFactorEnabled = ref(false)
 const profile = reactive<{
   name: string | number | null
@@ -39,8 +44,20 @@ const profile = reactive<{
 const today = new Date()
 const nextMonday = new Date(today.getFullYear(), today.getMonth(), today.getDate() + ((8 - today.getDay()) % 7 || 7))
 const timeOffPresets = [
-  { label: 'Next week', value: () => ({ start: nextMonday, end: new Date(nextMonday.getFullYear(), nextMonday.getMonth(), nextMonday.getDate() + 4) }) },
-  { label: 'Rest of this month', value: () => ({ start: today, end: new Date(today.getFullYear(), today.getMonth() + 1, 0) }) }
+  {
+    label: 'Next week',
+    value: () => ({
+      start: nextMonday,
+      end: new Date(nextMonday.getFullYear(), nextMonday.getMonth(), nextMonday.getDate() + 4)
+    })
+  },
+  {
+    label: 'Rest of this month',
+    value: () => ({
+      start: today,
+      end: new Date(today.getFullYear(), today.getMonth() + 1, 0)
+    })
+  }
 ]
 const BIO_LIMIT = 160
 const timezones = [
@@ -69,12 +86,60 @@ const brandPresets = [
   { name: 'Lime', hex: '#a3e635', dark: '#d6f5a0' }
 ]
 const themePresets: ThemePreset[] = [
-  { id: 'orbit', name: 'Orbit', description: 'Forest green with balanced corners', brand: DEFAULT_BRAND, dark: '#d4f5de', shape: 'default', borders: 'default' },
-  { id: 'luxury', name: 'Luxury', description: 'Black ink, square edges and crisp lines', brand: '#111111', dark: '#e8d5a8', shape: 'sharp', borders: 'strong' },
-  { id: 'playful', name: 'Playful', description: 'Bright blue pills, no lines', brand: '#2f6bff', dark: '#a9c1ff', shape: 'pill', borders: 'none' },
-  { id: 'enterprise', name: 'Enterprise', description: 'Navy with balanced corners', brand: '#1e3a8a', dark: '#c3d3f7', shape: 'default', borders: 'default' },
-  { id: 'wellness', name: 'Wellness', description: 'Sage green, soft and borderless', brand: '#4f7a5c', dark: '#c6e3cd', shape: 'soft', borders: 'none' },
-  { id: 'studio', name: 'Studio', description: 'Violet lines and tight, subtle corners', brand: '#6d28d9', dark: '#dac8ff', shape: 'subtle', borders: 'brand' }
+  {
+    id: 'orbit',
+    name: 'Orbit',
+    description: 'Forest green with balanced corners',
+    brand: DEFAULT_BRAND,
+    dark: '#d4f5de',
+    shape: 'default',
+    borders: 'default'
+  },
+  {
+    id: 'luxury',
+    name: 'Luxury',
+    description: 'Black ink, square edges and crisp lines',
+    brand: '#111111',
+    dark: '#e8d5a8',
+    shape: 'sharp',
+    borders: 'strong'
+  },
+  {
+    id: 'playful',
+    name: 'Playful',
+    description: 'Bright blue pills, no lines',
+    brand: '#2f6bff',
+    dark: '#a9c1ff',
+    shape: 'pill',
+    borders: 'none'
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise',
+    description: 'Navy with balanced corners',
+    brand: '#1e3a8a',
+    dark: '#c3d3f7',
+    shape: 'default',
+    borders: 'default'
+  },
+  {
+    id: 'wellness',
+    name: 'Wellness',
+    description: 'Sage green, soft and borderless',
+    brand: '#4f7a5c',
+    dark: '#c6e3cd',
+    shape: 'soft',
+    borders: 'none'
+  },
+  {
+    id: 'studio',
+    name: 'Studio',
+    description: 'Violet lines and tight, subtle corners',
+    brand: '#6d28d9',
+    dark: '#dac8ff',
+    shape: 'subtle',
+    borders: 'brand'
+  }
 ]
 const leadProject = projects[0]!
 const SHAPE_ROLES = ['container', 'field', 'control'] as const
@@ -86,11 +151,36 @@ const shapePresets: Record<string, Record<typeof SHAPE_ROLES[number], string>> =
   pill: { container: 'var(--cffy-radius-xl)', field: 'var(--cffy-radius-full)', control: 'var(--cffy-radius-full)' }
 }
 const shapeOptions: IButtonToggleOption[] = [
-  { id: 'sharp', icon: '&#xe3c6;', title: 'Sharp', text: 'Square corners everywhere' },
-  { id: 'subtle', icon: '&#xe920;', title: 'Subtle', text: 'Tight cards and buttons' },
-  { id: 'default', icon: '&#xe835;', title: 'Default', text: 'Balanced panels, fields and buttons' },
-  { id: 'soft', icon: '&#xe836;', title: 'Soft', text: 'Rounder panels and controls' },
-  { id: 'pill', icon: '&#xe9f5;', title: 'Pill', text: 'Pill buttons and fields' }
+  {
+    id: 'sharp',
+    icon: '&#xe3c6;',
+    title: 'Sharp',
+    text: 'Square corners everywhere'
+  },
+  {
+    id: 'subtle',
+    icon: '&#xe920;',
+    title: 'Subtle',
+    text: 'Tight cards and buttons'
+  },
+  {
+    id: 'default',
+    icon: '&#xe835;',
+    title: 'Default',
+    text: 'Balanced panels, fields and buttons'
+  },
+  {
+    id: 'soft',
+    icon: '&#xe836;',
+    title: 'Soft',
+    text: 'Rounder panels and controls'
+  },
+  {
+    id: 'pill',
+    icon: '&#xe9f5;',
+    title: 'Pill',
+    text: 'Pill buttons and fields'
+  }
 ]
 const previewRoles: IChipOption[] = [
   { id: 'editor', text: 'Editor' },
@@ -99,16 +189,51 @@ const previewRoles: IChipOption[] = [
 const shape = useState<string>('orbit-shape', () => 'default')
 const BORDER_TOKENS = ['--cffy-outline-overlay', '--cffy-outline-layout'] as const
 const borderPresets: BorderPreset[] = [
-  { id: 'default', name: 'Default', description: 'A light line around panels', color: null },
-  { id: 'none', name: 'None', description: 'Shadows and surfaces only', color: 'transparent' },
-  { id: 'strong', name: 'Strong', description: 'High-contrast lines', color: 'var(--cffy-muted-a10)' },
-  { id: 'brand', name: 'Brand', description: 'Lines in your brand color', color: 'var(--cffy-primary-a10)' }
+  {
+    id: 'default',
+    name: 'Default',
+    description: 'A light line around panels',
+    color: null
+  },
+  {
+    id: 'none',
+    name: 'None',
+    description: 'Shadows and surfaces only',
+    color: 'transparent'
+  },
+  {
+    id: 'strong',
+    name: 'Strong',
+    description: 'High-contrast lines',
+    color: 'var(--cffy-muted-a10)'
+  },
+  {
+    id: 'brand',
+    name: 'Brand',
+    description: 'Lines in your brand color',
+    color: 'var(--cffy-primary-a10)'
+  }
 ]
 const borders = useState<string>('orbit-borders', () => 'default')
 const densityOptions: IButtonToggleOption[] = [
-  { id: 'compact', icon: '&#xeba8;', title: 'Compact', text: 'Tighter spacing, shorter fields and buttons' },
-  { id: 'comfortable', icon: '&#xeb9e;', title: 'Comfortable', text: 'The default spacing' },
-  { id: 'spacious', icon: '&#xeba9;', title: 'Spacious', text: 'More room around everything' }
+  {
+    id: 'compact',
+    icon: '&#xeba8;',
+    title: 'Compact',
+    text: 'Tighter spacing, shorter fields and buttons'
+  },
+  {
+    id: 'comfortable',
+    icon: '&#xeb9e;',
+    title: 'Comfortable',
+    text: 'The default spacing'
+  },
+  {
+    id: 'spacious',
+    icon: '&#xeba9;',
+    title: 'Spacious',
+    text: 'More room around everything'
+  }
 ]
 const density = useState<string>('orbit-density', () => 'comfortable')
 const previewEmail = ref('')
@@ -140,11 +265,38 @@ const setupKey = 'ORBT 7K2Q 9XMD 41PL'
 const otp = ref('')
 const otpErrors = ref<string[]>([])
 const verifyingOtp = ref(false)
-const recoveryCodes = ['4F7K-29QD', 'X8M2-LP4C', 'T6NV-93RA', 'H2JW-58EK', 'Q9BZ-17YU', 'D3RS-60MF', 'W5GA-82TN', 'K7CX-44PV']
+const recoveryCodes = [
+  '4F7K-29QD',
+  'X8M2-LP4C',
+  'T6NV-93RA',
+  'H2JW-58EK',
+  'Q9BZ-17YU',
+  'D3RS-60MF',
+  'W5GA-82TN',
+  'K7CX-44PV'
+]
 const sessions = ref([
-  { id: 's1', device: 'MacBook Pro · Chrome', detail: 'New York, US · Active now', icon: '&#xe320;', current: true },
-  { id: 's2', device: 'iPhone 15 · Orbit for iOS', detail: 'New York, US · 2 hours ago', icon: '&#xe32c;', current: false },
-  { id: 's3', device: 'Windows · Edge', detail: 'Austin, US · Sep 28', icon: '&#xe30c;', current: false }
+  {
+    id: 's1',
+    device: 'MacBook Pro · Chrome',
+    detail: 'New York, US · Active now',
+    icon: '&#xe320;',
+    current: true
+  },
+  {
+    id: 's2',
+    device: 'iPhone 15 · Orbit for iOS',
+    detail: 'New York, US · 2 hours ago',
+    icon: '&#xe32c;',
+    current: false
+  },
+  {
+    id: 's3',
+    device: 'Windows · Edge',
+    detail: 'Austin, US · Sep 28',
+    icon: '&#xe30c;',
+    current: false
+  }
 ])
 const deleteModal = ref<IDialogDisplay | null>(null)
 const deletingWorkspace = ref(false)
@@ -161,25 +313,48 @@ const colorffy = useColorffyConfig()
 
 /** Computed */
 const tabs = computed<ITabItem[]>(() => [
-  { id: 'profile', label: 'Profile', icon: '&#xe7fd;', panelId: 'settings-profile' },
-  { id: 'appearance', label: 'Appearance', icon: '&#xe40a;', panelId: 'settings-appearance' },
-  { id: 'notifications', label: 'Notifications', icon: '&#xe7f4;', panelId: 'settings-notifications' },
+  {
+    id: 'profile',
+    label: 'Profile',
+    icon: '&#xe7fd;',
+    panelId: 'settings-profile'
+  },
+  {
+    id: 'appearance',
+    label: 'Appearance',
+    icon: '&#xe40a;',
+    panelId: 'settings-appearance'
+  },
+  {
+    id: 'notifications',
+    label: 'Notifications',
+    icon: '&#xe7f4;',
+    panelId: 'settings-notifications'
+  },
   {
     id: 'security',
     label: 'Security',
     icon: '&#xe897;',
     panelId: 'settings-security',
-    badge: twoFactorEnabled.value ? null : { text: '1', variant: 'warning', pill: true }
+    badge: twoFactorEnabled.value
+      ? null
+      : { text: '1', variant: 'warning', pill: true }
   }
 ])
 const bioLength = computed(() => (profile.bio ?? '').length)
 const profileErrors = computed(() => ({
-  name: String(profile.name ?? '').trim() ? [] : ['Add your name so teammates can find you.'],
-  email: isValidEmail(String(profile.email ?? '')) ? [] : ['Enter a valid email, like gian@orbit.app.']
+  name: String(profile.name ?? '').trim()
+    ? []
+    : ['Add your name so teammates can find you.'],
+  email: isValidEmail(String(profile.email ?? ''))
+    ? []
+    : ['Enter a valid email, like gian@orbit.app.']
 }))
 const profileInvalid = computed(() => profileErrors.value.name.length > 0 || profileErrors.value.email.length > 0)
 const avatarSrc = computed(() => photoPreview.value ?? currentUser.avatar)
-const brandErrors = computed(() => !brandColor.value || HEX_PATTERN.test(brandColor.value) ? [] : ['Use a 6-digit hex value, like #004617.'])
+const brandErrors = computed(() => !brandColor.value || HEX_PATTERN.test(brandColor.value)
+  ? []
+  : ['Use a 6-digit hex value, like #004617.'])
 const isCustomBrand = computed(() => (brandColor.value ?? DEFAULT_BRAND).toLowerCase() !== DEFAULT_BRAND)
 const activePreset = computed(() => {
   const brand = (brandColor.value ?? DEFAULT_BRAND).toLowerCase()
@@ -187,7 +362,11 @@ const activePreset = computed(() => {
 })
 const quietLabel = computed(() => {
   const hour = Number(quietStart.value ?? 20)
-  return `${hour > 12 ? hour - 12 : hour}:00 ${hour >= 12 ? 'PM' : 'AM'}`
+  return `${hour > 12
+    ? hour - 12
+    : hour}:00 ${hour >= 12
+    ? 'PM'
+    : 'AM'}`
 })
 const otherSessions = computed(() => sessions.value.filter(session => !session.current).length)
 
@@ -240,7 +419,9 @@ function borderColor(id: string): string {
 function presetPreviewStyle(preset: ThemePreset): Record<string, string> {
   const radii = shapePresets[preset.shape]!
   return {
-    '--preset-border': preset.borders === 'brand' ? 'var(--preset-color)' : borderColor(preset.borders),
+    '--preset-border': preset.borders === 'brand'
+      ? 'var(--preset-color)'
+      : borderColor(preset.borders),
     '--preset-color': `light-dark(${preset.brand}, ${preset.dark})`,
     '--preset-container': radii.container,
     '--preset-field': radii.field,
@@ -298,7 +479,9 @@ function signOutOthers(): void {
     signingOut.value = false
     signOutModal.value?.closeDialog()
     sessions.value = sessions.value.filter(session => session.current)
-    notify('Other sessions signed out', `Signed out of ${count} other ${count === 1 ? 'device' : 'devices'}.`)
+    notify('Other sessions signed out', `Signed out of ${count} other ${count === 1
+      ? 'device'
+      : 'devices'}.`)
   }, 900)
 }
 function exportData(): void {
@@ -336,8 +519,12 @@ watch(photo, (file) => {
   photoPreview.value = URL.createObjectURL(file)
 })
 watch(language, (code) => {
-  colorffy.locale = code === 'es' ? 'es-SV' : 'en-US'
-  colorffy.labels = code === 'es' ? es : en
+  colorffy.locale = code === 'es'
+    ? 'es-SV'
+    : 'en-US'
+  colorffy.labels = code === 'es'
+    ? es
+    : en
 })
 watch(brandColor, (hex) => {
   if (!import.meta.client || !hex || !HEX_PATTERN.test(hex))

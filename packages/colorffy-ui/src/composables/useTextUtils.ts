@@ -26,7 +26,9 @@ export function useTextUtils() {
    * element of array params.
    */
   const isQueryParamNumber = (queryParam: string | number | null | (string | null)[]) => {
-    const value = Array.isArray(queryParam) ? queryParam[0] : queryParam
+    const value = Array.isArray(queryParam)
+      ? queryParam[0]
+      : queryParam
     if (value === undefined || value === null || value === '')
       return false
     return !Number.isNaN(Number(value))

@@ -71,7 +71,12 @@ export const LargeSize: Story = {
 
 export const FastInterval: Story = {
   args: {
-    title: ['Step 1...', 'Step 2...', 'Step 3...', 'Step 4...'],
+    title: [
+      'Step 1...',
+      'Step 2...',
+      'Step 3...',
+      'Step 4...'
+    ],
     interval: 1000,
     size: 'md'
   }

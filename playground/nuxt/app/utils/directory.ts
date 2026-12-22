@@ -47,9 +47,45 @@ export const clients: string[] = [
   'Zephyr Mobility'
 ]
 
-const firstNames = ['Ana', 'Bruno', 'Carla', 'Diego', 'Elena', 'Felipe', 'Gabriela', 'Hugo', 'Irene', 'Javier', 'Lucía', 'Mateo', 'Noa', 'Olivia', 'Pablo']
-const lastNames = ['Álvarez', 'Bennett', 'Castro', 'Duarte', 'Ellis', 'Fuentes', 'García', 'Hale']
-const titles = ['Account manager', 'Data analyst', 'Finance lead', 'Legal counsel', 'Marketing manager', 'Operations lead', 'Product designer', 'Sales director', 'Support lead', 'VP of Engineering']
+const firstNames = [
+  'Ana',
+  'Bruno',
+  'Carla',
+  'Diego',
+  'Elena',
+  'Felipe',
+  'Gabriela',
+  'Hugo',
+  'Irene',
+  'Javier',
+  'Lucía',
+  'Mateo',
+  'Noa',
+  'Olivia',
+  'Pablo'
+]
+const lastNames = [
+  'Álvarez',
+  'Bennett',
+  'Castro',
+  'Duarte',
+  'Ellis',
+  'Fuentes',
+  'García',
+  'Hale'
+]
+const titles = [
+  'Account manager',
+  'Data analyst',
+  'Finance lead',
+  'Legal counsel',
+  'Marketing manager',
+  'Operations lead',
+  'Product designer',
+  'Sales director',
+  'Support lead',
+  'VP of Engineering'
+]
 
 export const companyPeople: DirectoryPerson[] = firstNames.flatMap((first, i) => [0, 1, 2, 3].map(j => ({
   id: `person-${i}-${j}`,

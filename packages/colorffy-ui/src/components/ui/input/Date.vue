@@ -100,11 +100,16 @@ const popupId = computed(() => `${fieldId.value}-popup`)
 
 /** Composables */
 const { hasErrors, describedBy, feedback } = useFieldFeedback(props, fieldId)
-const { isOpen, isAnchored, anchorName, open, close } = useAnchoredPopup(anchorRef, popupRef, { shouldPlace: () => !isSheet() })
+const { isOpen, isAnchored, anchorName, open, close } = useAnchoredPopup(anchorRef, popupRef, {
+  shouldPlace: () => !isSheet()
+})
 const resolvedLocale = useCalendarLocale(() => props.locale)
 
 /** Computed */
-const text = computed<IDateInputLabels>(() => ({ ...l10nCalendar.value, ...l10nDate.value }))
+const text = computed<IDateInputLabels>(() => ({
+  ...l10nCalendar.value,
+  ...l10nDate.value
+}))
 const calendarLabels = computed(() => ({
   previousMonth: text.value.previousMonth,
   nextMonth: text.value.nextMonth,
@@ -117,7 +122,9 @@ const slotMinutes = computed(() => toSlotMinutes(props.timeOptions))
 const useTimeSlots = computed(() => slotMinutes.value.length > 0 && props.mode === 'single')
 const hasTime = computed(() => (!!props.time || slotMinutes.value.length > 0) && !isMultiple.value)
 const withSeconds = computed(() => props.time === 'seconds')
-const timeStep = computed(() => (withSeconds.value ? 1 : Math.max(1, Math.trunc(props.minuteStep) || 1) * 60))
+const timeStep = computed(() => (withSeconds.value
+  ? 1
+  : Math.max(1, Math.trunc(props.minuteStep) || 1) * 60))
 const monthCount = computed(() => props.months ?? (isRange.value ? 2 : 1))
 const useConfirm = computed(() => props.confirm ?? (hasTime.value || isMultiple.value || (isRange.value && props.presets.length > 0)))
 const showRangeFields = computed(() => isRange.value && (hasTime.value || !isField.value))
@@ -126,16 +133,28 @@ const dialogName = computed(() => props.label || text.value.toggle)
 const timeParts = computed<Intl.DateTimeFormatOptions>(() => {
   if (!hasTime.value)
     return {}
-  return withSeconds.value ? { hour: '2-digit', minute: '2-digit', second: '2-digit' } : { hour: '2-digit', minute: '2-digit' }
+  return withSeconds.value
+    ? { hour: '2-digit', minute: '2-digit', second: '2-digit' }
+    : { hour: '2-digit', minute: '2-digit' }
 })
 const dayFormat = computed(() => numericDateFormat(resolvedLocale.value))
-const shortFormat = computed(() => new Intl.DateTimeFormat(resolvedLocale.value, { month: 'short', day: 'numeric', year: 'numeric', ...timeParts.value }))
+const shortFormat = computed(() => new Intl.DateTimeFormat(resolvedLocale.value, {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  ...timeParts.value
+}))
 const displayFormat = computed(() => {
   if (props.format)
     return new Intl.DateTimeFormat(resolvedLocale.value, props.format)
   if (!isField.value)
     return shortFormat.value
-  return new Intl.DateTimeFormat(resolvedLocale.value, { day: '2-digit', month: '2-digit', year: 'numeric', ...timeParts.value })
+  return new Intl.DateTimeFormat(resolvedLocale.value, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    ...timeParts.value
+  })
 })
 const valueText = computed(() => formatValue(model.value, displayFormat.value, isField.value))
 const pattern = computed(() => numericDatePattern(resolvedLocale.value, { day: text.value.dayLetters, month: text.value.monthLetters, year: text.value.yearLetters }))
@@ -149,7 +168,9 @@ const fieldPlaceholder = computed(() => {
     return props.placeholder
   if (isMultiple.value)
     return `${fieldPattern.value}, ${fieldPattern.value}`
-  return isRange.value ? `${fieldPattern.value} – ${fieldPattern.value}` : fieldPattern.value
+  return isRange.value
+    ? `${fieldPattern.value} – ${fieldPattern.value}`
+    : fieldPattern.value
 })
 const activePreset = computed(() => findPreset(model.value))
 const draftPreset = computed(() => findPreset(draft.value))
@@ -169,7 +190,9 @@ const timeSlots = computed<TimeSlot[]>(() => {
 })
 const slotTabIndex = computed(() => {
   const selected = timeSlots.value.findIndex(slot => slot.selected && !slot.disabled)
-  return selected >= 0 ? selected : timeSlots.value.findIndex(slot => !slot.disabled)
+  return selected >= 0
+    ? selected
+    : timeSlots.value.findIndex(slot => !slot.disabled)
 })
 const draftComplete = computed(() => {
   if (isMultiple.value)
@@ -188,15 +211,36 @@ const draftSummary = computed(() => {
 })
 const showClear = computed(() => props.clearable && isField.value && !isLocked.value && (hasValue(model.value) || inputText.value !== ''))
 const rangeSlots = computed(() => [
-  { slot: 'start' as const, label: text.value.from, dateLabel: text.value.startDate, timeLabel: text.value.startTime },
-  { slot: 'end' as const, label: text.value.to, dateLabel: text.value.endDate, timeLabel: text.value.endTime }
+  {
+    slot: 'start' as const,
+    label: text.value.from,
+    dateLabel: text.value.startDate,
+    timeLabel: text.value.startTime
+  },
+  {
+    slot: 'end' as const,
+    label: text.value.to,
+    dateLabel: text.value.endDate,
+    timeLabel: text.value.endTime
+  }
 ])
-const groupClasses = computed(() => ['form-group', 'date-input', { 'form-invalid': hasErrors.value }])
-const labelClasses = computed(() => ['d-block mb-2', { 'visually-hidden': props.hideLabel }])
+const groupClasses = computed(() => [
+  'form-group',
+  'date-input',
+  { 'form-invalid': hasErrors.value }
+])
+const labelClasses = computed(() => [
+  'd-block mb-2',
+  { 'visually-hidden': props.hideLabel }
+])
 const fieldClasses = computed(() => [
   'form-control',
-  props.variant ? `form-${props.variant}` : null,
-  props.size ? `form-${props.size}` : null,
+  props.variant
+    ? `form-${props.variant}`
+    : null,
+  props.size
+    ? `form-${props.size}`
+    : null,
   { 'form-rounded': props.rounded },
   props.customClass
 ])
@@ -208,17 +252,28 @@ const popupAria = computed(() => (isField.value && props.label
 function presetLabel(preset: IDatePreset): string {
   if (preset.label)
     return preset.label
-  return preset.key ? formatLabel(l10nPresets.value[preset.key], preset.params ?? {}) : ''
+  return preset.key
+    ? formatLabel(l10nPresets.value[preset.key], preset.params ?? {})
+    : ''
 }
 function asRange(value: DateValue): IDateRange | null {
-  return value && !(value instanceof Date) && !Array.isArray(value) ? value : null
+  return value && !(value instanceof Date) && !Array.isArray(value)
+    ? value
+    : null
 }
 function hasValue(value: DateValue): boolean {
-  return Array.isArray(value) ? value.length > 0 : value !== null
+  return Array.isArray(value)
+    ? value.length > 0
+    : value !== null
 }
 function sortedDays(dates: Date[]): Date[] {
-  const byDay = new Map(dates.map(date => [dayKey(date), startOfDay(date)]))
-  return [...byDay.values()].sort((a, b) => a.getTime() - b.getTime())
+  const byDay = new Map(dates.map(date => [
+    dayKey(date),
+    startOfDay(date)
+  ]))
+  return [
+    ...byDay.values()
+  ].sort((a, b) => a.getTime() - b.getTime())
 }
 function copyValue(value: DateValue): DateValue {
   if (value instanceof Date)
@@ -226,7 +281,16 @@ function copyValue(value: DateValue): DateValue {
   if (Array.isArray(value))
     return value.map(date => new Date(date))
   const range = asRange(value)
-  return range ? { start: range.start ? new Date(range.start) : null, end: range.end ? new Date(range.end) : null } : null
+  return range
+    ? {
+        start: range.start
+          ? new Date(range.start)
+          : null,
+        end: range.end
+          ? new Date(range.end)
+          : null
+      }
+    : null
 }
 function valuesEqual(a: DateValue, b: DateValue): boolean {
   if (Array.isArray(a) || Array.isArray(b))
@@ -245,8 +309,11 @@ function findPreset(value: DateValue): IDatePreset | null {
 function normalizePreset(preset: IDatePreset): DateValue {
   const value = preset.value()
   if (isMultiple.value) {
-    if (value instanceof Date)
-      return [startOfDay(value)]
+    if (value instanceof Date) {
+      return [
+        startOfDay(value)
+      ]
+    }
     const days: Date[] = []
     for (let day = value.start && startOfDay(value.start); day && value.end && day <= value.end; day = addDays(day, 1)) {
       if (isAllowed(day))
@@ -255,11 +322,22 @@ function normalizePreset(preset: IDatePreset): DateValue {
     return days
   }
   if (!isRange.value) {
-    const date = value instanceof Date ? value : value.start
-    return date && isMidnight(date) ? keepTime(date, draftDate('single') ?? asDate(model.value), false) : date
+    const date = value instanceof Date
+      ? value
+      : value.start
+    return date && isMidnight(date)
+      ? keepTime(date, draftDate('single') ?? asDate(model.value), false)
+      : date
   }
-  const range = value instanceof Date ? { start: startOfDay(value), end: startOfDay(value) } : value
-  const end = range.end && hasTime.value && isMidnight(range.end) ? endOfDay(range.end, withSeconds.value) : range.end
+  const range = value instanceof Date
+    ? {
+        start: startOfDay(value),
+        end: startOfDay(value)
+      }
+    : value
+  const end = range.end && hasTime.value && isMidnight(range.end)
+    ? endOfDay(range.end, withSeconds.value)
+    : range.end
   return { start: range.start, end }
 }
 function formatValue(value: DateValue, formatter: Intl.DateTimeFormat, joined: boolean): string {
@@ -268,7 +346,9 @@ function formatValue(value: DateValue, formatter: Intl.DateTimeFormat, joined: b
   if (Array.isArray(value)) {
     if (joined || value.length === 1)
       return value.map(date => formatter.format(date)).join(', ')
-    return value.length ? formatLabel(text.value.dates, { count: value.length }) : ''
+    return value.length
+      ? formatLabel(text.value.dates, { count: value.length })
+      : ''
   }
   const range = asRange(value)
   if (!range?.start)
@@ -280,10 +360,14 @@ function formatValue(value: DateValue, formatter: Intl.DateTimeFormat, joined: b
     : (formatter as RangeFormat).formatRange(range.start, range.end)
 }
 function formatDay(date: Date | null): string {
-  return date ? dayFormat.value.format(date) : ''
+  return date
+    ? dayFormat.value.format(date)
+    : ''
 }
 function asDate(value: DateValue): Date | null {
-  return value instanceof Date ? value : null
+  return value instanceof Date
+    ? value
+    : null
 }
 function isMidnight(date: Date): boolean {
   return date.getHours() === 0 && date.getMinutes() === 0 && date.getSeconds() === 0
@@ -295,7 +379,9 @@ function isAllowed(date: Date): boolean {
     && !props.disabledDates?.(new Date(day))
 }
 function keepTime(day: Date, source: Date | null, isEnd: boolean): Date {
-  const time = source ?? (isEnd && hasTime.value ? endOfDay(day, withSeconds.value) : null)
+  const time = source ?? (isEnd && hasTime.value
+    ? endOfDay(day, withSeconds.value)
+    : null)
   const next = new Date(day)
   if (time)
     next.setHours(time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds())
@@ -303,11 +389,17 @@ function keepTime(day: Date, source: Date | null, isEnd: boolean): Date {
 }
 function readDate(part: string, fallback: Date | null, isEnd = false): Date | null {
   const dayOnly = parseNumericDate(part, resolvedLocale.value)
-  const date = dayOnly ?? (hasTime.value ? parseNumericDateTime(part, resolvedLocale.value) : null)
+  const date = dayOnly ?? (hasTime.value
+    ? parseNumericDateTime(part, resolvedLocale.value)
+    : null)
   if (!date || !isAllowed(date))
     return null
-  const result = dayOnly ? keepTime(dayOnly, fallback, isEnd) : date
-  return useTimeSlots.value && !isOpenSlot(result) ? null : result
+  const result = dayOnly
+    ? keepTime(dayOnly, fallback, isEnd)
+    : date
+  return useTimeSlots.value && !isOpenSlot(result)
+    ? null
+    : result
 }
 function parseClock(value: string): number | null {
   const match = /^(\d{1,2}):(\d{2})$/.exec(value.trim())
@@ -315,13 +407,18 @@ function parseClock(value: string): number | null {
     return null
   const hours = Number(match[1])
   const minutes = Number(match[2])
-  return hours < 24 && minutes < 60 ? hours * 60 + minutes : null
+  return hours < 24 && minutes < 60
+    ? hours * 60 + minutes
+    : null
 }
 function toSlotMinutes(options: IDateTimeSlots | string[] | null): number[] {
   if (!options)
     return []
-  if (Array.isArray(options))
-    return [...new Set(options.map(parseClock).filter((minutes): minutes is number => minutes !== null))].sort((a, b) => a - b)
+  if (Array.isArray(options)) {
+    return [
+      ...new Set(options.map(parseClock).filter((minutes): minutes is number => minutes !== null))
+    ].sort((a, b) => a - b)
+  }
   const step = Math.max(1, Math.trunc(options.step ?? 30))
   const start = parseClock(options.start ?? '00:00') ?? 0
   const end = parseClock(options.end ?? '23:59') ?? 1439
@@ -352,9 +449,16 @@ function pickSlot(slot: TimeSlot): void {
   }
 }
 function onSlotKeydown(event: KeyboardEvent): void {
-  const options = [...(slotListRef.value?.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])') ?? [])]
+  const options = [
+    ...(slotListRef.value?.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])') ?? [])
+  ]
   const index = options.indexOf(document.activeElement as HTMLElement)
-  const moves: Record<string, number> = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: options.length - 1 }
+  const moves: Record<string, number> = {
+    ArrowDown: index + 1,
+    ArrowUp: index - 1,
+    Home: 0,
+    End: options.length - 1
+  }
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault()
     options[index]?.click()
@@ -376,11 +480,16 @@ function revealSlot(): void {
 // `null` for an empty field, `undefined` for text that isn't an allowed date or range
 function parseText(value: string): DateValue | undefined {
   const typed = value.trim()
-  if (!typed)
-    return isMultiple.value ? [] : null
+  if (!typed) {
+    return isMultiple.value
+      ? []
+      : null
+  }
   if (isMultiple.value) {
     const dates = typed.split(/\s*[,;]\s*/).filter(Boolean).map(part => readDate(part, null))
-    return dates.every(Boolean) ? sortedDays(dates as Date[]) : undefined
+    return dates.every(Boolean)
+      ? sortedDays(dates as Date[])
+      : undefined
   }
   if (!isRange.value)
     return readDate(typed, asDate(model.value)) ?? undefined
@@ -392,12 +501,16 @@ function parseText(value: string): DateValue | undefined {
   const end = readDate(sides[1]!, previous?.end ?? null, true)
   if (!start || !end)
     return undefined
-  return start <= end ? { start, end } : { start: end, end: start }
+  return start <= end
+    ? { start, end }
+    : { start: end, end: start }
 }
 function firstDay(value: DateValue): Date | null {
   if (Array.isArray(value))
     return value[0] ?? null
-  return value instanceof Date ? value : asRange(value)?.start ?? null
+  return value instanceof Date
+    ? value
+    : asRange(value)?.start ?? null
 }
 function draftDate(slot: DateSlot): Date | null {
   if (slot === 'single')
@@ -418,10 +531,14 @@ function revealDay(date: Date, last: boolean): void {
     draftMonth.value = viewStart
     return
   }
-  draftMonth.value = last ? addMonths(startOfMonth(date), 1 - monthCount.value) : startOfMonth(date)
+  draftMonth.value = last
+    ? addMonths(startOfMonth(date), 1 - monthCount.value)
+    : startOfMonth(date)
 }
 function commit(value: DateValue): void {
-  const next = copyValue(isMultiple.value && value === null ? [] : value)
+  const next = copyValue(isMultiple.value && value === null
+    ? []
+    : value)
   model.value = next
   editing.value = false
   inputText.value = formatValue(next, displayFormat.value, true)
@@ -441,7 +558,9 @@ async function openPopup(focusCalendar: boolean): Promise<void> {
   if (isLocked.value)
     return
   if (!isOpen.value) {
-    const typed = editing.value ? parseText(inputText.value) : undefined
+    const typed = editing.value
+      ? parseText(inputText.value)
+      : undefined
     draft.value = copyValue(typed ?? model.value)
     draftMonth.value = null
     await open()
@@ -461,7 +580,9 @@ function closePopup(returnFocus: boolean): void {
     focusTrigger()
 }
 function focusTrigger(): void {
-  const target = isField.value ? fieldRef.value : anchorRef.value?.querySelector<HTMLElement>('button')
+  const target = isField.value
+    ? fieldRef.value
+    : anchorRef.value?.querySelector<HTMLElement>('button')
   target?.focus()
 }
 function cancel(): void {
@@ -488,20 +609,30 @@ function togglePopup(): void {
 }
 function onCalendarChange(value: CalendarValue): void {
   if (isMultiple.value) {
-    draft.value = sortedDays(Array.isArray(value) ? value : [])
+    draft.value = sortedDays(Array.isArray(value)
+      ? value
+      : [])
     if (!useConfirm.value)
       commit(draft.value)
     return
   }
   if (!isRange.value) {
-    draft.value = value instanceof Date ? value : null
+    draft.value = value instanceof Date
+      ? value
+      : null
     return
   }
-  const range = value && !(value instanceof Date) && !Array.isArray(value) ? value : { start: null, end: null }
+  const range = value && !(value instanceof Date) && !Array.isArray(value)
+    ? value
+    : { start: null, end: null }
   const previous = asRange(draft.value)
   draft.value = {
-    start: range.start ? keepTime(range.start, previous?.start ?? null, false) : null,
-    end: range.end ? keepTime(range.end, previous?.end ?? null, true) : null
+    start: range.start
+      ? keepTime(range.start, previous?.start ?? null, false)
+      : null,
+    end: range.end
+      ? keepTime(range.end, previous?.end ?? null, true)
+      : null
   }
 }
 function onCalendarSelect(): void {
@@ -513,7 +644,9 @@ function onCalendarSelect(): void {
 function onPreset(preset: IDatePreset): void {
   const value = normalizePreset(preset)
   draft.value = copyValue(value)
-  draftMonth.value = firstDay(value) ? startOfMonth(firstDay(value)!) : null
+  draftMonth.value = firstDay(value)
+    ? startOfMonth(firstDay(value)!)
+    : null
   if (!useConfirm.value) {
     commit(value)
     if (!isMultiple.value)
@@ -538,13 +671,17 @@ function onRangeDate(slot: 'start' | 'end', event: Event): void {
 }
 function onTime(slot: DateSlot, event: Event): void {
   const date = draftDate(slot)
-  const next = date ? withTimeInputValue(date, (event.target as HTMLInputElement).value) : null
+  const next = date
+    ? withTimeInputValue(date, (event.target as HTMLInputElement).value)
+    : null
   if (next)
     setDraftDate(slot, next)
 }
 function setNow(slot: DateSlot): void {
   const now = new Date()
-  now.setSeconds(withSeconds.value ? now.getSeconds() : 0, 0)
+  now.setSeconds(withSeconds.value
+    ? now.getSeconds()
+    : 0, 0)
   revealDay(now, slot === 'end')
   setDraftDate(slot, now)
 }
@@ -620,7 +757,10 @@ watch(valueText, (value) => {
 watch(model, (value) => {
   emit('update', value)
 })
-watch([isOpen, () => draftDate('single')?.toDateString()], ([open]) => {
+watch([
+  isOpen,
+  () => draftDate('single')?.toDateString()
+], ([open]) => {
   if (open && useTimeSlots.value)
     revealSlot()
 })

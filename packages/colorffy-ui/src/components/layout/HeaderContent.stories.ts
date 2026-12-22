@@ -13,7 +13,10 @@ const meta = {
     headline: { control: 'text' },
     title: { control: 'text' },
     subtitle: { control: 'text' },
-    size: { control: 'select', options: ['sm', 'md', 'lg', 'xl', '2xl'] },
+    size: {
+      control: 'select',
+      options: ['sm', 'md', 'lg', 'xl', '2xl']
+    },
     hideActionsWhenNarrow: { control: 'boolean' },
     backButton: { control: 'boolean' },
     backButtonLabel: { control: 'text' },

@@ -12,7 +12,10 @@ const props = withDefaults(defineProps<IFooterGroupProps>(), {
 
 /** Computed */
 const groupClasses = computed(() => [`footer-${props.direction}`, props.customClass])
-const titleClasses = computed(() => ['footer-group-title', props.overline ? 'footer-group-title-overline' : null])
+const titleClasses = computed(() => [
+  'footer-group-title',
+  props.overline ? 'footer-group-title-overline' : null
+])
 const wrapsLinks = computed(() => props.direction === 'row' && Boolean(props.title))
 </script>
 

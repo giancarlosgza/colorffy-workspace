@@ -21,22 +21,59 @@ const meta: Meta<typeof UiConfigProvider> = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const presets = [datePresets.today(), datePresets.lastDays(7), datePresets.thisMonth(), datePresets.lastMonth()]
-const team = ['Ana', 'Bruno', 'Carla', 'Diego', 'Elena']
+const presets = [
+  datePresets.today(),
+  datePresets.lastDays(7),
+  datePresets.thisMonth(),
+  datePresets.lastMonth()
+]
+const team = [
+  'Ana',
+  'Bruno',
+  'Carla',
+  'Diego',
+  'Elena'
+]
 
 export const Languages: Story = {
   render: () => ({
-    components: { UiConfigProvider, UiButtonToggleGroup, UiInputDate, UiInputCombobox, UiInputMultiSelect, UiPagination, UiDatatable },
+    components: {
+      UiConfigProvider,
+      UiButtonToggleGroup,
+      UiInputDate,
+      UiInputCombobox,
+      UiInputMultiSelect,
+      UiPagination,
+      UiDatatable
+    },
     setup() {
       const language = ref('es')
-      const options = [{ id: 'es', title: 'Español' }, { id: 'en', title: 'English' }]
-      const labels = computed(() => (language.value === 'es' ? es : en))
-      const locale = computed(() => (language.value === 'es' ? 'es-SV' : 'en-US'))
+      const options = [
+        { id: 'es', title: 'Español' },
+        { id: 'en', title: 'English' }
+      ]
+      const labels = computed(() => (language.value === 'es'
+        ? es
+        : en))
+      const locale = computed(() => (language.value === 'es'
+        ? 'es-SV'
+        : 'en-US'))
       const period = ref<Date | IDateRange | null>(presets[1]!.value())
       const lead = ref<string | null>(null)
       const reviewers = ref<string[]>(['Ana', 'Bruno', 'Carla'])
       const page = ref(3)
-      return { language, options, labels, locale, period, presets, lead, reviewers, team, page }
+      return {
+        language,
+        options,
+        labels,
+        locale,
+        period,
+        presets,
+        lead,
+        reviewers,
+        team,
+        page
+      }
     },
     template: `
       <div style="max-width: 640px; display: grid; gap: 1rem;">

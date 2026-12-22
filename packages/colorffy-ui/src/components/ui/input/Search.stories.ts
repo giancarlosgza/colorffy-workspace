@@ -11,8 +11,19 @@ const meta: Meta<typeof UiInputSearch> = {
     placeholder: { control: 'text' },
     clearLabel: { control: 'text' },
     hideLabel: { control: 'boolean' },
-    variant: { control: 'select', options: [null, 'filled', 'outline', 'transparent'] },
-    size: { control: 'select', options: [null, 'sm', 'lg'] },
+    variant: {
+      control: 'select',
+      options: [
+        null,
+        'filled',
+        'outline',
+        'transparent'
+      ]
+    },
+    size: {
+      control: 'select',
+      options: [null, 'sm', 'lg']
+    },
     rounded: { control: 'boolean' },
     disabled: { control: 'boolean' }
   }

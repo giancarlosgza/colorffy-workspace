@@ -15,7 +15,9 @@ const props = withDefaults(defineProps<IFooterItemProps>(), {
 
 /** Computed */
 const linkTarget = computed(() => props.to || props.href || null)
-const routerComponent = computed(() => (props.as && props.as !== 'a' ? props.as : null))
+const routerComponent = computed(() => (props.as && props.as !== 'a'
+  ? props.as
+  : null))
 const isExternalLink = computed(() => typeof linkTarget.value === 'string' && /^(?:https?:|mailto:|tel:|\/\/)/.test(linkTarget.value))
 const usesAnchor = computed(() => isExternalLink.value || routerComponent.value === null)
 const isLink = computed(() => linkTarget.value !== null && (typeof linkTarget.value === 'string' || !usesAnchor.value))
@@ -25,7 +27,11 @@ const resolvedTag = computed(() => {
 
   return usesAnchor.value ? 'a' : routerComponent.value
 })
-const itemClasses = computed(() => ['footer-item', isLink.value ? null : 'anchor-link', props.customClass])
+const itemClasses = computed(() => [
+  'footer-item',
+  isLink.value ? null : 'anchor-link',
+  props.customClass
+])
 const linkAttrs = computed(() => {
   if (!isLink.value)
     return {}

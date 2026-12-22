@@ -30,12 +30,16 @@ const optionRefs = ref<(HTMLElement | null)[]>([])
 /** Computed */
 const rovingIndex = computed(() => {
   const activeIndex = props.options.findIndex(o => isSelected(o) && !o.disabled)
-  return activeIndex !== -1 ? activeIndex : props.options.findIndex(o => !o.disabled)
+  return activeIndex !== -1
+    ? activeIndex
+    : props.options.findIndex(o => !o.disabled)
 })
 
 /** Methods */
 function isSelected(option: IButtonToggleOption): boolean {
-  return model.value !== undefined ? model.value === option.id : !!option.active
+  return model.value !== undefined
+    ? model.value === option.id
+    : !!option.active
 }
 function setOptionRef(el: Element | ComponentPublicInstance | null, index: number): void {
   optionRefs.value[index] = (el as HTMLElement) ?? null

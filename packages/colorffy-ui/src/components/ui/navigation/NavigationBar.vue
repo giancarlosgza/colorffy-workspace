@@ -58,7 +58,9 @@ function getLinkProps(to: string | object, ariaLabel: string, isActive: boolean)
   }
 
   if (props.as === 'a' || isExternal) {
-    const href = typeof to === 'string' ? to : ''
+    const href = typeof to === 'string'
+      ? to
+      : ''
     return {
       ...baseProps,
       href,

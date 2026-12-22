@@ -8,7 +8,16 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['default', 'primary', 'secondary', 'accent', 'success', 'warning', 'danger', 'outline']
+      options: [
+        'default',
+        'primary',
+        'secondary',
+        'accent',
+        'success',
+        'warning',
+        'danger',
+        'outline'
+      ]
     },
     text: { control: 'text' },
     iconCode: { control: 'text' },

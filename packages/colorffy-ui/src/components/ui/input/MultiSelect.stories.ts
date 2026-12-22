@@ -16,8 +16,19 @@ const meta: Meta<typeof UiInputMultiSelect> = {
     max: { control: 'number' },
     maxChips: { control: 'number' },
     maxChipsLabel: { control: 'text' },
-    variant: { control: 'select', options: [null, 'filled', 'outline', 'transparent'] },
-    size: { control: 'select', options: [null, 'sm', 'lg'] },
+    variant: {
+      control: 'select',
+      options: [
+        null,
+        'filled',
+        'outline',
+        'transparent'
+      ]
+    },
+    size: {
+      control: 'select',
+      options: [null, 'sm', 'lg']
+    },
     rounded: { control: 'boolean' },
     disabled: { control: 'boolean' },
     readonly: { control: 'boolean' }
@@ -49,16 +60,65 @@ function useFakeSearch<T>(source: T[], text: (item: T) => string) {
   return { results, loading, search }
 }
 
-const labels = ['Bug', 'Design', 'Docs', 'Frontend', 'Backend', 'Infra', 'Research', 'Security', 'Performance', 'Accessibility', 'Marketing', 'Q4']
+const labels = [
+  'Bug',
+  'Design',
+  'Docs',
+  'Frontend',
+  'Backend',
+  'Infra',
+  'Research',
+  'Security',
+  'Performance',
+  'Accessibility',
+  'Marketing',
+  'Q4'
+]
 
 const members = [
-  { id: 'maya', name: 'Maya Chen', team: 'Design', role: 'Product designer' },
-  { id: 'zoe', name: 'Zoe Martin', team: 'Design', role: 'Brand designer' },
-  { id: 'leo', name: 'Leo Martins', team: 'Engineering', role: 'Frontend engineer' },
-  { id: 'ava', name: 'Ava Johnson', team: 'Engineering', role: 'Backend engineer' },
-  { id: 'noah', name: 'Noah Patel', team: 'Engineering', role: 'QA engineer', away: true },
-  { id: 'ines', name: 'Inés Duarte', team: 'Marketing', role: 'Content lead' },
-  { id: 'sofia', name: 'Sofia Rossi', team: 'Marketing', role: 'Marketing manager' }
+  {
+    id: 'maya',
+    name: 'Maya Chen',
+    team: 'Design',
+    role: 'Product designer'
+  },
+  {
+    id: 'zoe',
+    name: 'Zoe Martin',
+    team: 'Design',
+    role: 'Brand designer'
+  },
+  {
+    id: 'leo',
+    name: 'Leo Martins',
+    team: 'Engineering',
+    role: 'Frontend engineer'
+  },
+  {
+    id: 'ava',
+    name: 'Ava Johnson',
+    team: 'Engineering',
+    role: 'Backend engineer'
+  },
+  {
+    id: 'noah',
+    name: 'Noah Patel',
+    team: 'Engineering',
+    role: 'QA engineer',
+    away: true
+  },
+  {
+    id: 'ines',
+    name: 'Inés Duarte',
+    team: 'Marketing',
+    role: 'Content lead'
+  },
+  {
+    id: 'sofia',
+    name: 'Sofia Rossi',
+    team: 'Marketing',
+    role: 'Marketing manager'
+  }
 ]
 
 export const Default: Story = {
@@ -130,7 +190,18 @@ export const MaxChips: Story = {
     components: { UiInputMultiSelect },
     setup() {
       const keywords = ref(['Vivid', 'Pastel'])
-      const options = ['Vivid', 'Pastel', 'Warm', 'Cool', 'Earthy', 'Neon', 'Muted', 'Monochrome', 'Retro', 'Gradient']
+      const options = [
+        'Vivid',
+        'Pastel',
+        'Warm',
+        'Cool',
+        'Earthy',
+        'Neon',
+        'Muted',
+        'Monochrome',
+        'Retro',
+        'Gradient'
+      ]
       return { keywords, options }
     },
     template: `
@@ -282,7 +353,10 @@ export const RemoteSearch: Story = {
     components: { UiInputMultiSelect },
     setup() {
       const people = ref<string[]>([])
-      return { people, ...useFakeSearch(members, member => member.name) }
+      return {
+        people,
+        ...useFakeSearch(members, member => member.name)
+      }
     },
     template: `
       <div style="max-width: 420px;">

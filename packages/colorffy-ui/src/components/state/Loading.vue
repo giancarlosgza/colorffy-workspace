@@ -42,7 +42,9 @@ const loadingClasses = computed<(string | string[])[]>(() => {
   return classes
 })
 const spinnerSizeValue = computed(() => {
-  return typeof props.spinnerSize === 'number' ? `${props.spinnerSize}px` : props.spinnerSize
+  return typeof props.spinnerSize === 'number'
+    ? `${props.spinnerSize}px`
+    : props.spinnerSize
 })
 const ariaAttributes = computed(() => {
   const attributes: Record<string, string> = {}

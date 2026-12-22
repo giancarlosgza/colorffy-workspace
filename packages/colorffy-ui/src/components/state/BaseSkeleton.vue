@@ -63,18 +63,25 @@ const skeletonStyles = computed(() => {
   const styles: Record<string, string> = {}
 
   if (props.width) {
-    styles.width = typeof props.width === 'number' ? `${props.width}px` : props.width
+    styles.width = typeof props.width === 'number'
+      ? `${props.width}px`
+      : props.width
   }
 
   if (props.height) {
-    styles.height = typeof props.height === 'number' ? `${props.height}px` : props.height
+    styles.height = typeof props.height === 'number'
+      ? `${props.height}px`
+      : props.height
   }
 
   if (props.skeletonStyles) {
     if (typeof props.skeletonStyles === 'string') {
       return [styles, props.skeletonStyles]
     } else {
-      return { ...styles, ...props.skeletonStyles }
+      return {
+        ...styles,
+        ...props.skeletonStyles
+      }
     }
   }
 

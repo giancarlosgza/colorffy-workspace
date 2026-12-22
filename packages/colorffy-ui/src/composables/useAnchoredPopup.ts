@@ -37,7 +37,14 @@ export function useAnchoredPopup(
     const style = list.style
     // A popup the stylesheet places itself, such as a bottom sheet, drops the script's coordinates
     if (options.shouldPlace && !options.shouldPlace()) {
-      for (const property of ['top', 'bottom', 'left', 'right', 'minWidth', 'maxHeight'] as const)
+      for (const property of [
+        'top',
+        'bottom',
+        'left',
+        'right',
+        'minWidth',
+        'maxHeight'
+      ] as const)
         style[property] = ''
       return
     }
@@ -55,8 +62,12 @@ export function useAnchoredPopup(
     const above = rect.top - offset - VIEWPORT_GAP
     const openAbove = below < Math.min(list.scrollHeight, maxHeight) && above > below
 
-    style.top = openAbove ? 'auto' : `${rect.bottom}px`
-    style.bottom = openAbove ? `${viewHeight - rect.top}px` : 'auto'
+    style.top = openAbove
+      ? 'auto'
+      : `${rect.bottom}px`
+    style.bottom = openAbove
+      ? `${viewHeight - rect.top}px`
+      : 'auto'
     style.maxHeight = `${Math.max(Math.min(maxHeight, openAbove ? above : below), 0)}px`
 
     // Align to the anchor's start edge, kept inside the viewport
@@ -118,5 +129,11 @@ export function useAnchoredPopup(
 
   onBeforeUnmount(stopTracking)
 
-  return { isOpen, isAnchored, anchorName, open, close }
+  return {
+    isOpen,
+    isAnchored,
+    anchorName,
+    open,
+    close
+  }
 }

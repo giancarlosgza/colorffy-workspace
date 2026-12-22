@@ -8,11 +8,30 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['filled', 'tonal', 'outline', 'text', 'link', 'chip', 'cta', 'gradient', 'frosted']
+      options: [
+        'filled',
+        'tonal',
+        'outline',
+        'text',
+        'link',
+        'chip',
+        'cta',
+        'gradient',
+        'frosted'
+      ]
     },
     color: {
       control: 'select',
-      options: ['primary', 'secondary', 'accent', 'neutral', 'success', 'warning', 'danger', 'transparent']
+      options: [
+        'primary',
+        'secondary',
+        'accent',
+        'neutral',
+        'success',
+        'warning',
+        'danger',
+        'transparent'
+      ]
     },
     size: {
       control: 'select',

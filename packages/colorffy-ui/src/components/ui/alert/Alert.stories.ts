@@ -14,7 +14,17 @@ const meta = {
     },
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'accent', 'neutral', 'success', 'warning', 'danger', 'transparent', 'default']
+      options: [
+        'primary',
+        'secondary',
+        'accent',
+        'neutral',
+        'success',
+        'warning',
+        'danger',
+        'transparent',
+        'default'
+      ]
     },
     title: { control: 'text' },
     message: { control: 'text' },

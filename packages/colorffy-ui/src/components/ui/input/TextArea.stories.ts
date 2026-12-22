@@ -18,7 +18,12 @@ const meta: Meta<typeof UiInputTextArea> = {
     maxlength: { control: 'number' },
     resize: {
       control: 'select',
-      options: ['none', 'both', 'horizontal', 'vertical']
+      options: [
+        'none',
+        'both',
+        'horizontal',
+        'vertical'
+      ]
     }
   }
 }

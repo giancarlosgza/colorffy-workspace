@@ -14,13 +14,22 @@ const items = [
   { id: 2, name: 'Al', total: 1 },
   { id: 3, name: 'Cy', total: 2 }
 ]
-const actions = () => [h('a', { href: '#open' }, 'Open'), h('button', { type: 'button' }, 'Edit')]
+function actions() {
+  return [
+    h('a', { href: '#open' }, 'Open'),
+    h('button', { type: 'button' }, 'Edit')
+  ]
+}
 
 function names(root: ParentNode) {
-  return [...root.querySelectorAll('tbody tr')].map(row => get(row, 'td:not(.table-select-col)').textContent?.trim())
+  return [
+    ...root.querySelectorAll('tbody tr')
+  ].map(row => get(row, 'td:not(.table-select-col)').textContent?.trim())
 }
 function header(root: ParentNode, label: string) {
-  return [...root.querySelectorAll<HTMLElement>('th')].find(th => th.textContent?.includes(label))!
+  return [
+    ...root.querySelectorAll<HTMLElement>('th')
+  ].find(th => th.textContent?.includes(label))!
 }
 
 describe('row click', () => {
@@ -55,7 +64,12 @@ describe('row click', () => {
 
   it('ignores the checkbox cell', async () => {
     const onRowClick = vi.fn()
-    const root = await mount(UiDatatable, { columns, items, selectable: true, onRowClick })
+    const root = await mount(UiDatatable, {
+      columns,
+      items,
+      selectable: true,
+      onRowClick
+    })
     get(root, 'tbody .table-select-col').click()
     expect(onRowClick).not.toHaveBeenCalled()
   })
@@ -101,7 +115,12 @@ describe('select on row click', () => {
 
 describe('sort', () => {
   it('sorts by itself, from the default sort', async () => {
-    const root = await mount(UiDatatable, { columns, items, defaultSortKey: 'name', defaultSortOrder: 'desc' })
+    const root = await mount(UiDatatable, {
+      columns,
+      items,
+      defaultSortKey: 'name',
+      defaultSortOrder: 'desc'
+    })
     expect(names(root)).toEqual(['Cy', 'Bea', 'Al'])
     await userEvent.click(header(root, 'Name'))
     expect(names(root)).toEqual(['Al', 'Bea', 'Cy'])

@@ -14,7 +14,13 @@ const meta: Meta<typeof UiAvatar> = {
     initials: { control: 'text' },
     status: {
       control: 'select',
-      options: [null, 'online', 'busy', 'away', 'offline']
+      options: [
+        null,
+        'online',
+        'busy',
+        'away',
+        'offline'
+      ]
     }
   }
 }

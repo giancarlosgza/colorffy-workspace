@@ -45,7 +45,9 @@ const jsonLd = computed(() => {
       '@type': 'ListItem',
       'position': i + 1,
       'name': item.label,
-      ...(url ? { item: url } : {})
+      ...(url
+        ? { item: url }
+        : {})
     }
   })
   const data = {
@@ -71,7 +73,9 @@ function useAnchor(item: IBreadcrumbItem): boolean {
   return typeof linkTarget(item) === 'string' && (props.as === 'a' || isExternal(item))
 }
 function resolveTag(item: IBreadcrumbItem): string | object {
-  return useAnchor(item) ? 'a' : props.as
+  return useAnchor(item)
+    ? 'a'
+    : props.as
 }
 function linkProps(item: IBreadcrumbItem): Record<string, unknown> {
   const target = linkTarget(item)

@@ -35,8 +35,12 @@ export function mergeLabels(base: ColorffyLabelsInput, extra?: ColorffyLabelsInp
   if (!extra)
     return base
   const merged: Record<string, object | undefined> = { ...base }
-  for (const [group, texts] of Object.entries(extra))
-    merged[group] = { ...merged[group], ...withoutEmpty(texts) }
+  for (const [group, texts] of Object.entries(extra)) {
+    merged[group] = {
+      ...merged[group],
+      ...withoutEmpty(texts)
+    }
+  }
   return merged as ColorffyLabelsInput
 }
 
@@ -60,7 +64,9 @@ export function useLabels<Group extends LabelGroup>(
 export function formatLabel(text: LabelTemplate, values: Record<string, string | number>): string {
   if (typeof text === 'function')
     return text(values)
-  return text.replace(/\{(\w+)\}/g, (match, name: string) => (name in values ? String(values[name]) : match))
+  return text.replace(/\{(\w+)\}/g, (match, name: string) => (name in values
+    ? String(values[name])
+    : match))
 }
 
 function withoutEmpty<T extends object>(texts: T | null | undefined): Partial<T> {

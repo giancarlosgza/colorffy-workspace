@@ -74,7 +74,9 @@ function onTriggerKeydown(event: KeyboardEvent): void {
   if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')
     return
   event.preventDefault()
-  focusOnShow = event.key === 'ArrowUp' ? 'last' : 'first'
+  focusOnShow = event.key === 'ArrowUp'
+    ? 'last'
+    : 'first'
   if (isOpen.value)
     focusItem(focusOnShow)
   else

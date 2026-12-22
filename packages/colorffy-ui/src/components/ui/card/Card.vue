@@ -20,7 +20,9 @@ const props = withDefaults(defineProps<ICardProps>(), {
 /** Computed */
 const linkTarget = computed(() => props.to || props.href || null)
 const isLink = computed(() => linkTarget.value !== null)
-const resolvedTag = computed(() => (isLink.value ? (props.as || 'a') : 'div'))
+const resolvedTag = computed(() => (isLink.value
+  ? (props.as || 'a')
+  : 'div'))
 const isExternalLink = computed(() => {
   const target = linkTarget.value
   return typeof target === 'string' && /^(?:https?:|mailto:|tel:|\/\/)/.test(target)

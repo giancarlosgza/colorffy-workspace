@@ -38,7 +38,9 @@ const upcomingTasks = computed(() => openTasks.value.filter(task => !task.overdu
 const overdueTasks = computed(() => openTasks.value.filter(task => task.overdue))
 const completedTasks = computed(() => myTasks.value.filter(task => task.status === 'done'))
 const dueTodayCount = computed(() => upcomingTasks.value.filter(task => task.due === 'Today').length)
-const fabActions = computed(() => (fabOpen.value ? quickActions : []))
+const fabActions = computed(() => (fabOpen.value
+  ? quickActions
+  : []))
 const visibleTasks = computed(() => {
   if (taskTab.value === 'overdue')
     return overdueTasks.value
@@ -49,20 +51,40 @@ const visibleTasks = computed(() => {
 const summary = computed(() => {
   const today = dueTodayCount.value
   const late = overdueTasks.value.length
-  const todayLabel = `${today} ${today === 1 ? 'task' : 'tasks'}`
+  const todayLabel = `${today} ${today === 1
+    ? 'task'
+    : 'tasks'}`
 
   if (today && late)
     return `You have ${todayLabel} due today and ${late} overdue.`
   if (today)
     return `You have ${todayLabel} due today.`
-  if (late)
-    return `Nothing due today, but ${late} ${late === 1 ? 'task is' : 'tasks are'} overdue.`
+  if (late) {
+    return `Nothing due today, but ${late} ${late === 1
+      ? 'task is'
+      : 'tasks are'} overdue.`
+  }
   return 'Your day is clear. Nice work.'
 })
 const taskTabs = computed<ITabItem[]>(() => [
-  { id: 'upcoming', label: 'Upcoming', panelId: 'my-tasks-panel', badge: countBadge(upcomingTasks.value.length, 'tonal tonal-primary') },
-  { id: 'overdue', label: 'Overdue', panelId: 'my-tasks-panel', badge: countBadge(overdueTasks.value.length, 'danger') },
-  { id: 'completed', label: 'Completed', panelId: 'my-tasks-panel', badge: countBadge(completedTasks.value.length, 'tonal tonal-success') }
+  {
+    id: 'upcoming',
+    label: 'Upcoming',
+    panelId: 'my-tasks-panel',
+    badge: countBadge(upcomingTasks.value.length, 'tonal tonal-primary')
+  },
+  {
+    id: 'overdue',
+    label: 'Overdue',
+    panelId: 'my-tasks-panel',
+    badge: countBadge(overdueTasks.value.length, 'danger')
+  },
+  {
+    id: 'completed',
+    label: 'Completed',
+    panelId: 'my-tasks-panel',
+    badge: countBadge(completedTasks.value.length, 'tonal tonal-success')
+  }
 ])
 const emptyTaskMessage = computed(() => {
   if (taskTab.value === 'overdue')
@@ -102,13 +124,23 @@ const stats = computed(() => [
 
 /** Methods */
 function themeColor(color: Intent): ThemeColor {
-  return color === 'muted' ? 'neutral' : color
+  return color === 'muted'
+    ? 'neutral'
+    : color
 }
 function tonalVariant(color: Intent): string {
-  return color === 'muted' ? 'tonal tonal-default' : `tonal tonal-${color}`
+  return color === 'muted'
+    ? 'tonal tonal-default'
+    : `tonal tonal-${color}`
 }
 function countBadge(count: number, variant: string): ITabItem['badge'] {
-  return count ? { text: String(count), variant, pill: true } : null
+  return count
+    ? {
+        text: String(count),
+        variant,
+        pill: true
+      }
+    : null
 }
 function projectName(task: Task): string {
   return projectById(task.projectId)?.name ?? 'No project'
@@ -116,19 +148,27 @@ function projectName(task: Task): string {
 function dueLabel(task: Task): string {
   if (task.status === 'done')
     return 'Done'
-  return task.overdue ? `Due ${task.due}` : task.due
+  return task.overdue
+    ? `Due ${task.due}`
+    : task.due
 }
 function dueClass(task: Task): string {
   if (task.status === 'done')
     return 'text-muted'
   if (task.overdue)
     return 'text-danger-emphasis fw-700'
-  return task.due === 'Today' ? 'text-warning-emphasis fw-600' : 'text-muted'
+  return task.due === 'Today'
+    ? 'text-warning-emphasis fw-600'
+    : 'text-muted'
 }
 function avatarFor(member: Member): IAvatarProps {
   return member.avatar
     ? { src: member.avatar, alt: member.name }
-    : { initials: member.initials, alt: member.name, color: themeColor(member.color) }
+    : {
+        initials: member.initials,
+        alt: member.name,
+        color: themeColor(member.color)
+      }
 }
 function memberNames(project: Project): string {
   return project.memberIds.map(id => memberById(id).name).join(', ')
@@ -136,17 +176,23 @@ function memberNames(project: Project): string {
 function progressBarClass(project: Project): string | null {
   if (project.status === 'off-track')
     return 'bg-danger'
-  return project.status === 'at-risk' ? 'bg-warning' : null
+  return project.status === 'at-risk'
+    ? 'bg-warning'
+    : null
 }
 function projectRowClass(index: number): string {
   if (index === 0)
     return 'pb-3'
-  return index === homeProjects.length - 1 ? 'border border-top pt-3' : 'border border-top py-3'
+  return index === homeProjects.length - 1
+    ? 'border border-top pt-3'
+    : 'border border-top py-3'
 }
 function describe(id: string) {
   const entry = activity.find(item => item.id === id)
   return {
-    actor: entry ? memberById(entry.actorId).name : '',
+    actor: entry
+      ? memberById(entry.actorId).name
+      : '',
     action: entry?.action ?? '',
     target: entry?.target ?? ''
   }
@@ -162,7 +208,9 @@ function createTask() {
   draftCount += 1
   myTasks.value.unshift({
     id: `draft-${draftCount}`,
-    title: draftCount === 1 ? 'Untitled task' : `Untitled task ${draftCount}`,
+    title: draftCount === 1
+      ? 'Untitled task'
+      : `Untitled task ${draftCount}`,
     projectId: '',
     assigneeId: currentUser.id,
     due: 'Today',

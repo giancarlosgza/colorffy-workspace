@@ -38,10 +38,17 @@ const linkProps = computed(() => {
   if (props.as === 'button')
     return { type: 'button', disabled: props.disabled }
 
-  if (props.as === 'a')
-    return { href: typeof props.to === 'string' ? props.to : undefined }
+  if (props.as === 'a') {
+    return {
+      href: typeof props.to === 'string'
+        ? props.to
+        : undefined
+    }
+  }
 
-  return typeof props.as === 'string' ? {} : { to: props.to ?? undefined }
+  return typeof props.as === 'string'
+    ? {}
+    : { to: props.to ?? undefined }
 })
 // A row that only holds other controls isn't a menu item
 const isInteractive = computed(() => props.as !== 'div' && props.as !== 'span')

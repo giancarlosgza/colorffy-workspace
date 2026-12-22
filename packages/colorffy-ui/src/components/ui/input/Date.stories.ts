@@ -12,14 +12,36 @@ const meta: Meta<typeof UiInputDate> = {
   tags: ['autodocs'],
   argTypes: {
     label: { control: 'text' },
-    mode: { control: 'select', options: ['single', 'range'] },
-    trigger: { control: 'select', options: ['field', 'button'] },
-    months: { control: { type: 'number', min: 1, max: 3 } },
+    mode: {
+      control: 'select',
+      options: ['single', 'range']
+    },
+    trigger: {
+      control: 'select',
+      options: ['field', 'button']
+    },
+    months: {
+      control: { type: 'number', min: 1, max: 3 }
+    },
     locale: { control: 'text' },
-    confirm: { control: 'select', options: [null, true, false] },
+    confirm: {
+      control: 'select',
+      options: [null, true, false]
+    },
     clearable: { control: 'boolean' },
-    variant: { control: 'select', options: [null, 'filled', 'outline', 'transparent'] },
-    size: { control: 'select', options: [null, 'sm', 'lg'] },
+    variant: {
+      control: 'select',
+      options: [
+        null,
+        'filled',
+        'outline',
+        'transparent'
+      ]
+    },
+    size: {
+      control: 'select',
+      options: [null, 'sm', 'lg']
+    },
     disabled: { control: 'boolean' },
     readonly: { control: 'boolean' }
   }
@@ -42,7 +64,9 @@ const rangePresets = [
 function describe(value: Date | IDateRange | null): string {
   if (value instanceof Date)
     return value.toDateString()
-  return value ? `${value.start?.toDateString() ?? '—'} → ${value.end?.toDateString() ?? '—'}` : 'null'
+  return value
+    ? `${value.start?.toDateString() ?? '—'} → ${value.end?.toDateString() ?? '—'}`
+    : 'null'
 }
 
 export const Default: Story = {
@@ -121,8 +145,14 @@ export const SingleWithPresets: Story = {
       const snooze = ref<Date | IDateRange | null>(null)
       const presets = [
         datePresets.tomorrow(),
-        { label: 'Next Monday', value: () => new Date(today.getFullYear(), today.getMonth(), today.getDate() + ((8 - today.getDay()) % 7 || 7)) },
-        { label: 'In a month', value: () => new Date(today.getFullYear(), today.getMonth() + 1, today.getDate()) }
+        {
+          label: 'Next Monday',
+          value: () => new Date(today.getFullYear(), today.getMonth(), today.getDate() + ((8 - today.getDay()) % 7 || 7))
+        },
+        {
+          label: 'In a month',
+          value: () => new Date(today.getFullYear(), today.getMonth() + 1, today.getDate())
+        }
       ]
       const summary = computed(() => describe(snooze.value))
       return { snooze, summary, presets, today }
@@ -142,8 +172,13 @@ export const WithTime: Story = {
     setup() {
       const today = new Date()
       const reminder = ref<Date | IDateRange | null>(null)
-      const presets = [datePresets.today(), datePresets.tomorrow()]
-      const summary = computed(() => (reminder.value instanceof Date ? reminder.value.toLocaleString('en-US') : 'null'))
+      const presets = [
+        datePresets.today(),
+        datePresets.tomorrow()
+      ]
+      const summary = computed(() => (reminder.value instanceof Date
+        ? reminder.value.toLocaleString('en-US')
+        : 'null'))
       return { reminder, presets, summary, today }
     },
     template: `
@@ -163,8 +198,16 @@ export const TimeSlots: Story = {
       const slots = { step: 30, start: '09:00', end: '17:00' }
       const isWeekend = (date: Date) => date.getDay() === 0 || date.getDay() === 6
       const isBooked = (date: Date) => [600, 780, 810].includes(date.getHours() * 60 + date.getMinutes())
-      const summary = computed(() => (meeting.value instanceof Date ? meeting.value.toLocaleString('en-US') : 'null'))
-      return { meeting, slots, isWeekend, isBooked, summary }
+      const summary = computed(() => (meeting.value instanceof Date
+        ? meeting.value.toLocaleString('en-US')
+        : 'null'))
+      return {
+        meeting,
+        slots,
+        isWeekend,
+        isBooked,
+        summary
+      }
     },
     template: `
       <div style="max-width: 320px;">
@@ -231,7 +274,12 @@ export const Locale: Story = {
     components: { UiInputDate },
     setup() {
       const date = ref<Date | IDateRange | null>(new Date())
-      const labels = { toggle: 'Elegir fecha', clear: 'Borrar fecha', previousMonth: 'Mes anterior', nextMonth: 'Mes siguiente' }
+      const labels = {
+        toggle: 'Elegir fecha',
+        clear: 'Borrar fecha',
+        previousMonth: 'Mes anterior',
+        nextMonth: 'Mes siguiente'
+      }
       return { date, labels }
     },
     template: `
@@ -269,7 +317,9 @@ export const PositionFallback: Story = {
     setup() {
       // Pretend anchor positioning is missing so the script places the popup
       const original = CSS.supports
-      const supports = (...args: string[]) => (args[0]?.startsWith('position-try') ? false : (original as (...query: string[]) => boolean).apply(CSS, args))
+      const supports = (...args: string[]) => (args[0]?.startsWith('position-try')
+        ? false
+        : (original as (...query: string[]) => boolean).apply(CSS, args))
       CSS.supports = supports as typeof CSS.supports
       onBeforeUnmount(() => {
         CSS.supports = original

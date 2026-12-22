@@ -20,7 +20,9 @@ defineEmits<INavbarToggleEmits>()
 const l10n = useLabels('navbar')
 
 /** Computed */
-const tooltipText = computed(() => (props.collapsed ? props.expandText ?? l10n.value.expand : props.collapseText ?? l10n.value.collapse))
+const tooltipText = computed(() => (props.collapsed
+  ? props.expandText ?? l10n.value.expand
+  : props.collapseText ?? l10n.value.collapse))
 const iconCode = computed(() => props.collapsed ? '&#xf7e4;' : '&#xe9e2;')
 const toggleClasses = computed(() => [
   'sidebar-collapse-button',

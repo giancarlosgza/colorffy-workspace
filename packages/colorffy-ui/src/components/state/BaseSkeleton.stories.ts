@@ -12,7 +12,12 @@ const meta: Meta<typeof StateBaseSkeleton> = {
     },
     variant: {
       control: 'select',
-      options: ['default', 'thumbnail', 'ai-generation', 'shimmer']
+      options: [
+        'default',
+        'thumbnail',
+        'ai-generation',
+        'shimmer'
+      ]
     },
     customClass: { control: 'text' },
     width: { control: 'text' },

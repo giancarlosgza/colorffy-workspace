@@ -11,7 +11,9 @@ const iconGlyphs = /\p{Co}/gu
  */
 export function useMenuNavigation(menu: Ref<HTMLElement | null>) {
   function items(): HTMLElement[] {
-    return [...(menu.value?.querySelectorAll<HTMLElement>(itemSelector) ?? [])]
+    return [
+      ...(menu.value?.querySelectorAll<HTMLElement>(itemSelector) ?? [])
+    ]
   }
 
   function label(item: HTMLElement): string {
@@ -20,7 +22,9 @@ export function useMenuNavigation(menu: Ref<HTMLElement | null>) {
 
   function focusItem(position: 'first' | 'last'): void {
     const list = items()
-    ;(position === 'first' ? list[0] : list[list.length - 1])?.focus()
+    ;(position === 'first'
+      ? list[0]
+      : list[list.length - 1])?.focus()
   }
 
   function onKeydown(event: KeyboardEvent): void {
@@ -31,15 +35,24 @@ export function useMenuNavigation(menu: Ref<HTMLElement | null>) {
     const index = list.indexOf(document.activeElement as HTMLElement)
     const last = list.length - 1
     const moves: Record<string, number> = {
-      ArrowDown: index >= last ? 0 : index + 1,
-      ArrowUp: index <= 0 ? last : index - 1,
+      ArrowDown: index >= last
+        ? 0
+        : index + 1,
+      ArrowUp: index <= 0
+        ? last
+        : index - 1,
       Home: 0,
       End: last
     }
-    let next = event.key in moves ? list[moves[event.key]!] : undefined
+    let next = event.key in moves
+      ? list[moves[event.key]!]
+      : undefined
     if (!next && event.key.length === 1 && event.key.trim()) {
       const letter = event.key.toLocaleLowerCase()
-      const rest = [...list.slice(index + 1), ...list.slice(0, index + 1)]
+      const rest = [
+        ...list.slice(index + 1),
+        ...list.slice(0, index + 1)
+      ]
       next = rest.find(item => label(item).startsWith(letter))
     }
 

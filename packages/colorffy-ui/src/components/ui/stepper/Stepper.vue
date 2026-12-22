@@ -23,7 +23,9 @@ const stepButtons = ref<(HTMLButtonElement | null)[]>([])
 /** Computed */
 const currentIndex = computed(() => {
   const index = steps.value.findIndex(step => step.id === activeStepId.value)
-  return index === -1 ? 0 : index
+  return index === -1
+    ? 0
+    : index
 })
 
 /** Methods */

@@ -32,7 +32,9 @@ const timelineClasses = computed(() => {
 
 /** Methods */
 function markerClasses(item: ITimelineItem) {
-  return item.variant ? `timeline-item-${item.variant}` : undefined
+  return item.variant
+    ? `timeline-item-${item.variant}`
+    : undefined
 }
 </script>
 

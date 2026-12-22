@@ -21,7 +21,9 @@ const selectedIds = computed<string[]>(() => {
   if (props.modelValue == null)
     return []
 
-  return Array.isArray(props.modelValue) ? props.modelValue : [props.modelValue]
+  return Array.isArray(props.modelValue)
+    ? props.modelValue
+    : [props.modelValue]
 })
 
 /** Methods */
@@ -40,7 +42,9 @@ function toggle(option: IChipOption) {
     return
   }
 
-  emit('update:modelValue', isSelected(option) ? null : option.id)
+  emit('update:modelValue', isSelected(option)
+    ? null
+    : option.id)
 }
 </script>
 

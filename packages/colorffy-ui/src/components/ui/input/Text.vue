@@ -52,12 +52,18 @@ const inputModel = computed<string | number | null>({
       return
     }
     const num = Number(val)
-    model.value = Number.isNaN(num) ? null : num
+    model.value = Number.isNaN(num)
+      ? null
+      : num
   }
 })
 const placeholderText = computed(() => props.placeholder ?? undefined)
-const minValue = computed(() => (props.type === 'number' ? props.min ?? undefined : undefined))
-const maxValue = computed(() => (props.type === 'number' ? props.max ?? undefined : undefined))
+const minValue = computed(() => (props.type === 'number'
+  ? props.min ?? undefined
+  : undefined))
+const maxValue = computed(() => (props.type === 'number'
+  ? props.max ?? undefined
+  : undefined))
 const groupClasses = computed(() => [
   'form-group',
   { 'form-invalid': hasErrors.value }

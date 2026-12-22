@@ -6,7 +6,9 @@ import UiConfirmModal from '@/components/ui/dialog/ConfirmModal.vue'
 import { get, mount } from './mount'
 
 function visibleText(root: ParentNode) {
-  return [...root.querySelectorAll<HTMLElement>('span:not(.icon-spinner-stack)')]
+  return [
+    ...root.querySelectorAll<HTMLElement>('span:not(.icon-spinner-stack)')
+  ]
     .filter(element => getComputedStyle(element).visibility === 'visible')
     .map(element => element.textContent?.trim())
 }
@@ -47,7 +49,11 @@ describe('confirm modal', () => {
 
 describe('empty state', () => {
   it('replaces the icon with the image slot', async () => {
-    const root = await mount(StateEmpty, { title: 'No photos', useCustomIcon: true }, { image: () => [h('img', { alt: '' })] })
+    const root = await mount(StateEmpty, { title: 'No photos', useCustomIcon: true }, {
+      image: () => [
+        h('img', { alt: '' })
+      ]
+    })
     expect(root.querySelector('img')).not.toBeNull()
     expect(root.querySelector('i, .icon-state-wrapper')).toBeNull()
   })

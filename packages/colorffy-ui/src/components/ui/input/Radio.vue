@@ -52,8 +52,12 @@ const optionsWrapperClasses = computed(() => [
 const checkClasses = computed(() => [
   'form-check',
   'mb-0',
-  props.size ? `form-${props.size}` : '',
-  props.color ? `form-check-${props.color}` : ''
+  props.size
+    ? `form-${props.size}`
+    : '',
+  props.color
+    ? `form-check-${props.color}`
+    : ''
 ])
 const checkLabelClasses = computed(() => [
   'form-check-label'

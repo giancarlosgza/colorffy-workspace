@@ -38,7 +38,9 @@ const emit = defineEmits<IDatatableEmits>()
 const slots = useSlots()
 
 /** Model */
-const selectedModel = defineModel<(string | number)[]>('selected', { default: () => [] })
+const selectedModel = defineModel<(string | number)[]>('selected', {
+  default: () => []
+})
 const pageModel = defineModel<number>('page', { default: 1 })
 const sortKeyModel = defineModel<string>('sortKey')
 const sortOrderModel = defineModel<'asc' | 'desc'>('sortOrder')
@@ -90,7 +92,9 @@ const visibleColumns = computed(() => {
 const stickyStyle = computed(() => {
   if (!props.stickyHeader || props.stickyHeight == null || props.stickyHeight === '')
     return undefined
-  const height = typeof props.stickyHeight === 'number' ? `${props.stickyHeight}px` : props.stickyHeight
+  const height = typeof props.stickyHeight === 'number'
+    ? `${props.stickyHeight}px`
+    : props.stickyHeight
   return { '--cffy-table-sticky-max-height': height }
 })
 const columnCount = computed(() => visibleColumns.value.length + (props.selectable ? 1 : 0))
@@ -119,17 +123,23 @@ const sortedItems = computed(() => {
     if (aNil || bNil) {
       if (aNil && bNil)
         return 0
-      return aNil ? 1 : -1
+      return aNil
+        ? 1
+        : -1
     }
 
     const result = compareValues(aValue, bValue)
-    return sortOrder.value === 'asc' ? result : -result
+    return sortOrder.value === 'asc'
+      ? result
+      : -result
   })
 })
 const pageSize = computed(() => Math.max(1, Math.floor(props.pagination?.pageSize ?? 0)))
 const pageCount = computed(() => Math.max(1, Math.ceil(sortedItems.value.length / pageSize.value)))
 const currentPage = computed(() => Math.min(Math.max(1, Math.trunc(pageModel.value) || 1), pageCount.value))
-const pageOffset = computed(() => (props.pagination ? (currentPage.value - 1) * pageSize.value : 0))
+const pageOffset = computed(() => (props.pagination
+  ? (currentPage.value - 1) * pageSize.value
+  : 0))
 const pageItems = computed(() => {
   if (!props.pagination)
     return sortedItems.value
@@ -205,7 +215,12 @@ function toggleSelectAll() {
     selectedModel.value = selectedModel.value.filter(key => !rowKeys.value.includes(key))
     return
   }
-  selectedModel.value = [...new Set([...selectedModel.value, ...rowKeys.value])]
+  selectedModel.value = [
+    ...new Set([
+      ...selectedModel.value,
+      ...rowKeys.value
+    ])
+  ]
 }
 function isSortable(column: IDatatableColumn) {
   return props.sortable && column.sortable !== false
@@ -215,21 +230,32 @@ function ariaSortFor(column: IDatatableColumn): 'ascending' | 'descending' | 'no
     return undefined
   if (sortKey.value !== column.key)
     return 'none'
-  return sortOrder.value === 'asc' ? 'ascending' : 'descending'
+  return sortOrder.value === 'asc'
+    ? 'ascending'
+    : 'descending'
 }
 function sortBy(key: string) {
   if (sortKey.value === key) {
-    sortOrderModel.value = sortOrder.value === 'asc' ? 'desc' : 'asc'
+    sortOrderModel.value = sortOrder.value === 'asc'
+      ? 'desc'
+      : 'asc'
   } else {
     sortKeyModel.value = key
     sortOrderModel.value = 'asc'
   }
 }
 function cellClasses(column: IDatatableColumn) {
-  return [column.align ? `text-${column.align}` : null, { 'table-col-fit': column.fit }]
+  return [
+    column.align
+      ? `text-${column.align}`
+      : null,
+    { 'table-col-fit': column.fit }
+  ]
 }
 function toggleShowAllColumns() {
-  managedHiddenColumns.value = managedHiddenColumns.value.length > 0 ? [] : [...defaultHiddenKeys.value]
+  managedHiddenColumns.value = managedHiddenColumns.value.length > 0
+    ? []
+    : [...defaultHiddenKeys.value]
 }
 function toggleColumnVisibility(key: string) {
   const index = managedHiddenColumns.value.indexOf(key)
@@ -257,7 +283,11 @@ function resetPage() {
 watch(defaultHiddenKeys, (val) => {
   managedHiddenColumns.value = [...val]
 }, { immediate: true })
-watch([sortKey, sortOrder, () => props.pagination?.pageSize], resetPage)
+watch([
+  sortKey,
+  sortOrder,
+  () => props.pagination?.pageSize
+], resetPage)
 // The first rows to arrive keep the page, so a page restored from the URL survives loading
 watch(() => props.items.length, (_length, previous) => {
   if (previous > 0)

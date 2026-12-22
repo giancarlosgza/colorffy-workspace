@@ -41,8 +41,12 @@ const headingId = computed(() => props.headingId ?? generatedHeadingId)
 const backText = computed(() => props.backButtonLabel ?? l10n.value.back)
 const containerClasses = computed(() => [TITLE_SIZE_CLASSES[props.size ?? ''] ?? null, props.containerClass])
 const viewTransitionClass = computed(() => (props.viewTransitionName ? 'header-vt' : null))
-const titleStyle = computed(() => (props.viewTransitionName ? { viewTransitionName: props.viewTransitionName } : undefined))
-const descriptionStyle = computed(() => (props.viewTransitionName ? { viewTransitionName: `${props.viewTransitionName}-description` } : undefined))
+const titleStyle = computed(() => (props.viewTransitionName
+  ? { viewTransitionName: props.viewTransitionName }
+  : undefined))
+const descriptionStyle = computed(() => (props.viewTransitionName
+  ? { viewTransitionName: `${props.viewTransitionName}-description` }
+  : undefined))
 
 /** Methods */
 function headerClasses() {

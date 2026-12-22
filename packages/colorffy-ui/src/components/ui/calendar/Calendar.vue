@@ -70,8 +70,12 @@ const firstDay = computed(() => {
   return ((Math.trunc(start) % 7) + 7) % 7
 })
 const monthCount = computed(() => Math.max(1, Math.trunc(props.months) || 1))
-const minDay = computed(() => (props.min ? startOfDay(props.min) : null))
-const maxDay = computed(() => (props.max ? startOfDay(props.max) : null))
+const minDay = computed(() => (props.min
+  ? startOfDay(props.min)
+  : null))
+const maxDay = computed(() => (props.max
+  ? startOfDay(props.max)
+  : null))
 const formatters = computed(() => ({
   title: new Intl.DateTimeFormat(resolvedLocale.value, { month: 'long', year: 'numeric' }),
   full: new Intl.DateTimeFormat(resolvedLocale.value, { dateStyle: 'full' }),
@@ -86,7 +90,9 @@ const weekdays = computed(() => {
   const short = days.map(date => formatters.value.short.format(date).replace(/\.$/, ''))
   const fits = short.every(name => name.length <= 3)
   return days.map((date, index) => ({
-    short: fits ? short[index] : formatters.value.narrow.format(date),
+    short: fits
+      ? short[index]
+      : formatters.value.narrow.format(date),
     long: formatters.value.long.format(date)
   }))
 })
@@ -94,15 +100,29 @@ const range = computed<IDateRange>(() => {
   const value = model.value
   if (props.mode !== 'range' || !value || value instanceof Date || Array.isArray(value))
     return { start: null, end: null }
-  return { start: value.start ? startOfDay(value.start) : null, end: value.end ? startOfDay(value.end) : null }
+  return {
+    start: value.start
+      ? startOfDay(value.start)
+      : null,
+    end: value.end
+      ? startOfDay(value.end)
+      : null
+  }
 })
 const selectedDays = computed<Date[]>(() => {
   const value = model.value
-  if (props.mode === 'multiple')
-    return Array.isArray(value) ? value.map(startOfDay) : []
+  if (props.mode === 'multiple') {
+    return Array.isArray(value)
+      ? value.map(startOfDay)
+      : []
+  }
   if (props.mode === 'range')
     return [range.value.start, range.value.end].filter((date): date is Date => !!date)
-  return value instanceof Date ? [startOfDay(value)] : []
+  return value instanceof Date
+    ? [
+        startOfDay(value)
+      ]
+    : []
 })
 const selectedKeys = computed(() => new Set(selectedDays.value.map(dayKey)))
 const rangeBounds = computed(() => {
@@ -110,7 +130,9 @@ const rangeBounds = computed(() => {
   const last = end ?? (start ? hoverDate.value : null)
   if (!start || !last)
     return null
-  return start <= last ? { low: start, high: last, preview: !end } : { low: last, high: start, preview: !end }
+  return start <= last
+    ? { low: start, high: last, preview: !end }
+    : { low: last, high: start, preview: !end }
 })
 const viewMonth = computed(() => startOfMonth(month.value ?? selectedDays.value[0] ?? today.value))
 const viewEnd = computed(() => addMonths(viewMonth.value, monthCount.value))
@@ -170,22 +192,38 @@ function buildMonth(first: Date, index: number): CalendarMonth {
   const weeks = Array.from({ length: 6 }, (_, week) => Array.from({ length: 7 }, (_, day) => {
     const date = addDays(gridStart, week * 7 + day)
     const outside = date.getMonth() !== first.getMonth()
-    return outside && !showOutside.value ? null : buildCell(date, outside)
+    return outside && !showOutside.value
+      ? null
+      : buildCell(date, outside)
   }))
-  return { key: dayKey(first), titleId: `${uid}-month-${index}`, title: formatters.value.title.format(first), weeks }
+  return {
+    key: dayKey(first),
+    titleId: `${uid}-month-${index}`,
+    title: formatters.value.title.format(first),
+    weeks
+  }
 }
 function slotProps(cell: CalendarCell): ICalendarDaySlot {
-  return { date: new Date(cell.date), selected: cell.selected, disabled: cell.disabled, today: cell.today, inRange: cell.inRange }
+  return {
+    date: new Date(cell.date),
+    selected: cell.selected,
+    disabled: cell.disabled,
+    today: cell.today,
+    inRange: cell.inRange
+  }
 }
 function cellClasses(cell: CalendarCell | null) {
   if (!cell || cell.outside)
     return 'calendar-cell'
-  return ['calendar-cell', {
-    'is-in-range': cell.inRange,
-    'is-range-start': cell.rangeStart,
-    'is-range-end': cell.rangeEnd,
-    'is-preview': cell.preview
-  }]
+  return [
+    'calendar-cell',
+    {
+      'is-in-range': cell.inRange,
+      'is-range-start': cell.rangeStart,
+      'is-range-end': cell.rangeEnd,
+      'is-preview': cell.preview
+    }
+  ]
 }
 function withTime(day: Date, previous: Date | null): Date {
   if (previous)
@@ -216,18 +254,31 @@ function pick(date: Date): void {
     const days = selectedDays.value
     model.value = days.some(day => isSameDay(day, date))
       ? days.filter(day => !isSameDay(day, date))
-      : [...days, new Date(date)].sort((a, b) => a.getTime() - b.getTime())
+      : [
+          ...days,
+          new Date(date)
+        ].sort((a, b) => a.getTime() - b.getTime())
   } else if (props.mode === 'range') {
     const { start, end } = range.value
     if (!start || end || date < start) {
-      model.value = { start: new Date(date), end: null }
-      announcement.value = formatLabel(text.value.rangeStart, { date: formatters.value.full.format(date) })
+      model.value = {
+        start: new Date(date),
+        end: null
+      }
+      announcement.value = formatLabel(text.value.rangeStart, {
+        date: formatters.value.full.format(date)
+      })
     } else {
-      model.value = { start, end: new Date(date) }
+      model.value = {
+        start,
+        end: new Date(date)
+      }
       hoverDate.value = null
     }
   } else {
-    model.value = withTime(new Date(date), model.value instanceof Date ? model.value : null)
+    model.value = withTime(new Date(date), model.value instanceof Date
+      ? model.value
+      : null)
   }
   emit('select', new Date(date))
 }
@@ -256,8 +307,12 @@ function onDayKeydown(event: KeyboardEvent, date: Date): void {
   const weekday = (date.getDay() - firstDay.value + 7) % 7
   const yearStep = event.shiftKey ? 12 : 1
   const targets: Record<string, () => Date> = {
-    ArrowLeft: () => addDays(date, rtl ? 1 : -1),
-    ArrowRight: () => addDays(date, rtl ? -1 : 1),
+    ArrowLeft: () => addDays(date, rtl
+      ? 1
+      : -1),
+    ArrowRight: () => addDays(date, rtl
+      ? -1
+      : 1),
     ArrowUp: () => addDays(date, -7),
     ArrowDown: () => addDays(date, 7),
     Home: () => addDays(date, -weekday),

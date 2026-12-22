@@ -31,8 +31,12 @@ function isValidEmail(value: string): boolean {
   return !rest.length && !!local && !!domain && domain.includes('.') && !domain.startsWith('.') && !domain.endsWith('.') && !/\s/.test(value)
 }
 function signIn(): void {
-  emailErrors.value = isValidEmail(emailText.value) ? [] : ['Enter a valid work email, like name@company.com.']
-  passwordErrors.value = String(password.value ?? '') ? [] : ['Enter your password.']
+  emailErrors.value = isValidEmail(emailText.value)
+    ? []
+    : ['Enter a valid work email, like name@company.com.']
+  passwordErrors.value = String(password.value ?? '')
+    ? []
+    : ['Enter your password.']
   if (emailErrors.value.length || passwordErrors.value.length)
     return
   step.value = 'loading'

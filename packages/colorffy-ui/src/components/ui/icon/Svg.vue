@@ -35,9 +35,14 @@ const resolvedSize = computed(() => {
 })
 const ariaHidden = computed(() => (props.decorative ? true : undefined))
 const ariaRole = computed(() => (props.decorative ? undefined : 'img'))
-const ariaLabel = computed(() => (props.decorative ? undefined : props.ariaLabel ?? undefined))
+const ariaLabel = computed(() => (props.decorative
+  ? undefined
+  : props.ariaLabel ?? undefined))
 const wrapperProps = computed(() => ({
-  'class': ['icon-svg', { 'icon-svg-current': !!props.color }],
+  'class': [
+    'icon-svg',
+    { 'icon-svg-current': !!props.color }
+  ],
   'style': { '--_icon-svg-size': `${resolvedSize.value}px`, 'color': props.color ?? undefined },
   'aria-hidden': ariaHidden.value,
   'role': ariaRole.value,

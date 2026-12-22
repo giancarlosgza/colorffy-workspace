@@ -14,7 +14,10 @@ const meta: Meta<typeof UiPagination> = {
     siblingCount: { control: 'number' },
     showEdges: { control: 'boolean' },
     compact: { control: 'boolean' },
-    size: { control: 'select', options: ['sm', 'md', 'lg'] },
+    size: {
+      control: 'select',
+      options: ['sm', 'md', 'lg']
+    },
     disabled: { control: 'boolean' }
   }
 }

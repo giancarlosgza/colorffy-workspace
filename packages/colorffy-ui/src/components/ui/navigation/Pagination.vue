@@ -40,7 +40,9 @@ const isFirst = computed(() => current.value === 1)
 const isLast = computed(() => current.value === pageCount.value)
 const status = computed(() => formatStatus(current.value))
 // Only the user's own moves are announced
-const liveText = computed(() => (announcement.value === status.value ? announcement.value : ''))
+const liveText = computed(() => (announcement.value === status.value
+  ? announcement.value
+  : ''))
 // A fixed slot count keeps the buttons from shifting between pages
 const items = computed<PaginationItem[]>(() => {
   const count = pageCount.value
@@ -49,13 +51,33 @@ const items = computed<PaginationItem[]>(() => {
 
   if (count <= slots)
     return range(1, count)
-  if (current.value - siblings <= 3)
-    return [...range(1, slots - 2), 'end-gap', count]
-  if (current.value + siblings >= count - 2)
-    return [1, 'start-gap', ...range(count - slots + 3, count)]
-  return [1, 'start-gap', ...range(current.value - siblings, current.value + siblings), 'end-gap', count]
+  if (current.value - siblings <= 3) {
+    return [
+      ...range(1, slots - 2),
+      'end-gap',
+      count
+    ]
+  }
+  if (current.value + siblings >= count - 2) {
+    return [
+      1,
+      'start-gap',
+      ...range(count - slots + 3, count)
+    ]
+  }
+  return [
+    1,
+    'start-gap',
+    ...range(current.value - siblings, current.value + siblings),
+    'end-gap',
+    count
+  ]
 })
-const navClasses = computed(() => ['pagination-nav', { 'pagination-compact': props.compact }, props.customClass])
+const navClasses = computed(() => [
+  'pagination-nav',
+  { 'pagination-compact': props.compact },
+  props.customClass
+])
 const buttonClasses = computed(() => [
   'btn btn-text text-neutral btn-icon',
   { 'btn-sm': props.size === 'sm', 'btn-lg': props.size === 'lg' }

@@ -30,7 +30,9 @@ function detectContainer(): ShallowRef<FloatingContainer> {
   const instance = getCurrentInstance()
   onMounted(() => {
     const node = instance?.proxy?.$el as Node | null | undefined
-    const element = node instanceof Element ? node : node?.parentElement
+    const element = node instanceof Element
+      ? node
+      : node?.parentElement
     const layer = element?.closest<HTMLElement>('dialog, [popover]')
     if (layer)
       container.value = layer

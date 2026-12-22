@@ -7,7 +7,12 @@ const meta: Meta<typeof UiProgressBar> = {
   tags: ['autodocs'],
   argTypes: {
     value: {
-      control: { type: 'range', min: 0, max: 100, step: 1 }
+      control: {
+        type: 'range',
+        min: 0,
+        max: 100,
+        step: 1
+      }
     },
     size: {
       control: 'select',

@@ -35,7 +35,9 @@ export const es: IColorffyLabels = {
     toggle: 'Mostrar opciones',
     loading: 'Buscando…',
     typeToSearch: 'Escribe para buscar',
-    results: ({ count }) => count === 1 ? '1 resultado' : `${count} resultados`
+    results: ({ count }) => count === 1
+      ? '1 resultado'
+      : `${count} resultados`
   },
   confirmModal: {
     confirm: 'Eliminar',
@@ -69,7 +71,9 @@ export const es: IColorffyLabels = {
     dayLetters: 'dd',
     monthLetters: 'mm',
     yearLetters: 'aaaa',
-    dates: ({ count }) => count === 1 ? '1 fecha' : `${count} fechas`,
+    dates: ({ count }) => count === 1
+      ? '1 fecha'
+      : `${count} fechas`,
     times: 'Horarios disponibles',
     pickDay: 'Elige un día para ver los horarios'
   },
@@ -77,8 +81,12 @@ export const es: IColorffyLabels = {
     today: 'Hoy',
     yesterday: 'Ayer',
     tomorrow: 'Mañana',
-    lastDays: ({ count }) => count === 1 ? 'Último día' : `Últimos ${count} días`,
-    lastMonths: ({ count }) => count === 1 ? 'Último mes' : `Últimos ${count} meses`,
+    lastDays: ({ count }) => count === 1
+      ? 'Último día'
+      : `Últimos ${count} días`,
+    lastMonths: ({ count }) => count === 1
+      ? 'Último mes'
+      : `Últimos ${count} meses`,
     thisMonth: 'Este mes',
     lastMonth: 'Mes pasado',
     thisYear: 'Este año',
@@ -107,9 +115,13 @@ export const es: IColorffyLabels = {
     remove: 'Quitar',
     loading: 'Buscando…',
     typeToSearch: 'Escribe para buscar',
-    results: ({ count }) => count === 1 ? '1 resultado' : `${count} resultados`,
+    results: ({ count }) => count === 1
+      ? '1 resultado'
+      : `${count} resultados`,
     create: 'Agregar “{query}”',
-    summary: ({ count }) => count === 1 ? '1 seleccionado' : `${count} seleccionados`,
+    summary: ({ count }) => count === 1
+      ? '1 seleccionado'
+      : `${count} seleccionados`,
     added: 'Se agregó {label}',
     removed: 'Se quitó {label}',
     cleared: 'Se borró la selección'

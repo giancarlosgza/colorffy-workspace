@@ -41,10 +41,11 @@ export default antfu({
     'style/comma-dangle': ['error', 'never'],
     'style/brace-style': ['error', '1tbs'],
     'node/prefer-global/process': ['off'],
-    'antfu/reasonable-newline': ['off'],
     'no-console': [
       'error',
-      { allow: ['log'] }
+      {
+        allow: ['log']
+      }
     ],
     // Allow unused vars that start with underscore
     'unused-imports/no-unused-vars': [

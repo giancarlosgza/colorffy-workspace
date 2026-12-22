@@ -54,7 +54,9 @@ export default defineNuxtModule<ModuleOptions>({
     addPluginTemplate({
       filename: 'colorffy-ui-config.mjs',
       getContents: () => {
-        const pack = typeof options.labels === 'string' ? options.labels : null
+        const pack = typeof options.labels === 'string'
+          ? options.labels
+          : null
         if (pack && !LANGUAGE_PACKS.includes(pack))
           throw new Error(`[@colorffy/ui] Unknown language pack "${pack}". Use one of: ${LANGUAGE_PACKS.join(', ')}.`)
 
@@ -62,7 +64,9 @@ export default defineNuxtModule<ModuleOptions>({
         return [
           `import { defineNuxtPlugin } from '#imports'`,
           `import { installColorffyConfig } from '@colorffy/ui'`,
-          pack ? `import { ${pack} } from '@colorffy/ui/locales/${pack}'` : '',
+          pack
+            ? `import { ${pack} } from '@colorffy/ui/locales/${pack}'`
+            : '',
           `export default defineNuxtPlugin((nuxtApp) => {`,
           `  installColorffyConfig(nuxtApp.vueApp, { locale: ${JSON.stringify(options.locale ?? null)}, labels: ${labels} })`,
           `})`

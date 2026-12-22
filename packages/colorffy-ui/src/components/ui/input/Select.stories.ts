@@ -17,7 +17,12 @@ const meta: Meta<typeof UiInputSelect> = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const simpleOptions = ['Option 1', 'Option 2', 'Option 3', 'Option 4']
+const simpleOptions = [
+  'Option 1',
+  'Option 2',
+  'Option 3',
+  'Option 4'
+]
 
 const objectOptions = [
   { id: 1, name: 'John Doe', role: 'Admin' },

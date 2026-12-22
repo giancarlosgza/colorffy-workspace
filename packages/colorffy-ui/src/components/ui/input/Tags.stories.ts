@@ -14,8 +14,19 @@ const meta: Meta<typeof UiInputTags> = {
     separator: { control: 'text' },
     allowDuplicates: { control: 'boolean' },
     removeLabel: { control: 'text' },
-    variant: { control: 'select', options: [null, 'filled', 'outline', 'transparent'] },
-    size: { control: 'select', options: [null, 'sm', 'lg'] },
+    variant: {
+      control: 'select',
+      options: [
+        null,
+        'filled',
+        'outline',
+        'transparent'
+      ]
+    },
+    size: {
+      control: 'select',
+      options: [null, 'sm', 'lg']
+    },
     rounded: { control: 'boolean' },
     disabled: { control: 'boolean' },
     readonly: { control: 'boolean' }
@@ -58,7 +69,9 @@ export const InviteByEmail: Story = {
       const pattern = /^[^\s@]+@[^\s@][^\s.@]*\.[^\s@]+$/
       function validate() {
         const invalid = emails.value.filter(email => !pattern.test(email))
-        errors.value = invalid.length ? [`Check ${invalid.join(', ')}: that isn't a valid email address.`] : []
+        errors.value = invalid.length
+          ? [`Check ${invalid.join(', ')}: that isn't a valid email address.`]
+          : []
       }
       return { emails, errors, validate }
     },

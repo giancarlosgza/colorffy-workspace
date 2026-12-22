@@ -59,23 +59,35 @@ export function useListbox(source: ListboxSource) {
     const disabledKey = source.optionDisabled()
     const groupKey = source.optionGroup()
     return source.options().map((option, key) => {
-      const label = String((labelKey ? readField(option, labelKey) : option) ?? '')
-      const group = groupKey ? readField(option, groupKey) : null
+      const label = String((labelKey
+        ? readField(option, labelKey)
+        : option) ?? '')
+      const group = groupKey
+        ? readField(option, groupKey)
+        : null
       return {
         key,
         option,
-        value: valueKey ? readField(option, valueKey) : option,
+        value: valueKey
+          ? readField(option, valueKey)
+          : option,
         label,
         search: normalizeText(label),
-        disabled: disabledKey ? !!readField(option, disabledKey) : false,
-        group: group == null || group === '' ? null : String(group)
+        disabled: disabledKey
+          ? !!readField(option, disabledKey)
+          : false,
+        group: group == null || group === ''
+          ? null
+          : String(group)
       }
     })
   })
 
   const matches = computed(() => {
     const query = normalizeText(source.query().trim())
-    return query ? items.value.filter(item => item.search.includes(query)) : items.value
+    return query
+      ? items.value.filter(item => item.search.includes(query))
+      : items.value
   })
 
   const createItem = computed<ListboxItem | null>(() => {
@@ -83,14 +95,34 @@ export function useListbox(source: ListboxSource) {
     const search = normalizeText(text)
     if (!text || items.value.some(item => item.search === search))
       return null
-    return { key: items.value.length, option: text, value: text, label: text, search, disabled: false, group: null, created: true }
+    return {
+      key: items.value.length,
+      option: text,
+      value: text,
+      label: text,
+      search,
+      disabled: false,
+      group: null,
+      created: true
+    }
   })
 
   // The "Add …" row comes last, in a group of its own
   const groups = computed<ListboxGroup[]>(() => {
-    const created = createItem.value ? [{ label: null, items: [createItem.value] }] : []
-    if (!source.optionGroup())
-      return [{ label: null, items: matches.value }, ...created]
+    const created = createItem.value
+      ? [
+          {
+            label: null,
+            items: [createItem.value]
+          }
+        ]
+      : []
+    if (!source.optionGroup()) {
+      return [
+        { label: null, items: matches.value },
+        ...created
+      ]
+    }
     const byLabel = new Map<string | null, ListboxItem[]>()
     for (const item of matches.value) {
       const run = byLabel.get(item.group)
@@ -99,7 +131,10 @@ export function useListbox(source: ListboxSource) {
       else
         byLabel.set(item.group, [item])
     }
-    return [...[...byLabel].map(([label, run]) => ({ label, items: run })), ...created]
+    return [
+      ...[...byLabel].map(([label, run]) => ({ label, items: run })),
+      ...created
+    ]
   })
 
   // Keyboard order follows the grouped order on screen
@@ -124,7 +159,9 @@ export function useListbox(source: ListboxSource) {
   }
 
   function activate(item: ListboxItem | null): void {
-    activeIndex.value = item && !item.disabled ? visible.value.indexOf(item) : -1
+    activeIndex.value = item && !item.disabled
+      ? visible.value.indexOf(item)
+      : -1
   }
 
   // Moves by `count` enabled options and stops at the ends
@@ -136,7 +173,9 @@ export function useListbox(source: ListboxSource) {
         activateLast()
       return
     }
-    const step = count > 0 ? 1 : -1
+    const step = count > 0
+      ? 1
+      : -1
     for (let moved = 0; moved < Math.abs(count); moved++) {
       const next = nextEnabled(activeIndex.value, step)
       if (next < 0)
@@ -178,7 +217,9 @@ export function useListbox(source: ListboxSource) {
     typed += char.toLowerCase()
     typedTimer = setTimeout(() => (typed = ''), 500)
     const repeated = [...typed].every(letter => letter === typed[0])
-    const from = repeated || typed.length === 1 ? activeIndex.value : activeIndex.value - 1
+    const from = repeated || typed.length === 1
+      ? activeIndex.value
+      : activeIndex.value - 1
     const index = findByPrefix(repeated ? typed[0]! : typed, from)
     if (index < 0)
       return false
@@ -193,5 +234,19 @@ export function useListbox(source: ListboxSource) {
 
   onBeforeUnmount(() => clearTimeout(typedTimer))
 
-  return { items, groups, visible, activeIndex, activeItem, activate, activateFirst, activateLast, move, optionId, scrollToActive, typeahead, isTyping }
+  return {
+    items,
+    groups,
+    visible,
+    activeIndex,
+    activeItem,
+    activate,
+    activateFirst,
+    activateLast,
+    move,
+    optionId,
+    scrollToActive,
+    typeahead,
+    isTyping
+  }
 }

@@ -28,25 +28,230 @@ interface Article {
 
 /** Data */
 const categories: Category[] = [
-  { id: 'getting-started', title: 'Getting started', description: 'Set up your workspace, invite your team and plan your first project in under ten minutes.', articles: 14, tone: 'primary', shape: 'star-1' },
-  { id: 'projects', title: 'Projects & tasks', description: 'Boards, lists, timelines, dependencies and recurring tasks.', articles: 32, tone: 'accent', shape: 'blob-3' },
-  { id: 'billing', title: 'Billing & plans', description: 'Plans, seats, invoices, taxes and payment methods.', articles: 11, tone: 'success', shape: 'circle-2' },
-  { id: 'integrations', title: 'Integrations', description: 'Connect Slack, GitHub, Figma and 40 other tools.', articles: 26, tone: 'info', shape: 'shape-2' },
-  { id: 'security', title: 'Security & admin', description: 'Single sign-on, two-factor, permissions and data export.', articles: 17, tone: 'warning', shape: 'lighting-1' }
+  {
+    id: 'getting-started',
+    title: 'Getting started',
+    description: 'Set up your workspace, invite your team and plan your first project in under ten minutes.',
+    articles: 14,
+    tone: 'primary',
+    shape: 'star-1'
+  },
+  {
+    id: 'projects',
+    title: 'Projects & tasks',
+    description: 'Boards, lists, timelines, dependencies and recurring tasks.',
+    articles: 32,
+    tone: 'accent',
+    shape: 'blob-3'
+  },
+  {
+    id: 'billing',
+    title: 'Billing & plans',
+    description: 'Plans, seats, invoices, taxes and payment methods.',
+    articles: 11,
+    tone: 'success',
+    shape: 'circle-2'
+  },
+  {
+    id: 'integrations',
+    title: 'Integrations',
+    description: 'Connect Slack, GitHub, Figma and 40 other tools.',
+    articles: 26,
+    tone: 'info',
+    shape: 'shape-2'
+  },
+  {
+    id: 'security',
+    title: 'Security & admin',
+    description: 'Single sign-on, two-factor, permissions and data export.',
+    articles: 17,
+    tone: 'warning',
+    shape: 'lighting-1'
+  }
 ]
 const articles: Article[] = [
-  { id: 'a1', title: 'Invite teammates and choose their role', excerpt: 'Send invites from the Team page, pick Admin or Member, and see how seats are counted on your plan.', category: 'getting-started', readTime: '3 min read', updated: 'Updated Sep 24', keywords: ['invite', 'teammates', 'members', 'role', 'seats'] },
-  { id: 'a2', title: 'Give guests access to a single project', excerpt: 'Guests see only the projects you add them to. They can comment and finish tasks, and they don\'t use a seat.', category: 'security', readTime: '4 min read', updated: 'Updated Sep 18', keywords: ['guest', 'guests', 'access', 'client', 'external'] },
-  { id: 'a3', title: 'Change your plan or billing cycle', excerpt: 'Move between Free, Pro and Business, or switch to yearly billing and save two months.', category: 'billing', readTime: '2 min read', updated: 'Updated Sep 30', keywords: ['plan', 'change', 'billing', 'upgrade', 'downgrade', 'yearly'] },
-  { id: 'a4', title: 'Export your workspace data', excerpt: 'Download tasks as CSV or the whole workspace as JSON, including comments and links to attachments.', category: 'security', readTime: '3 min read', updated: 'Updated Aug 29', keywords: ['export', 'data', 'csv', 'json', 'backup', 'download'] },
-  { id: 'a5', title: 'Set up SAML single sign-on', excerpt: 'Connect Okta, Microsoft Entra ID or Google Workspace and require SSO for every member.', category: 'security', readTime: '6 min read', updated: 'Updated Sep 12', keywords: ['sso', 'saml', 'okta', 'entra', 'google', 'login'] },
-  { id: 'a6', title: 'Connect Slack to Orbit', excerpt: 'Get mentions and status changes as Slack messages, and turn any message into a task.', category: 'integrations', readTime: '3 min read', updated: 'Updated Sep 21', keywords: ['slack', 'notifications', 'channel', 'integration'] },
-  { id: 'a7', title: 'Automate status changes with rules', excerpt: 'Move tasks, notify owners and flag projects when a due date slips, without writing code.', category: 'projects', readTime: '5 min read', updated: 'Updated Sep 27', keywords: ['automations', 'automation', 'rules', 'status', 'workflow'] },
-  { id: 'a8', title: 'Create recurring tasks', excerpt: 'Repeat a task every week, month or sprint, and choose what happens to its subtasks.', category: 'projects', readTime: '2 min read', updated: 'Updated Sep 9', keywords: ['recurring', 'tasks', 'repeat', 'schedule'] },
-  { id: 'a9', title: 'Download invoices and receipts', excerpt: 'Find every invoice on the Billing page, add your tax ID and send copies to your finance team.', category: 'billing', readTime: '2 min read', updated: 'Updated Oct 1', keywords: ['invoice', 'invoices', 'receipt', 'tax', 'vat', 'billing'] },
-  { id: 'a10', title: 'Turn on two-factor authentication', excerpt: 'Add an authenticator app to your account and save recovery codes in case you lose your phone.', category: 'security', readTime: '3 min read', updated: 'Updated Sep 15', keywords: ['2fa', 'two-factor', 'authenticator', 'security', 'codes'] },
-  { id: 'a11', title: 'Plan your first project', excerpt: 'Start from a template, set a due date and break the work into milestones your team can follow.', category: 'getting-started', readTime: '4 min read', updated: 'Updated Sep 20', keywords: ['project', 'first', 'template', 'create', 'milestones'] },
-  { id: 'a12', title: 'Link GitHub pull requests to tasks', excerpt: 'Mention a task key like MOB-42 in a pull request and Orbit moves the task when it merges.', category: 'integrations', readTime: '4 min read', updated: 'Updated Sep 5', keywords: ['github', 'pull', 'request', 'code', 'integration'] }
+  {
+    id: 'a1',
+    title: 'Invite teammates and choose their role',
+    excerpt: 'Send invites from the Team page, pick Admin or Member, and see how seats are counted on your plan.',
+    category: 'getting-started',
+    readTime: '3 min read',
+    updated: 'Updated Sep 24',
+    keywords: [
+      'invite',
+      'teammates',
+      'members',
+      'role',
+      'seats'
+    ]
+  },
+  {
+    id: 'a2',
+    title: 'Give guests access to a single project',
+    excerpt: 'Guests see only the projects you add them to. They can comment and finish tasks, and they don\'t use a seat.',
+    category: 'security',
+    readTime: '4 min read',
+    updated: 'Updated Sep 18',
+    keywords: [
+      'guest',
+      'guests',
+      'access',
+      'client',
+      'external'
+    ]
+  },
+  {
+    id: 'a3',
+    title: 'Change your plan or billing cycle',
+    excerpt: 'Move between Free, Pro and Business, or switch to yearly billing and save two months.',
+    category: 'billing',
+    readTime: '2 min read',
+    updated: 'Updated Sep 30',
+    keywords: [
+      'plan',
+      'change',
+      'billing',
+      'upgrade',
+      'downgrade',
+      'yearly'
+    ]
+  },
+  {
+    id: 'a4',
+    title: 'Export your workspace data',
+    excerpt: 'Download tasks as CSV or the whole workspace as JSON, including comments and links to attachments.',
+    category: 'security',
+    readTime: '3 min read',
+    updated: 'Updated Aug 29',
+    keywords: [
+      'export',
+      'data',
+      'csv',
+      'json',
+      'backup',
+      'download'
+    ]
+  },
+  {
+    id: 'a5',
+    title: 'Set up SAML single sign-on',
+    excerpt: 'Connect Okta, Microsoft Entra ID or Google Workspace and require SSO for every member.',
+    category: 'security',
+    readTime: '6 min read',
+    updated: 'Updated Sep 12',
+    keywords: [
+      'sso',
+      'saml',
+      'okta',
+      'entra',
+      'google',
+      'login'
+    ]
+  },
+  {
+    id: 'a6',
+    title: 'Connect Slack to Orbit',
+    excerpt: 'Get mentions and status changes as Slack messages, and turn any message into a task.',
+    category: 'integrations',
+    readTime: '3 min read',
+    updated: 'Updated Sep 21',
+    keywords: [
+      'slack',
+      'notifications',
+      'channel',
+      'integration'
+    ]
+  },
+  {
+    id: 'a7',
+    title: 'Automate status changes with rules',
+    excerpt: 'Move tasks, notify owners and flag projects when a due date slips, without writing code.',
+    category: 'projects',
+    readTime: '5 min read',
+    updated: 'Updated Sep 27',
+    keywords: [
+      'automations',
+      'automation',
+      'rules',
+      'status',
+      'workflow'
+    ]
+  },
+  {
+    id: 'a8',
+    title: 'Create recurring tasks',
+    excerpt: 'Repeat a task every week, month or sprint, and choose what happens to its subtasks.',
+    category: 'projects',
+    readTime: '2 min read',
+    updated: 'Updated Sep 9',
+    keywords: [
+      'recurring',
+      'tasks',
+      'repeat',
+      'schedule'
+    ]
+  },
+  {
+    id: 'a9',
+    title: 'Download invoices and receipts',
+    excerpt: 'Find every invoice on the Billing page, add your tax ID and send copies to your finance team.',
+    category: 'billing',
+    readTime: '2 min read',
+    updated: 'Updated Oct 1',
+    keywords: [
+      'invoice',
+      'invoices',
+      'receipt',
+      'tax',
+      'vat',
+      'billing'
+    ]
+  },
+  {
+    id: 'a10',
+    title: 'Turn on two-factor authentication',
+    excerpt: 'Add an authenticator app to your account and save recovery codes in case you lose your phone.',
+    category: 'security',
+    readTime: '3 min read',
+    updated: 'Updated Sep 15',
+    keywords: [
+      '2fa',
+      'two-factor',
+      'authenticator',
+      'security',
+      'codes'
+    ]
+  },
+  {
+    id: 'a11',
+    title: 'Plan your first project',
+    excerpt: 'Start from a template, set a due date and break the work into milestones your team can follow.',
+    category: 'getting-started',
+    readTime: '4 min read',
+    updated: 'Updated Sep 20',
+    keywords: [
+      'project',
+      'first',
+      'template',
+      'create',
+      'milestones'
+    ]
+  },
+  {
+    id: 'a12',
+    title: 'Link GitHub pull requests to tasks',
+    excerpt: 'Mention a task key like MOB-42 in a pull request and Orbit moves the task when it merges.',
+    category: 'integrations',
+    readTime: '4 min read',
+    updated: 'Updated Sep 5',
+    keywords: [
+      'github',
+      'pull',
+      'request',
+      'code',
+      'integration'
+    ]
+  }
 ]
 const topics: IChipOption[] = [
   { id: 'invite', text: 'Invite teammates', iconCode: '&#xe7fe;' },

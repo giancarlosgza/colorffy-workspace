@@ -10,9 +10,23 @@ const meta: Meta<typeof UiInputPassword> = {
     label: { control: 'text' },
     placeholder: { control: 'text' },
     revealLabel: { control: 'text' },
-    autocomplete: { control: 'select', options: ['current-password', 'new-password', 'off'] },
-    variant: { control: 'select', options: [null, 'filled', 'outline', 'transparent'] },
-    size: { control: 'select', options: [null, 'sm', 'lg'] },
+    autocomplete: {
+      control: 'select',
+      options: ['current-password', 'new-password', 'off']
+    },
+    variant: {
+      control: 'select',
+      options: [
+        null,
+        'filled',
+        'outline',
+        'transparent'
+      ]
+    },
+    size: {
+      control: 'select',
+      options: [null, 'sm', 'lg']
+    },
     rounded: { control: 'boolean' },
     disabled: { control: 'boolean' },
     required: { control: 'boolean' }

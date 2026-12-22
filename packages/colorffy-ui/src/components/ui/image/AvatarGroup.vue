@@ -26,7 +26,9 @@ const visibleAvatars = computed(() => {
   if (!props.avatars?.length)
     return []
 
-  return props.max ? props.avatars.slice(0, props.max) : props.avatars
+  return props.max
+    ? props.avatars.slice(0, props.max)
+    : props.avatars
 })
 const overflowCount = computed(() => {
   if (!props.avatars?.length || !props.max)

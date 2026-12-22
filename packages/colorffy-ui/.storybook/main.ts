@@ -20,7 +20,14 @@ const config: StorybookConfig = {
           'Card',
           'Datatable',
           'Input',
-          ['Text', 'Checkbox', 'ColorPicker', 'Range', 'Select', 'TextArea'],
+          [
+            'Text',
+            'Checkbox',
+            'ColorPicker',
+            'Range',
+            'Select',
+            'TextArea'
+          ],
           'Link',
           'List',
           'Modal',

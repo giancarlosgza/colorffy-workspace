@@ -8,10 +8,17 @@ const meta: Meta<typeof UiCalendar> = {
   component: UiCalendar,
   tags: ['autodocs'],
   argTypes: {
-    mode: { control: 'select', options: ['single', 'multiple', 'range'] },
-    months: { control: { type: 'number', min: 1, max: 3 } },
+    mode: {
+      control: 'select',
+      options: ['single', 'multiple', 'range']
+    },
+    months: {
+      control: { type: 'number', min: 1, max: 3 }
+    },
     locale: { control: 'text' },
-    weekStart: { control: { type: 'number', min: 0, max: 6 } },
+    weekStart: {
+      control: { type: 'number', min: 0, max: 6 }
+    },
     showOutsideDays: { control: 'boolean' },
     fluid: { control: 'boolean' },
     disabled: { control: 'boolean' }
@@ -22,7 +29,9 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 function format(date: Date | null | undefined): string {
-  return date ? date.toLocaleDateString('en-US', { dateStyle: 'medium' }) : '—'
+  return date
+    ? date.toLocaleDateString('en-US', { dateStyle: 'medium' })
+    : '—'
 }
 
 export const Default: Story = {

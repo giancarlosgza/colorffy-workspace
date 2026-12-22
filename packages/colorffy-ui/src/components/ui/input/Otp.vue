@@ -88,7 +88,9 @@ function sanitizeValue(value: string) {
   if (!value) {
     return ''
   }
-  return props.integerOnly ? value.replace(/\D/g, '') : value
+  return props.integerOnly
+    ? value.replace(/\D/g, '')
+    : value
 }
 function setValue(value: string) {
   model.value = value
@@ -193,7 +195,9 @@ watch(() => props.length, () => {
 onMounted(() => {
   if (props.autofocus) {
     const firstEmpty = boxes.value.findIndex(char => !char)
-    focusBox(firstEmpty === -1 ? 0 : firstEmpty)
+    focusBox(firstEmpty === -1
+      ? 0
+      : firstEmpty)
   }
 })
 </script>

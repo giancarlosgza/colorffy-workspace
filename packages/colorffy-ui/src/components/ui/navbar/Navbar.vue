@@ -16,7 +16,11 @@ const l10n = useLabels('navbar')
 
 /** Computed */
 const navText = computed(() => props.ariaLabel ?? l10n.value.ariaLabel)
-const navClasses = computed(() => ['navbar', { 'navbar-bordered': props.bordered }, props.customClass])
+const navClasses = computed(() => [
+  'navbar',
+  { 'navbar-bordered': props.bordered },
+  props.customClass
+])
 const containerClass = computed(() => props.fluid ? 'container-fluid' : 'container')
 </script>
 

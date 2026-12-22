@@ -7,8 +7,27 @@ import { NuxtLink } from '#components'
 definePageMeta({ pageTitle: 'Projects' })
 
 /** Data */
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const STATUS_ORDER: ProjectStatus[] = ['planning', 'on-track', 'at-risk', 'off-track', 'completed']
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec'
+]
+const STATUS_ORDER: ProjectStatus[] = [
+  'planning',
+  'on-track',
+  'at-risk',
+  'off-track',
+  'completed'
+]
 const PRIORITY_ORDER = ['low', 'medium', 'high', 'urgent']
 const portfolios = ['Product launches', 'Growth', 'Platform']
 const viewTabs: ISegmentedTab[] = [
@@ -32,7 +51,12 @@ const columns: IDatatableColumn[] = [
   { key: 'progress', label: 'Progress' },
   { key: 'budget', label: 'Budget', align: 'end' },
   { key: 'due', label: 'Due', align: 'end' },
-  { key: 'actions', label: 'Actions', sortable: false, align: 'end' }
+  {
+    key: 'actions',
+    label: 'Actions',
+    sortable: false,
+    align: 'end'
+  }
 ]
 const wizardSteps: IStepItem[] = [
   { id: 'details', label: 'Details', description: 'Name, color and dates' },
@@ -55,8 +79,28 @@ const wizardStep = ref('details')
 const stepTransition = ref('slide-start')
 const showErrors = ref(false)
 const creating = ref(false)
-const draft = reactive({ name: '', description: '', client: null as string | null, labels: [] as string[], visibility: 'workspace', color: '#5b5bd6', start: null as Date | null, due: null as Date | null, leadId: currentUser.id, stakeholderIds: [] as string[] })
-const labelOptions = ['Customer', 'Design', 'Engineering', 'Internal', 'Launch', 'Marketing', 'Q4', 'Research']
+const draft = reactive({
+  name: '',
+  description: '',
+  client: null as string | null,
+  labels: [] as string[],
+  visibility: 'workspace',
+  color: '#5b5bd6',
+  start: null as Date | null,
+  due: null as Date | null,
+  leadId: currentUser.id,
+  stakeholderIds: [] as string[]
+})
+const labelOptions = [
+  'Customer',
+  'Design',
+  'Engineering',
+  'Internal',
+  'Launch',
+  'Marketing',
+  'Q4',
+  'Research'
+]
 const team = reactive<Record<string, boolean>>(Object.fromEntries(members.map(member => [member.id, member.id === currentUser.id])))
 const renameRef = ref<IDialogDisplay | null>(null)
 const renameTarget = ref<Project | null>(null)
@@ -109,24 +153,40 @@ const tableRows = computed(() => filteredProjects.value.map(project => ({
 const wizardIndex = computed(() => wizardSteps.findIndex(step => step.id === wizardStep.value))
 const isLastStep = computed(() => wizardIndex.value === wizardSteps.length - 1)
 const teamMembers = computed(() => members.filter(member => team[member.id]))
-const nameErrors = computed(() => (showErrors.value && !draft.name.trim() ? ['Give the project a name to continue'] : []))
-const dueErrors = computed(() => (draft.start && draft.due && draft.due < draft.start ? ['The due date has to come after the start date'] : []))
-const visibilityLabel = computed(() => (draft.visibility === 'private' ? 'Private' : 'Workspace'))
+const nameErrors = computed(() => (showErrors.value && !draft.name.trim()
+  ? ['Give the project a name to continue']
+  : []))
+const dueErrors = computed(() => (draft.start && draft.due && draft.due < draft.start
+  ? ['The due date has to come after the start date']
+  : []))
+const visibilityLabel = computed(() => (draft.visibility === 'private'
+  ? 'Private'
+  : 'Workspace'))
 
 /** Methods */
 // Early-year dates belong to next year
 function dayValue(date: string): number {
   const [month = 'Jan', day = '1'] = date.split(' ')
   const index = MONTHS.indexOf(month)
-  return ((index < 5 ? 12 : 0) + index) * 31 + Number(day)
+  return ((index < 5
+    ? 12
+    : 0) + index) * 31 + Number(day)
 }
 function tonal(color: Intent): string {
-  return color === 'muted' ? 'tonal tonal-default' : `tonal tonal-${color}`
+  return color === 'muted'
+    ? 'tonal tonal-default'
+    : `tonal tonal-${color}`
 }
 function avatarOf(member: Member): IAvatarProps {
   if (member.avatar)
     return { src: member.avatar, alt: member.name }
-  return { initials: member.initials, alt: member.name, color: member.color === 'muted' ? 'neutral' : member.color }
+  return {
+    initials: member.initials,
+    alt: member.name,
+    color: member.color === 'muted'
+      ? 'neutral'
+      : member.color
+  }
 }
 function teamAvatars(project: Project): IAvatarProps[] {
   return project.memberIds.map(id => avatarOf(memberById(id)))
@@ -135,7 +195,9 @@ function formatDate(value: Date): string {
   return value.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 }
 function onStatusChange(value: string | string[] | null) {
-  statusFilter.value = typeof value === 'string' ? value : 'all'
+  statusFilter.value = typeof value === 'string'
+    ? value
+    : 'all'
 }
 function clearFilters() {
   search.value = ''
@@ -146,7 +208,18 @@ function exportProjects() {
   notify('Export started', `We'll email projects.csv to ${currentUser.email} in a minute.`, 'info')
 }
 function resetWizard() {
-  Object.assign(draft, { name: '', description: '', client: null, labels: [], visibility: 'workspace', color: '#5b5bd6', start: null, due: null, leadId: currentUser.id, stakeholderIds: [] })
+  Object.assign(draft, {
+    name: '',
+    description: '',
+    client: null,
+    labels: [],
+    visibility: 'workspace',
+    color: '#5b5bd6',
+    start: null,
+    due: null,
+    leadId: currentUser.id,
+    stakeholderIds: []
+  })
   members.forEach((member) => {
     team[member.id] = member.id === currentUser.id
   })
@@ -240,7 +313,9 @@ watch(teamMembers, (team) => {
 })
 watch(() => route.query.new, openFromQuery)
 watch(wizardIndex, (next, previous) => {
-  stepTransition.value = next > previous ? 'slide-start' : 'slide-end'
+  stepTransition.value = next > previous
+    ? 'slide-start'
+    : 'slide-end'
 })
 
 /** Lifecycle */

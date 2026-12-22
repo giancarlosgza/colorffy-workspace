@@ -52,7 +52,9 @@ const props = withDefaults(defineProps<IMultiSelectInputProps>(), {
 const emit = defineEmits<IMultiSelectInputEmits>()
 
 /** Model */
-const model = defineModel<ComboboxValue[]>('modelValue', { default: () => [] })
+const model = defineModel<ComboboxValue[]>('modelValue', {
+  default: () => []
+})
 
 /** Labels */
 const l10n = useLabels('multiSelect')
@@ -99,7 +101,11 @@ const selectedItems = computed<SelectedEntry[]>(() => {
   const byValue = new Map(listbox.items.value.map(item => [item.value, item.label]))
   return model.value.flatMap((value) => {
     const label = byValue.get(value) ?? remembered.get(value)
-    return label === undefined ? [] : [{ value, label }]
+    return label === undefined
+      ? []
+      : [
+          { value, label }
+        ]
   })
 })
 const isShortQuery = computed(() => {
@@ -120,14 +126,24 @@ const isFull = computed(() => props.max != null && model.value.length >= props.m
 const showChips = computed(() => props.maxChips == null || model.value.length <= props.maxChips)
 const summaryLabel = computed(() => formatLabel(props.maxChipsLabel ?? l10n.value.summary, { count: model.value.length }))
 const showClear = computed(() => props.clearable && !isLocked.value && model.value.length > 0)
-const groupClasses = computed(() => ['form-group', { 'form-invalid': hasErrors.value }])
-const labelClasses = computed(() => ['mb-2', { 'visually-hidden': props.hideLabel }])
+const groupClasses = computed(() => [
+  'form-group',
+  { 'form-invalid': hasErrors.value }
+])
+const labelClasses = computed(() => [
+  'mb-2',
+  { 'visually-hidden': props.hideLabel }
+])
 const fieldClasses = computed(() => [
   'form-tags',
   'multiselect',
   { 'multiselect-single-row': props.maxChips != null },
-  props.variant ? `form-${props.variant}` : null,
-  props.size ? `form-${props.size}` : null,
+  props.variant
+    ? `form-${props.variant}`
+    : null,
+  props.size
+    ? `form-${props.size}`
+    : null,
   { 'form-rounded': props.rounded },
   props.customClass
 ])
@@ -135,9 +151,14 @@ const fieldAria = computed(() => ({
   'role': 'combobox',
   'aria-expanded': isOpen.value,
   'aria-controls': isOpen.value ? listboxId.value : undefined,
-  'aria-activedescendant': isOpen.value && currentItem.value ? optionId(currentItem.value) : undefined,
+  'aria-activedescendant': isOpen.value && currentItem.value
+    ? optionId(currentItem.value)
+    : undefined,
   'aria-invalid': hasErrors.value || undefined,
-  'aria-describedby': [model.value.length ? summaryId.value : null, describedBy.value].filter(Boolean).join(' ') || undefined
+  'aria-describedby': [
+    model.value.length ? summaryId.value : null,
+    describedBy.value
+  ].filter(Boolean).join(' ') || undefined
 }))
 
 /** Methods */
@@ -150,7 +171,9 @@ function newValueText(): string {
   if (!props.freeText || !text || !showOptions.value)
     return ''
   const search = normalizeText(text)
-  return selectedItems.value.some(entry => normalizeText(entry.label) === search) ? '' : text
+  return selectedItems.value.some(entry => normalizeText(entry.label) === search)
+    ? ''
+    : text
 }
 function requestSearch(text: string): void {
   if (!props.remote)
@@ -270,16 +293,25 @@ function onKeydown(event: KeyboardEvent): void {
 
   if (key === 'ArrowDown' || key === 'ArrowUp') {
     event.preventDefault()
-    if (!isOpen.value)
-      openList(altKey ? 'none' : key === 'ArrowUp' ? 'last' : 'selected')
-    else if (altKey && key === 'ArrowUp')
+    if (!isOpen.value) {
+      openList(altKey
+        ? 'none'
+        : key === 'ArrowUp'
+          ? 'last'
+          : 'selected')
+    } else if (altKey && key === 'ArrowUp') {
       closeList()
-    else if (!altKey)
-      listbox.move(key === 'ArrowDown' ? 1 : -1)
+    } else if (!altKey) {
+      listbox.move(key === 'ArrowDown'
+        ? 1
+        : -1)
+    }
     scrollToActive()
   } else if ((key === 'PageDown' || key === 'PageUp') && isOpen.value) {
     event.preventDefault()
-    listbox.move(key === 'PageDown' ? 10 : -10)
+    listbox.move(key === 'PageDown'
+      ? 10
+      : -10)
     scrollToActive()
   } else if ((key === 'Home' || key === 'End') && isOpen.value && !props.filterable) {
     event.preventDefault()
@@ -324,7 +356,10 @@ function onOptionMove(item: ListboxItem): void {
 watch(model, (value) => {
   emit('update', value)
 })
-watch([() => listbox.items.value, model], ([items, values]) => {
+watch([
+  () => listbox.items.value,
+  model
+], ([items, values]) => {
   if (!props.remote)
     return
   for (const item of items) {
@@ -332,7 +367,10 @@ watch([() => listbox.items.value, model], ([items, values]) => {
       remembered.set(item.value, item.label)
   }
 }, { immediate: true })
-watch([() => props.options, () => props.loading], () => {
+watch([
+  () => props.options,
+  () => props.loading
+], () => {
   if (!props.remote || !isOpen.value || props.loading || !query.value.trim())
     return
   listbox.activateFirst()

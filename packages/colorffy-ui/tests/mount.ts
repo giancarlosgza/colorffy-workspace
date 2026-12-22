@@ -9,7 +9,9 @@ const apps = new Set<{ app: App, host: HTMLElement }>()
 export async function mount(component: Component, props: Props = {}, slots: Record<string, Slot> = {}, parent: Element = document.body) {
   const host = document.createElement('div')
   parent.append(host)
-  const app = createApp({ render: () => h(component, { ...props }, slots) })
+  const app = createApp({
+    render: () => h(component, { ...props }, slots)
+  })
   app.mount(host)
   apps.add({ app, host })
   await nextTick()

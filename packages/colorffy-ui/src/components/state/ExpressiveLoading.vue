@@ -73,7 +73,9 @@ const titleClasses = computed(() => {
 const titleArray = computed(() => {
   if (!props.title)
     return []
-  return Array.isArray(props.title) ? props.title : [props.title]
+  return Array.isArray(props.title)
+    ? props.title
+    : [props.title]
 })
 const ariaAttributes = computed(() => {
   const attributes: Record<string, string> = {}

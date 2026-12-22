@@ -14,8 +14,19 @@ const meta: Meta<typeof UiInputCombobox> = {
     filterable: { control: 'boolean' },
     clearable: { control: 'boolean' },
     emptyText: { control: 'text' },
-    variant: { control: 'select', options: [null, 'filled', 'outline', 'transparent'] },
-    size: { control: 'select', options: [null, 'sm', 'lg'] },
+    variant: {
+      control: 'select',
+      options: [
+        null,
+        'filled',
+        'outline',
+        'transparent'
+      ]
+    },
+    size: {
+      control: 'select',
+      options: [null, 'sm', 'lg']
+    },
     rounded: { control: 'boolean' },
     disabled: { control: 'boolean' },
     readonly: { control: 'boolean' }
@@ -47,16 +58,69 @@ function useFakeSearch<T>(source: T[], text: (item: T) => string) {
   return { results, loading, search }
 }
 
-const countries = ['Argentina', 'Brazil', 'Canada', 'Chile', 'Colombia', 'Costa Rica', 'El Salvador', 'Guatemala', 'Honduras', 'México', 'Nicaragua', 'Panamá', 'Perú', 'Spain', 'United States', 'Uruguay']
+const countries = [
+  'Argentina',
+  'Brazil',
+  'Canada',
+  'Chile',
+  'Colombia',
+  'Costa Rica',
+  'El Salvador',
+  'Guatemala',
+  'Honduras',
+  'México',
+  'Nicaragua',
+  'Panamá',
+  'Perú',
+  'Spain',
+  'United States',
+  'Uruguay'
+]
 
 const members = [
-  { id: 'maya', name: 'Maya Chen', team: 'Design', role: 'Product designer' },
-  { id: 'zoe', name: 'Zoe Martin', team: 'Design', role: 'Brand designer' },
-  { id: 'leo', name: 'Leo Martins', team: 'Engineering', role: 'Frontend engineer' },
-  { id: 'ava', name: 'Ava Johnson', team: 'Engineering', role: 'Backend engineer' },
-  { id: 'noah', name: 'Noah Patel', team: 'Engineering', role: 'QA engineer', away: true },
-  { id: 'ines', name: 'Inés Duarte', team: 'Marketing', role: 'Content lead' },
-  { id: 'sofia', name: 'Sofia Rossi', team: 'Marketing', role: 'Marketing manager' }
+  {
+    id: 'maya',
+    name: 'Maya Chen',
+    team: 'Design',
+    role: 'Product designer'
+  },
+  {
+    id: 'zoe',
+    name: 'Zoe Martin',
+    team: 'Design',
+    role: 'Brand designer'
+  },
+  {
+    id: 'leo',
+    name: 'Leo Martins',
+    team: 'Engineering',
+    role: 'Frontend engineer'
+  },
+  {
+    id: 'ava',
+    name: 'Ava Johnson',
+    team: 'Engineering',
+    role: 'Backend engineer'
+  },
+  {
+    id: 'noah',
+    name: 'Noah Patel',
+    team: 'Engineering',
+    role: 'QA engineer',
+    away: true
+  },
+  {
+    id: 'ines',
+    name: 'Inés Duarte',
+    team: 'Marketing',
+    role: 'Content lead'
+  },
+  {
+    id: 'sofia',
+    name: 'Sofia Rossi',
+    team: 'Marketing',
+    role: 'Marketing manager'
+  }
 ]
 
 export const Default: Story = {
@@ -249,7 +313,9 @@ export const PositionFallback: Story = {
     setup() {
       // Pretend anchor positioning is missing so the script places the list
       const original = CSS.supports
-      const supports = (...args: string[]) => (args[0]?.startsWith('position-try') ? false : (original as (...query: string[]) => boolean).apply(CSS, args))
+      const supports = (...args: string[]) => (args[0]?.startsWith('position-try')
+        ? false
+        : (original as (...query: string[]) => boolean).apply(CSS, args))
       CSS.supports = supports as typeof CSS.supports
       onBeforeUnmount(() => {
         CSS.supports = original
@@ -271,7 +337,10 @@ export const RemoteSearch: Story = {
     components: { UiInputCombobox },
     setup() {
       const country = ref<string | null>(null)
-      return { country, ...useFakeSearch(countries, name => name) }
+      return {
+        country,
+        ...useFakeSearch(countries, name => name)
+      }
     },
     template: `
       <div style="max-width: 360px;">
@@ -297,7 +366,17 @@ export const FreeText: Story = {
     components: { UiInputCombobox },
     setup() {
       const city = ref<string | null>(null)
-      return { city, cities: ['Buenos Aires', 'Lima', 'Madrid', 'Mexico City', 'San Salvador', 'Santiago'] }
+      return {
+        city,
+        cities: [
+          'Buenos Aires',
+          'Lima',
+          'Madrid',
+          'Mexico City',
+          'San Salvador',
+          'Santiago'
+        ]
+      }
     },
     template: `
       <div style="max-width: 360px;">

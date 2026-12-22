@@ -39,7 +39,9 @@ const { formatPhoneNumber } = useTextUtils()
 const value = computed({
   get: () => {
     const currentValue = model.value ?? ''
-    return currentValue ? formatPhoneNumber(currentValue) : ''
+    return currentValue
+      ? formatPhoneNumber(currentValue)
+      : ''
   },
   set: (value: string | null) => {
     const digits = (value ?? '').replace(/\D/g, '')

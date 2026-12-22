@@ -39,9 +39,15 @@ const { baseId, hasErrors, describedBy, feedback } = useFieldFeedback(props)
 const groupClasses = computed(() => [
   'form-check',
   { 'form-invalid': hasErrors.value },
-  props.size ? `form-${props.size}` : '',
-  props.variant ? `form-check-${props.variant}` : '',
-  props.color ? `form-check-${props.color}` : ''
+  props.size
+    ? `form-${props.size}`
+    : '',
+  props.variant
+    ? `form-check-${props.variant}`
+    : '',
+  props.color
+    ? `form-check-${props.color}`
+    : ''
 ])
 const labelClasses = computed(() => [
   'form-check-label',

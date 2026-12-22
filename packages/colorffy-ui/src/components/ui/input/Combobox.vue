@@ -90,7 +90,9 @@ const selectedLabel = computed(() => {
     return selectedItem.value.label
   if (model.value == null)
     return ''
-  return remembered.get(model.value) ?? (props.freeText && typeof model.value === 'string' ? model.value : '')
+  return remembered.get(model.value) ?? (props.freeText && typeof model.value === 'string'
+    ? model.value
+    : '')
 })
 const isShortQuery = computed(() => {
   const length = query.value.trim().length
@@ -107,12 +109,22 @@ const statusText = computed(() => {
   return null
 })
 const showClear = computed(() => props.clearable && !isLocked.value && (model.value != null || inputText.value !== ''))
-const groupClasses = computed(() => ['form-group', { 'form-invalid': hasErrors.value }])
-const labelClasses = computed(() => ['mb-2', { 'visually-hidden': props.hideLabel }])
+const groupClasses = computed(() => [
+  'form-group',
+  { 'form-invalid': hasErrors.value }
+])
+const labelClasses = computed(() => [
+  'mb-2',
+  { 'visually-hidden': props.hideLabel }
+])
 const fieldClasses = computed(() => [
   'form-control',
-  props.variant ? `form-${props.variant}` : null,
-  props.size ? `form-${props.size}` : null,
+  props.variant
+    ? `form-${props.variant}`
+    : null,
+  props.size
+    ? `form-${props.size}`
+    : null,
   { 'form-rounded': props.rounded },
   props.customClass
 ])
@@ -120,7 +132,9 @@ const fieldAria = computed(() => ({
   'role': 'combobox',
   'aria-expanded': isOpen.value,
   'aria-controls': isOpen.value ? listboxId.value : undefined,
-  'aria-activedescendant': isOpen.value && currentItem.value ? optionId(currentItem.value) : undefined,
+  'aria-activedescendant': isOpen.value && currentItem.value
+    ? optionId(currentItem.value)
+    : undefined,
   'aria-invalid': hasErrors.value || undefined,
   'aria-describedby': describedBy.value
 }))
@@ -231,16 +245,25 @@ function onKeydown(event: KeyboardEvent): void {
 
   if (key === 'ArrowDown' || key === 'ArrowUp') {
     event.preventDefault()
-    if (!isOpen.value)
-      openList(altKey ? 'none' : key === 'ArrowUp' && !selectedItem.value ? 'last' : 'selected')
-    else if (altKey && key === 'ArrowUp' && currentItem.value)
+    if (!isOpen.value) {
+      openList(altKey
+        ? 'none'
+        : key === 'ArrowUp' && !selectedItem.value
+          ? 'last'
+          : 'selected')
+    } else if (altKey && key === 'ArrowUp' && currentItem.value) {
       select(currentItem.value)
-    else if (!altKey)
-      listbox.move(key === 'ArrowDown' ? 1 : -1)
+    } else if (!altKey) {
+      listbox.move(key === 'ArrowDown'
+        ? 1
+        : -1)
+    }
     scrollToActive()
   } else if ((key === 'PageDown' || key === 'PageUp') && isOpen.value) {
     event.preventDefault()
-    listbox.move(key === 'PageDown' ? 10 : -10)
+    listbox.move(key === 'PageDown'
+      ? 10
+      : -10)
     scrollToActive()
   } else if ((key === 'Home' || key === 'End') && isOpen.value && !props.filterable) {
     event.preventDefault()
@@ -305,12 +328,20 @@ watch(selectedLabel, (label) => {
 watch(model, (value) => {
   emit('update', value)
 })
-watch([() => listbox.items.value, model], ([items, value]) => {
-  const item = props.remote ? items.find(entry => Object.is(entry.value, value)) : null
+watch([
+  () => listbox.items.value,
+  model
+], ([items, value]) => {
+  const item = props.remote
+    ? items.find(entry => Object.is(entry.value, value))
+    : null
   if (item)
     remembered.set(item.value, item.label)
 }, { immediate: true })
-watch([() => props.options, () => props.loading], () => {
+watch([
+  () => props.options,
+  () => props.loading
+], () => {
   if (!props.remote || !isOpen.value || props.loading || !query.value.trim())
     return
   if (!props.freeText)

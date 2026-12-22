@@ -8,7 +8,23 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     text: { control: 'text' },
-    placement: { control: 'select', options: ['top', 'bottom', 'left', 'right', 'top-start', 'top-end', 'bottom-start', 'bottom-end', 'left-start', 'left-end', 'right-start', 'right-end'] },
+    placement: {
+      control: 'select',
+      options: [
+        'top',
+        'bottom',
+        'left',
+        'right',
+        'top-start',
+        'top-end',
+        'bottom-start',
+        'bottom-end',
+        'left-start',
+        'left-end',
+        'right-start',
+        'right-end'
+      ]
+    },
     disabled: { control: 'boolean' },
     ariaId: { control: 'text' }
   }

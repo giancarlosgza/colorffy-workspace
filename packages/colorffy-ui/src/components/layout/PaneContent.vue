@@ -17,7 +17,10 @@ const props = withDefaults(defineProps<IPaneContentProps>(), {
 const paneContentRef = ref<HTMLElement | null>(null)
 
 /** Computed */
-const paneClasses = computed(() => [props.customClass, { 'pane-content-expanded': props.isFullHeight }])
+const paneClasses = computed(() => [
+  props.customClass,
+  { 'pane-content-expanded': props.isFullHeight }
+])
 const ariaAttributes = computed(() => {
   const attributes: Record<string, string> = {}
 

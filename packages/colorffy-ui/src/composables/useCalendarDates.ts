@@ -9,8 +9,80 @@ const NUMERIC_DATE: Intl.DateTimeFormatOptions = { day: '2-digit', month: '2-dig
 const SAMPLE_DATE = new Date(2026, 10, 22)
 
 // Regions whose week starts on Sunday or Saturday (CLDR); everywhere else starts on Monday
-const SUNDAY_START = new Set(['AG', 'AS', 'BD', 'BR', 'BS', 'BT', 'BW', 'BZ', 'CA', 'CO', 'DM', 'DO', 'ET', 'GT', 'GU', 'HK', 'HN', 'ID', 'IL', 'IN', 'JM', 'JP', 'KE', 'KH', 'KR', 'LA', 'MH', 'MM', 'MO', 'MT', 'MX', 'MZ', 'NI', 'NP', 'PA', 'PE', 'PH', 'PK', 'PR', 'PT', 'PY', 'SA', 'SG', 'SV', 'TH', 'TT', 'TW', 'UM', 'US', 'VE', 'VI', 'WS', 'YE', 'ZA', 'ZW'])
-const SATURDAY_START = new Set(['AE', 'AF', 'BH', 'DJ', 'DZ', 'EG', 'IQ', 'IR', 'JO', 'KW', 'LY', 'OM', 'QA', 'SD', 'SY'])
+const SUNDAY_START = new Set([
+  'AG',
+  'AS',
+  'BD',
+  'BR',
+  'BS',
+  'BT',
+  'BW',
+  'BZ',
+  'CA',
+  'CO',
+  'DM',
+  'DO',
+  'ET',
+  'GT',
+  'GU',
+  'HK',
+  'HN',
+  'ID',
+  'IL',
+  'IN',
+  'JM',
+  'JP',
+  'KE',
+  'KH',
+  'KR',
+  'LA',
+  'MH',
+  'MM',
+  'MO',
+  'MT',
+  'MX',
+  'MZ',
+  'NI',
+  'NP',
+  'PA',
+  'PE',
+  'PH',
+  'PK',
+  'PR',
+  'PT',
+  'PY',
+  'SA',
+  'SG',
+  'SV',
+  'TH',
+  'TT',
+  'TW',
+  'UM',
+  'US',
+  'VE',
+  'VI',
+  'WS',
+  'YE',
+  'ZA',
+  'ZW'
+])
+const SATURDAY_START = new Set([
+  'AE',
+  'AF',
+  'BH',
+  'DJ',
+  'DZ',
+  'EG',
+  'IQ',
+  'IR',
+  'JO',
+  'KW',
+  'LY',
+  'OM',
+  'QA',
+  'SD',
+  'SY'
+])
 
 type WeekInfoLocale = Intl.Locale & {
   getWeekInfo?: () => { firstDay: number }
@@ -74,7 +146,9 @@ export function supportedLocale(locale: string | null | undefined): string | nul
   if (!locale)
     return null
   try {
-    return Intl.DateTimeFormat.supportedLocalesOf(locale).length ? locale : null
+    return Intl.DateTimeFormat.supportedLocalesOf(locale).length
+      ? locale
+      : null
   } catch {
     return null
   }
@@ -116,7 +190,9 @@ export function numericDatePattern(locale: string, letters: Record<DatePart, str
  */
 export function parseNumericDate(text: string, locale: string): Date | null {
   const numbers = toLatinDigits(text).match(/\d+/g)
-  return numbers?.length === 3 ? dateFromNumbers(numbers, locale) : null
+  return numbers?.length === 3
+    ? dateFromNumbers(numbers, locale)
+    : null
 }
 
 /**
@@ -151,7 +227,15 @@ export function parseNumericDateTime(text: string, locale: string): Date | null 
 export function timeInputValue(date: Date | null, seconds = false): string {
   if (!date)
     return ''
-  const parts = [date.getHours(), date.getMinutes(), ...(seconds ? [date.getSeconds()] : [])]
+  const parts = [
+    date.getHours(),
+    date.getMinutes(),
+    ...(seconds
+      ? [
+          date.getSeconds()
+        ]
+      : [])
+  ]
   return parts.map(part => String(part).padStart(2, '0')).join(':')
 }
 
@@ -177,9 +261,16 @@ function toLatinDigits(text: string): string {
 }
 
 function dateFromNumbers(numbers: string[], locale: string): Date | null {
-  const order: DatePart[] = numbers[0]!.length === 4 ? ['year', 'month', 'day'] : numericDateOrder(locale)
-  const parts = Object.fromEntries(order.map((part, index) => [part, Number(numbers[index])])) as Record<DatePart, number>
-  const year = parts.year < 100 ? parts.year + 2000 : parts.year
+  const order: DatePart[] = numbers[0]!.length === 4
+    ? ['year', 'month', 'day']
+    : numericDateOrder(locale)
+  const parts = Object.fromEntries(order.map((part, index) => [
+    part,
+    Number(numbers[index])
+  ])) as Record<DatePart, number>
+  const year = parts.year < 100
+    ? parts.year + 2000
+    : parts.year
   const date = new Date(year, parts.month - 1, parts.day)
   const valid = date.getFullYear() === year && date.getMonth() === parts.month - 1 && date.getDate() === parts.day
   return valid ? date : null
@@ -195,45 +286,75 @@ function today(): Date {
  * computed when the preset is picked.
  */
 export const datePresets = {
-  today: (label?: string): IDatePreset => ({ key: 'today', label, value: () => today() }),
-  yesterday: (label?: string): IDatePreset => ({ key: 'yesterday', label, value: () => addDays(today(), -1) }),
-  tomorrow: (label?: string): IDatePreset => ({ key: 'tomorrow', label, value: () => addDays(today(), 1) }),
+  today: (label?: string): IDatePreset => ({
+    key: 'today',
+    label,
+    value: () => today()
+  }),
+  yesterday: (label?: string): IDatePreset => ({
+    key: 'yesterday',
+    label,
+    value: () => addDays(today(), -1)
+  }),
+  tomorrow: (label?: string): IDatePreset => ({
+    key: 'tomorrow',
+    label,
+    value: () => addDays(today(), 1)
+  }),
   /** The last `days` days, ending today. */
   lastDays: (days: number, label?: string): IDatePreset => ({
     key: 'lastDays',
     params: { count: days },
     label,
-    value: (): IDateRange => ({ start: addDays(today(), 1 - days), end: today() })
+    value: (): IDateRange => ({
+      start: addDays(today(), 1 - days),
+      end: today()
+    })
   }),
   /** The last `months` months, ending today. */
   lastMonths: (months: number, label?: string): IDatePreset => ({
     key: 'lastMonths',
     params: { count: months },
     label,
-    value: (): IDateRange => ({ start: addDays(addMonths(today(), -months), 1), end: today() })
+    value: (): IDateRange => ({
+      start: addDays(addMonths(today(), -months), 1),
+      end: today()
+    })
   }),
   /** From the 1st of this month to today. */
   thisMonth: (label?: string): IDatePreset => ({
     key: 'thisMonth',
     label,
-    value: (): IDateRange => ({ start: startOfMonth(today()), end: today() })
+    value: (): IDateRange => ({
+      start: startOfMonth(today()),
+      end: today()
+    })
   }),
   /** The whole previous month. */
   lastMonth: (label?: string): IDatePreset => ({
     key: 'lastMonth',
     label,
-    value: (): IDateRange => ({ start: addMonths(startOfMonth(today()), -1), end: addDays(startOfMonth(today()), -1) })
+    value: (): IDateRange => ({
+      start: addMonths(startOfMonth(today()), -1),
+      end: addDays(startOfMonth(today()), -1)
+    })
   }),
   /** From 1 January to today. */
   thisYear: (label?: string): IDatePreset => ({
     key: 'thisYear',
     label,
-    value: (): IDateRange => ({ start: new Date(today().getFullYear(), 0, 1), end: today() })
+    value: (): IDateRange => ({
+      start: new Date(today().getFullYear(), 0, 1),
+      end: today()
+    })
   }),
   /** The whole previous year. */
   lastYear: (label?: string): IDatePreset => ({
     key: 'lastYear',
     label,
-    value: (): IDateRange => ({ start: new Date(today().getFullYear() - 1, 0, 1), end: new Date(today().getFullYear() - 1, 11, 31) })
+    value: (): IDateRange => ({
+      start: new Date(today().getFullYear() - 1, 0, 1),
+      end: new Date(today().getFullYear() - 1, 11, 31)
+    })
   })
 }

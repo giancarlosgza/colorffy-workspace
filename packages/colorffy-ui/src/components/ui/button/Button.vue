@@ -30,7 +30,9 @@ const props = withDefaults(defineProps<IButtonProps>(), {
 const emit = defineEmits<IButtonEmits>()
 
 /** Computed */
-const visibleLoadingText = computed(() => (props.loading && !props.icon ? props.loadingText : null))
+const visibleLoadingText = computed(() => (props.loading && !props.icon
+  ? props.loadingText
+  : null))
 const buttonClasses = computed(() => {
   const classes = []
 
@@ -86,7 +88,9 @@ const buttonClasses = computed(() => {
   return classes
 })
 const linkTarget = computed(() => props.to || props.href)
-const routerComponent = computed(() => (props.as && props.as !== 'a' ? props.as : null))
+const routerComponent = computed(() => (props.as && props.as !== 'a'
+  ? props.as
+  : null))
 const isExternalLink = computed(() => {
   const target = linkTarget.value
   return typeof target === 'string' && /^(?:https?:|mailto:|tel:|\/\/)/.test(target)

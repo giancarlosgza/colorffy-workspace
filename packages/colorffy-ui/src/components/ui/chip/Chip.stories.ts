@@ -14,8 +14,14 @@ const meta = {
     disabled: { control: 'boolean' },
     closable: { control: 'boolean' },
     textOnly: { control: 'boolean' },
-    variant: { control: 'select', options: ['outline', 'elevated'] },
-    color: { control: 'select', options: ['primary', 'secondary', 'neutral'] },
+    variant: {
+      control: 'select',
+      options: ['outline', 'elevated']
+    },
+    color: {
+      control: 'select',
+      options: ['primary', 'secondary', 'neutral']
+    },
     closeLabel: { control: 'text' }
   }
 } satisfies Meta<typeof UiChip>

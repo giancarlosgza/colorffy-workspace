@@ -8,8 +8,24 @@ const meta: Meta<typeof UiInputCheck> = {
   argTypes: {
     label: { control: 'text' },
     type: { control: 'text' },
-    variant: { control: 'select', options: [null, 'switch'] },
-    color: { control: 'select', options: [null, 'primary', 'secondary', 'accent', 'neutral', 'success', 'warning', 'danger', 'info'] }
+    variant: {
+      control: 'select',
+      options: [null, 'switch']
+    },
+    color: {
+      control: 'select',
+      options: [
+        null,
+        'primary',
+        'secondary',
+        'accent',
+        'neutral',
+        'success',
+        'warning',
+        'danger',
+        'info'
+      ]
+    }
   }
 }
 

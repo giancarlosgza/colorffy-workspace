@@ -11,7 +11,13 @@ type TeamTab = 'members' | 'pending' | 'guests'
 /** Data */
 const ROLE_OPTIONS: Role[] = ['Owner', 'Admin', 'Member', 'Guest']
 const ASSIGNABLE_ROLES: Role[] = ['Admin', 'Member', 'Guest']
-const SKILL_TONES = ['primary', 'secondary', 'accent', 'info', 'success'] as const
+const SKILL_TONES = [
+  'primary',
+  'secondary',
+  'accent',
+  'info',
+  'success'
+] as const
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@][^\s.@]*\.[^\s@]+$/
 const INVITE_LINK = 'https://orbit.app/join/product-team-7f3k'
 const MESSAGE_TEMPLATES = [
@@ -28,10 +34,21 @@ const columns: IDatatableColumn[] = [
   { key: 'role', label: 'Role' },
   { key: 'skills', label: 'Skills', sortable: false },
   { key: 'lastActive', label: 'Last active', sortable: false },
-  { key: 'actions', label: 'Actions', hideLabel: true, hideable: false, fit: true, sortable: false, align: 'end' }
+  {
+    key: 'actions',
+    label: 'Actions',
+    hideLabel: true,
+    hideable: false,
+    fit: true,
+    sortable: false,
+    align: 'end'
+  }
 ]
 const proPlan = plans.find(plan => plan.id === 'pro')!
-const teamMembers = ref<Member[]>(members.map(member => ({ ...member, skills: [...member.skills] })))
+const teamMembers = ref<Member[]>(members.map(member => ({
+  ...member,
+  skills: [...member.skills]
+})))
 const activeTab = ref<TeamTab>('members')
 const skillFilter = ref<string[]>([])
 const resendingId = ref<string | null>(null)
@@ -40,9 +57,18 @@ const removeModal = ref<InstanceType<typeof UiConfirmModal> | null>(null)
 const memberToRemove = ref<Member | null>(null)
 const isRemoving = ref(false)
 const inviteModal = ref<InstanceType<typeof UiModal> | null>(null)
-const inviteForm = reactive({ emails: [] as string[], projectIds: [] as string[], phone: '', role: 'Member', message: '', sendCopy: true })
+const inviteForm = reactive({
+  emails: [] as string[],
+  projectIds: [] as string[],
+  phone: '',
+  role: 'Member',
+  message: '',
+  sendCopy: true
+})
 const inviteErrors = ref<string[]>([])
-const skillsSummary: LabelTemplate = ({ count }) => count === 1 ? '1 skill' : `${count} skills`
+const skillsSummary: LabelTemplate = ({ count }) => count === 1
+  ? '1 skill'
+  : `${count} skills`
 const isSending = ref(false)
 const profileSheet = ref<InstanceType<typeof UiModal> | null>(null)
 const profileId = ref<string | null>(null)
@@ -53,18 +79,46 @@ const route = useRoute()
 const router = useRouter()
 const { notify } = useNotify()
 const sortKey = ref(columns.find(column => column.key === route.query.sort)?.key ?? '')
-const sortOrder = ref<'asc' | 'desc'>(route.query.order === 'desc' ? 'desc' : 'asc')
+const sortOrder = ref<'asc' | 'desc'>(route.query.order === 'desc'
+  ? 'desc'
+  : 'asc')
 
 /** Computed */
 const activeMembers = computed(() => teamMembers.value.filter(m => m.status === 'active' && m.role !== 'Guest'))
 const pendingInvites = computed(() => teamMembers.value.filter(m => m.status === 'pending'))
 const guests = computed(() => teamMembers.value.filter(m => m.status === 'active' && m.role === 'Guest'))
 const tabs = computed<ITabItem[]>(() => [
-  { id: 'members', label: 'Members', badge: { text: String(activeMembers.value.length), variant: 'tonal tonal-primary', pill: true } },
-  { id: 'pending', label: 'Pending', badge: { text: String(pendingInvites.value.length), variant: 'tonal tonal-warning', pill: true } },
-  { id: 'guests', label: 'Guests', badge: { text: String(guests.value.length), variant: 'tonal tonal-info', pill: true } }
+  {
+    id: 'members',
+    label: 'Members',
+    badge: {
+      text: String(activeMembers.value.length),
+      variant: 'tonal tonal-primary',
+      pill: true
+    }
+  },
+  {
+    id: 'pending',
+    label: 'Pending',
+    badge: {
+      text: String(pendingInvites.value.length),
+      variant: 'tonal tonal-warning',
+      pill: true
+    }
+  },
+  {
+    id: 'guests',
+    label: 'Guests',
+    badge: {
+      text: String(guests.value.length),
+      variant: 'tonal tonal-info',
+      pill: true
+    }
+  }
 ])
-const skillOptions = computed(() => [...new Set(teamMembers.value.flatMap(member => member.skills))].sort((a, b) => a.localeCompare(b)))
+const skillOptions = computed(() => [
+  ...new Set(teamMembers.value.flatMap(member => member.skills))
+].sort((a, b) => a.localeCompare(b)))
 const tabRows = computed(() => {
   if (activeTab.value === 'pending')
     return pendingInvites.value
@@ -74,7 +128,9 @@ const tabRows = computed(() => {
 })
 const visibleRows = computed(() => {
   const skills = skillFilter.value
-  return skills.length ? tabRows.value.filter(member => member.skills.some(skill => skills.includes(skill))) : tabRows.value
+  return skills.length
+    ? tabRows.value.filter(member => member.skills.some(skill => skills.includes(skill)))
+    : tabRows.value
 })
 const emptyState = computed(() => {
   if (skillFilter.value.length && tabRows.value.length)
@@ -85,18 +141,25 @@ const emptyState = computed(() => {
     return { title: 'No guests yet', subtitle: 'Invite clients or contractors as guests to share single projects.' }
   return { title: 'No members', subtitle: 'Invite your team to start planning together.' }
 })
-const profileMember = computed(() => profileId.value ? findMember(profileId.value) ?? null : null)
+const profileMember = computed(() => profileId.value
+  ? findMember(profileId.value) ?? null
+  : null)
 const profileProjects = computed(() => {
   const id = profileId.value
-  return id ? projects.filter(project => project.ownerId === id || project.memberIds.includes(id)) : []
+  return id
+    ? projects.filter(project => project.ownerId === id || project.memberIds.includes(id))
+    : []
 })
 const profileTasks = computed(() => tasks.filter(task => task.assigneeId === profileId.value && task.status !== 'done'))
 const seatsUsed = computed(() => teamMembers.value.length)
 const seatsLeft = computed(() => workspace.seatsTotal - seatsUsed.value)
 const seatPercent = computed(() => Math.min(100, Math.round((seatsUsed.value / workspace.seatsTotal) * 100)))
 const seatsLeftLabel = computed(() => {
-  if (seatsLeft.value > 0)
-    return `${seatsLeft.value} ${seatsLeft.value === 1 ? 'seat' : 'seats'} left`
+  if (seatsLeft.value > 0) {
+    return `${seatsLeft.value} ${seatsLeft.value === 1
+      ? 'seat'
+      : 'seats'} left`
+  }
   return 'No seats left'
 })
 
@@ -108,7 +171,9 @@ function selectTab(id: string): void {
   activeTab.value = id as TeamTab
 }
 function avatarColor(color: Intent): Exclude<Intent, 'muted'> | 'neutral' {
-  return color === 'muted' ? 'neutral' : color
+  return color === 'muted'
+    ? 'neutral'
+    : color
 }
 function skillTone(skill: string): string {
   const sum = [...skill].reduce((total, char) => total + char.charCodeAt(0), 0)
@@ -122,7 +187,9 @@ function changeRole(id: string, value: unknown): void {
   if (!member || typeof value !== 'string' || value === member.role)
     return
   member.role = value as Role
-  notify('Role updated', `${member.name} is now ${value === 'Admin' ? 'an' : 'a'} ${value}.`)
+  notify('Role updated', `${member.name} is now ${value === 'Admin'
+    ? 'an'
+    : 'a'} ${value}.`)
 }
 async function copyInviteLink(): Promise<void> {
   try {
@@ -136,13 +203,26 @@ function inviteEmailErrors(): string[] {
   const invalid = inviteForm.emails.filter(email => !EMAIL_PATTERN.test(email))
   if (invalid.length)
     return [`Check ${invalid.join(', ')}: that isn't a valid email address.`]
-  return inviteForm.emails.length ? [] : ['Add at least one email address.']
+  return inviteForm.emails.length
+    ? []
+    : ['Add at least one email address.']
 }
 function onEmailRejected(email: string, reason: 'duplicate' | 'max'): void {
-  inviteErrors.value = [reason === 'duplicate' ? `${email} is already on the list.` : 'You can invite up to 10 people at once.']
+  inviteErrors.value = [
+    reason === 'duplicate'
+      ? `${email} is already on the list.`
+      : 'You can invite up to 10 people at once.'
+  ]
 }
 function openInvite(): void {
-  Object.assign(inviteForm, { emails: [], projectIds: [], phone: '', role: 'Member', message: '', sendCopy: true })
+  Object.assign(inviteForm, {
+    emails: [],
+    projectIds: [],
+    phone: '',
+    role: 'Member',
+    message: '',
+    sendCopy: true
+  })
   inviteErrors.value = []
   inviteModal.value?.showDialog()
 }
@@ -176,9 +256,15 @@ async function sendInvites(): Promise<void> {
   inviteModal.value?.closeDialog()
   activeTab.value = 'pending'
 
-  const people = emails.length === 1 ? emails[0] : `${emails.length} people`
+  const people = emails.length === 1
+    ? emails[0]
+    : `${emails.length} people`
   const projectCount = inviteForm.projectIds.length
-  const joins = projectCount ? ` They'll join ${projectCount} ${projectCount === 1 ? 'project' : 'projects'} too.` : ''
+  const joins = projectCount
+    ? ` They'll join ${projectCount} ${projectCount === 1
+      ? 'project'
+      : 'projects'} too.`
+    : ''
   const copy = inviteForm.sendCopy ? ' A copy is on its way to your inbox.' : ''
   notify('Invites sent', `${people} can now join Orbit as ${role}.${joins}${copy}`)
 }
@@ -245,7 +331,9 @@ async function removeMember(): Promise<void> {
 
 /** Watchers */
 watch([sortKey, sortOrder], ([sort, order]) => {
-  router.replace({ query: { ...route.query, sort, order } })
+  router.replace({
+    query: { ...route.query, sort, order }
+  })
 })
 watch(() => [...inviteForm.emails], () => {
   if (inviteErrors.value.length)

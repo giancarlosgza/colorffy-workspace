@@ -25,7 +25,11 @@ const isDisabledLink = computed(() => props.disabled && !!linkTarget.value)
 const linkTag = computed(() => isDisabledLink.value ? 'a' : props.as)
 const linkProps = computed(() => {
   const baseProps = {
-    'class': ['nav-link', { active: props.active, disabled: props.disabled }, props.customClass],
+    'class': [
+      'nav-link',
+      { active: props.active, disabled: props.disabled },
+      props.customClass
+    ],
     'aria-current': props.active ? 'page' : undefined,
     'aria-disabled': props.disabled || undefined,
     'disabled': props.disabled || undefined

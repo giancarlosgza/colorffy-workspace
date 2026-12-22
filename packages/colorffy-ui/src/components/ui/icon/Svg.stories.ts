@@ -46,7 +46,9 @@ export const Sizes: Story = {
   render: () => ({
     components: { UiIconSvg },
     setup() {
-      return { sizes: ['xs', 'sm', 'md', 'lg', 'xl'] }
+      return {
+        sizes: ['xs', 'sm', 'md', 'lg', 'xl']
+      }
     },
     template: `
       <div style="display: flex; align-items: center; gap: 1.5rem;">

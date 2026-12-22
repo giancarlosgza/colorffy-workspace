@@ -11,7 +11,9 @@ it('puts the id on the link', async () => {
 
 it('gives each tooltip its own id', async () => {
   const root = await mount({
-    render: () => ['Home', 'Inbox'].map(text => h('div', [h(UiSidebarLink, { text, tooltipText: `Go to ${text}`, href: '#' })]))
+    render: () => ['Home', 'Inbox'].map(text => h('div', [
+      h(UiSidebarLink, { text, tooltipText: `Go to ${text}`, href: '#' })
+    ]))
   })
   const ids: (string | null)[] = []
   for (const item of root.querySelectorAll(':scope > div')) {
@@ -48,7 +50,11 @@ it('animates the height of a collapsible group', async () => {
 it('keeps the rail dividers visible without a layout border', async () => {
   const host = await mount({
     render: () => h('nav', { class: 'navigation-drawer drawer-bordered', style: '--cffy-outline-layout: transparent' }, [
-      h('div', { class: 'drawer-content' }, [h('div', { class: 'drawer-body' }, [h('p', { class: 'drawer-text' }, 'Group')])])
+      h('div', { class: 'drawer-content' }, [
+        h('div', { class: 'drawer-body' }, [
+          h('p', { class: 'drawer-text' }, 'Group')
+        ])
+      ])
     ])
   })
   expect(getComputedStyle(get(host, 'nav')).borderRightColor).toBe('rgba(0, 0, 0, 0)')

@@ -97,8 +97,16 @@ export const TwoTabs: Story = {
 export const WithBadges: Story = {
   args: {
     tabs: [
-      { id: 'inbox', label: 'Inbox', badge: { text: '12', variant: 'primary', pill: true } },
-      { id: 'archived', label: 'Archived', badge: { text: 'New', variant: 'success' } },
+      {
+        id: 'inbox',
+        label: 'Inbox',
+        badge: { text: '12', variant: 'primary', pill: true }
+      },
+      {
+        id: 'archived',
+        label: 'Archived',
+        badge: { text: 'New', variant: 'success' }
+      },
       { id: 'spam', label: 'Spam' }
     ]
   }
@@ -123,7 +131,12 @@ export const IconOnly: Story = {
     iconOnly: true,
     tabs: [
       { id: 'overview', label: 'Overview', icon: '&#xe88a;' },
-      { id: 'details', label: 'Details', icon: '&#xe873;', badge: { text: '3', variant: 'primary', pill: true } },
+      {
+        id: 'details',
+        label: 'Details',
+        icon: '&#xe873;',
+        badge: { text: '3', variant: 'primary', pill: true }
+      },
       { id: 'settings', label: 'Settings', icon: '&#xe8b8;' }
     ]
   }

@@ -41,7 +41,13 @@ export const Default: Story = {
   args: { isOpened: true, id: 'story-default' },
   decorators,
   render: args => ({
-    components: { UiPopoverMenu, UiPopoverMenuItem, UiPopoverMenuGroup, UiPopoverMenuUser, UiDivider },
+    components: {
+      UiPopoverMenu,
+      UiPopoverMenuItem,
+      UiPopoverMenuGroup,
+      UiPopoverMenuUser,
+      UiDivider
+    },
     setup() {
       return { args, user }
     },
@@ -81,7 +87,12 @@ export const GroupLabels: Story = {
   args: { isOpened: true, title: 'Workspace', id: 'story-group-labels' },
   decorators,
   render: args => ({
-    components: { UiPopoverMenu, UiPopoverMenuItem, UiPopoverMenuGroup, UiDivider },
+    components: {
+      UiPopoverMenu,
+      UiPopoverMenuItem,
+      UiPopoverMenuGroup,
+      UiDivider
+    },
     setup() {
       return { args }
     },
@@ -136,7 +147,13 @@ export const InlineControl: Story = {
   args: { isOpened: true, title: 'Preferences', id: 'story-inline-control' },
   decorators,
   render: args => ({
-    components: { UiPopoverMenu, UiPopoverMenuItem, UiPopoverMenuGroup, UiButton, UiButtonGroup },
+    components: {
+      UiPopoverMenu,
+      UiPopoverMenuItem,
+      UiPopoverMenuGroup,
+      UiButton,
+      UiButtonGroup
+    },
     setup() {
       return { args }
     },
@@ -191,9 +208,19 @@ export const MenuItemsShortcut: Story = {
     title: 'Account',
     id: 'story-menu-items',
     menuItems: [
-      { id: 'dashboard', icon: '&#xe871;', text: 'Dashboard', active: true },
+      {
+        id: 'dashboard',
+        icon: '&#xe871;',
+        text: 'Dashboard',
+        active: true
+      },
       { id: 'projects', icon: '&#xe8ef;', text: 'Projects' },
-      { id: 'signout', icon: '&#xe879;', text: 'Sign out', isDestructive: true }
+      {
+        id: 'signout',
+        icon: '&#xe879;',
+        text: 'Sign out',
+        isDestructive: true
+      }
     ]
   },
   decorators
@@ -204,7 +231,14 @@ export const CustomIdentity: Story = {
   args: { isOpened: true, id: 'story-custom-identity' },
   decorators,
   render: args => ({
-    components: { UiPopoverMenu, UiPopoverMenuItem, UiPopoverMenuGroup, UiPopoverMenuUser, UiAvatar, UiBadge },
+    components: {
+      UiPopoverMenu,
+      UiPopoverMenuItem,
+      UiPopoverMenuGroup,
+      UiPopoverMenuUser,
+      UiAvatar,
+      UiBadge
+    },
     setup() {
       return { args, user }
     },

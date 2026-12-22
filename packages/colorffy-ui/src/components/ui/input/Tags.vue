@@ -32,7 +32,9 @@ const props = withDefaults(defineProps<ITagsInputProps>(), {
 const emit = defineEmits<ITagsInputEmits>()
 
 /** Model */
-const model = defineModel<string[]>('modelValue', { default: () => [] })
+const model = defineModel<string[]>('modelValue', {
+  default: () => []
+})
 
 /** Labels */
 const l10n = useLabels('tags')
@@ -49,12 +51,22 @@ const { baseId, hasErrors, describedBy, feedback } = useFieldFeedback(props)
 const removeText = computed(() => props.removeLabel ?? l10n.value.remove)
 const isFull = computed(() => props.max != null && model.value.length >= props.max)
 const isLocked = computed(() => props.disabled || props.readonly)
-const groupClasses = computed(() => ['form-group', { 'form-invalid': hasErrors.value }])
-const labelClasses = computed(() => ['mb-2', { 'visually-hidden': props.hideLabel }])
+const groupClasses = computed(() => [
+  'form-group',
+  { 'form-invalid': hasErrors.value }
+])
+const labelClasses = computed(() => [
+  'mb-2',
+  { 'visually-hidden': props.hideLabel }
+])
 const fieldClasses = computed(() => [
   'form-tags',
-  props.variant ? `form-${props.variant}` : null,
-  props.size ? `form-${props.size}` : null,
+  props.variant
+    ? `form-${props.variant}`
+    : null,
+  props.size
+    ? `form-${props.size}`
+    : null,
   { 'form-rounded': props.rounded },
   props.customClass
 ])
@@ -92,7 +104,9 @@ function addTags(candidates: string[]): void {
   if (added.length) {
     setTags(next)
     added.forEach(tag => emit('add', tag))
-    messages.unshift(formatLabel(l10n.value.added, { tags: added.join(', ') }))
+    messages.unshift(formatLabel(l10n.value.added, {
+      tags: added.join(', ')
+    }))
   }
   if (messages.length)
     announcement.value = messages.join('. ')
@@ -126,7 +140,9 @@ function onPaste(event: ClipboardEvent): void {
     return
   event.preventDefault()
   const lines = `${draft.value}${text}`.split(/\r?\n/)
-  addTags(props.separator ? lines.flatMap(line => line.split(props.separator)) : lines)
+  addTags(props.separator
+    ? lines.flatMap(line => line.split(props.separator))
+    : lines)
   draft.value = ''
 }
 function focusInput(event: MouseEvent): void {

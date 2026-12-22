@@ -23,7 +23,10 @@ const spinnerClasses = computed(() => {
 
   return classes
 })
-const spinnerStyles = computed(() => [{ '--cffy-progress-spinner-size': props.size }, props.customStyles])
+const spinnerStyles = computed(() => [
+  { '--cffy-progress-spinner-size': props.size },
+  props.customStyles
+])
 </script>
 
 <template>

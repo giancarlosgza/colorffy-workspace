@@ -21,14 +21,20 @@ const sizeMap: Record<IconSize, string> = {
 
 /** Computed */
 const iconStyle = computed(() => ({
-  fontSize: typeof props.size === 'number' ? `${props.size / 16}rem` : props.size ? sizeMap[props.size] : undefined,
+  fontSize: typeof props.size === 'number'
+    ? `${props.size / 16}rem`
+    : props.size ? sizeMap[props.size] : undefined,
   color: props.color ?? undefined
 }))
 const ariaHidden = computed(() => (props.decorative ? 'true' : undefined))
 const ariaRole = computed(() => (props.decorative ? undefined : 'img'))
-const ariaLabel = computed(() => (props.decorative ? undefined : props.ariaLabel ?? undefined))
+const ariaLabel = computed(() => (props.decorative
+  ? undefined
+  : props.ariaLabel ?? undefined))
 // Blocks raw angle brackets (tag injection); entities, glyphs and ligatures pass
-const safeIconCode = computed(() => (/[<>]/.test(props.iconCode) ? '' : props.iconCode))
+const safeIconCode = computed(() => (/[<>]/.test(props.iconCode)
+  ? ''
+  : props.iconCode))
 </script>
 
 <template>

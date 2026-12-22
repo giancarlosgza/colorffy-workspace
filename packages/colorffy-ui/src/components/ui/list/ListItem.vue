@@ -24,7 +24,9 @@ const props = withDefaults(defineProps<IListItemProps>(), {
 
 /** Computed */
 const linkTarget = computed(() => props.to || props.href || null)
-const routerComponent = computed(() => (props.as && props.as !== 'a' ? props.as : null))
+const routerComponent = computed(() => (props.as && props.as !== 'a'
+  ? props.as
+  : null))
 const isExternalLink = computed(() => {
   const target = linkTarget.value
   return typeof target === 'string' && /^(?:https?:|mailto:|tel:|\/\/)/.test(target)

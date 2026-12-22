@@ -16,8 +16,12 @@ export function useFieldFeedback(props: FieldFeedbackProps, fieldId?: MaybeRefOr
   const baseId = computed(() => toValue(fieldId) ?? props.id ?? uid)
   const hasErrors = computed(() => !!props.errorMessages?.length)
   const hasOptional = computed(() => !!props.optionalLabel && !hasErrors.value)
-  const errorId = computed(() => (hasErrors.value ? `${baseId.value}-error-0` : undefined))
-  const captionId = computed(() => (props.caption || hasCaptionSlot.value || hasOptional.value ? `${baseId.value}-caption` : undefined))
+  const errorId = computed(() => (hasErrors.value
+    ? `${baseId.value}-error-0`
+    : undefined))
+  const captionId = computed(() => (props.caption || hasCaptionSlot.value || hasOptional.value
+    ? `${baseId.value}-caption`
+    : undefined))
   const describedBy = computed(() => [errorId.value, captionId.value].filter(Boolean).join(' ') || undefined)
   const feedback = computed(() => ({
     errorId: errorId.value,
@@ -32,5 +36,10 @@ export function useFieldFeedback(props: FieldFeedbackProps, fieldId?: MaybeRefOr
     hasCaptionSlot.value = !!slots.caption
   })
 
-  return { baseId, hasErrors, describedBy, feedback }
+  return {
+    baseId,
+    hasErrors,
+    describedBy,
+    feedback
+  }
 }

@@ -45,8 +45,12 @@ const labelClasses = computed(() => [
 ])
 const colorGroupClasses = computed(() => [
   'form-color-group',
-  props.size ? `form-${props.size}` : '',
-  props.variant ? `form-${props.variant}` : '',
+  props.size
+    ? `form-${props.size}`
+    : '',
+  props.variant
+    ? `form-${props.variant}`
+    : '',
   { 'form-rounded': props.rounded }
 ])
 const colorClasses = computed(() => {

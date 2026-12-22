@@ -13,7 +13,12 @@ type BillingCycle = 'monthly' | 'yearly'
 const NEXT_INVOICE_DATE = 'Oct 15, 2026'
 const cycleOptions: IButtonToggleOption[] = [
   { id: 'monthly', title: 'Monthly', text: 'Pay month to month' },
-  { id: 'yearly', title: 'Yearly', text: 'Billed once a year', badge: { variant: 'tonal tonal-success', text: 'Save 20%' } }
+  {
+    id: 'yearly',
+    title: 'Yearly',
+    text: 'Billed once a year',
+    badge: { variant: 'tonal tonal-success', text: 'Save 20%' }
+  }
 ]
 const invoiceColumns: IDatatableColumn[] = [
   { key: 'id', label: 'Invoice' },
@@ -22,12 +27,43 @@ const invoiceColumns: IDatatableColumn[] = [
   { key: 'plan', label: 'Plan', sortable: false },
   { key: 'amount', label: 'Amount', align: 'end' },
   { key: 'status', label: 'Status' },
-  { key: 'actions', label: 'Download', hideLabel: true, fit: true, sortable: false, align: 'end' }
+  {
+    key: 'actions',
+    label: 'Download',
+    hideLabel: true,
+    fit: true,
+    sortable: false,
+    align: 'end'
+  }
 ]
 const usage = [
-  { id: 'seats', label: 'Seats', icon: '&#xe7ef;', used: workspace.seatsUsed, limit: workspace.seatsTotal, unit: 'seats', hint: 'Add seats before your next invite.' },
-  { id: 'storage', label: 'Storage', icon: '&#xe2bd;', used: workspace.storageUsedGb, limit: workspace.storageTotalGb, unit: 'GB', hint: 'Archive old files or upgrade for more space.' },
-  { id: 'runs', label: 'Automation runs', icon: '&#xea0b;', used: workspace.automationRuns, limit: workspace.automationLimit, unit: 'runs', hint: 'Runs pause at the limit until Oct 15.' }
+  {
+    id: 'seats',
+    label: 'Seats',
+    icon: '&#xe7ef;',
+    used: workspace.seatsUsed,
+    limit: workspace.seatsTotal,
+    unit: 'seats',
+    hint: 'Add seats before your next invite.'
+  },
+  {
+    id: 'storage',
+    label: 'Storage',
+    icon: '&#xe2bd;',
+    used: workspace.storageUsedGb,
+    limit: workspace.storageTotalGb,
+    unit: 'GB',
+    hint: 'Archive old files or upgrade for more space.'
+  },
+  {
+    id: 'runs',
+    label: 'Automation runs',
+    icon: '&#xea0b;',
+    used: workspace.automationRuns,
+    limit: workspace.automationLimit,
+    unit: 'runs',
+    hint: 'Runs pause at the limit until Oct 15.'
+  }
 ].map(meter => ({
   ...meter,
   percent: Math.round((meter.used / meter.limit) * 100),
@@ -62,7 +98,9 @@ const phoneQuery = useMediaQuery('(width < 600px)')
 
 /** Computed */
 const isPhone = computed(() => isMounted.value && phoneQuery.value)
-const visibleInvoiceColumns = computed(() => isPhone.value ? invoiceColumns.filter(column => !['date', 'period', 'plan'].includes(column.key)) : invoiceColumns)
+const visibleInvoiceColumns = computed(() => isPhone.value
+  ? invoiceColumns.filter(column => !['date', 'period', 'plan'].includes(column.key))
+  : invoiceColumns)
 const filteredInvoices = computed(() => {
   const { start, end } = invoicePeriod.value ?? {}
   if (!start || !end)
@@ -76,10 +114,14 @@ const filteredInvoices = computed(() => {
 const currentPlan = computed(() => planById(currentPlanId.value))
 const selectedPlan = computed(() => planById(selectedPlanId.value))
 const onTrial = computed(() => currentPlanId.value === 'pro' && !isCanceled.value)
-const currentPlanLabel = computed(() => (onTrial.value ? `${currentPlan.value.name} · trial` : currentPlan.value.name))
+const currentPlanLabel = computed(() => (onTrial.value
+  ? `${currentPlan.value.name} · trial`
+  : currentPlan.value.name))
 const currentSeatPrice = computed(() => priceFor(currentPlan.value, currentCycle.value))
 const nextInvoiceAmount = computed(() => {
-  const months = currentCycle.value === 'yearly' ? 12 : 1
+  const months = currentCycle.value === 'yearly'
+    ? 12
+    : 1
   return workspace.seatsUsed * currentSeatPrice.value * months
 })
 const failedInvoice = computed(() => invoiceRows.value.find(invoice => invoice.status === 'failed'))
@@ -99,7 +141,9 @@ const planSummary = computed(() => {
     return `The ${plan.name} plan covers up to 3 members. You have ${workspace.seatsUsed}, so ${workspace.seatsUsed - 3} would lose access.`
   const price = priceFor(plan, billingCycle.value as BillingCycle)
   const total = formatCurrency(price * workspace.seatsUsed)
-  const billed = billingCycle.value === 'yearly' ? `billed yearly at ${formatCurrency(price * workspace.seatsUsed * 12)}` : 'billed monthly'
+  const billed = billingCycle.value === 'yearly'
+    ? `billed yearly at ${formatCurrency(price * workspace.seatsUsed * 12)}`
+    : 'billed monthly'
   return `${workspace.seatsUsed} seats × ${formatCurrency(price)} = ${total} per month, ${billed}.`
 })
 
@@ -111,7 +155,9 @@ function planById(id: string): Plan {
   return plans.find(plan => plan.id === id) ?? plans[0]!
 }
 function priceFor(plan: Plan, cycle: BillingCycle): number {
-  return cycle === 'yearly' ? plan.yearly : plan.monthly
+  return cycle === 'yearly'
+    ? plan.yearly
+    : plan.monthly
 }
 function planCardClass(plan: Plan): string[] {
   const classes = ['h-100']
@@ -162,7 +208,9 @@ function downloadInvoice(id: string): void {
 }
 function downloadSelected(): void {
   const count = selectedInvoices.value.length
-  notify('Preparing your invoices', `We'll email a ZIP with ${count} ${count === 1 ? 'invoice' : 'invoices'} to ${currentUser.email}.`, 'info')
+  notify('Preparing your invoices', `We'll email a ZIP with ${count} ${count === 1
+    ? 'invoice'
+    : 'invoices'} to ${currentUser.email}.`, 'info')
   selectedInvoices.value = []
 }
 function downloadAll(): void {

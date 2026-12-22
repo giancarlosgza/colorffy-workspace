@@ -10,7 +10,12 @@ const meta: Meta<typeof UiDatatable> = {
   argTypes: {
     tableClass: {
       control: 'select',
-      options: ['', 'table-bordered', 'table-striped', 'table-borderless']
+      options: [
+        '',
+        'table-bordered',
+        'table-striped',
+        'table-borderless'
+      ]
     },
     sortable: { control: 'boolean' },
     columnManager: { control: 'boolean' },
@@ -24,11 +29,41 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const sampleData = [
-  { id: 1, name: 'John Doe', email: 'john@example.com', role: 'Admin', status: 'Active' },
-  { id: 2, name: 'Jane Smith', email: 'jane@example.com', role: 'User', status: 'Active' },
-  { id: 3, name: 'Bob Johnson', email: 'bob@example.com', role: 'User', status: 'Inactive' },
-  { id: 4, name: 'Alice Brown', email: 'alice@example.com', role: 'Editor', status: 'Active' },
-  { id: 5, name: 'Charlie Wilson', email: 'charlie@example.com', role: 'User', status: 'Active' }
+  {
+    id: 1,
+    name: 'John Doe',
+    email: 'john@example.com',
+    role: 'Admin',
+    status: 'Active'
+  },
+  {
+    id: 2,
+    name: 'Jane Smith',
+    email: 'jane@example.com',
+    role: 'User',
+    status: 'Active'
+  },
+  {
+    id: 3,
+    name: 'Bob Johnson',
+    email: 'bob@example.com',
+    role: 'User',
+    status: 'Inactive'
+  },
+  {
+    id: 4,
+    name: 'Alice Brown',
+    email: 'alice@example.com',
+    role: 'Editor',
+    status: 'Active'
+  },
+  {
+    id: 5,
+    name: 'Charlie Wilson',
+    email: 'charlie@example.com',
+    role: 'User',
+    status: 'Active'
+  }
 ]
 
 const columns = [
@@ -170,7 +205,9 @@ export const WithColumnManager: Story = {
     setup() {
       // Email starts hidden; toggleable via the column manager
       const managerColumns = columns.map(column =>
-        column.key === 'email' ? { ...column, hidden: true } : column
+        column.key === 'email'
+          ? { ...column, hidden: true }
+          : column
       )
       return {
         columns: managerColumns,
@@ -226,13 +263,24 @@ export const Selectable: Story = {
 }
 
 const roles = ['Admin', 'Editor', 'User', 'Viewer']
-const people = ['Maya Chen', 'Sam Ortiz', 'Ines Duarte', 'Theo Grant', 'Priya Nair', 'Leo Park', 'Ava Rossi', 'Omar Haddad']
+const people = [
+  'Maya Chen',
+  'Sam Ortiz',
+  'Ines Duarte',
+  'Theo Grant',
+  'Priya Nair',
+  'Leo Park',
+  'Ava Rossi',
+  'Omar Haddad'
+]
 const manyRows = Array.from({ length: 48 }, (_, index) => ({
   id: index + 1,
   name: `${people[index % people.length]} ${Math.floor(index / people.length) + 1}`,
   email: `member${index + 1}@orbit.app`,
   role: roles[index % roles.length],
-  status: index % 5 === 0 ? 'Inactive' : 'Active'
+  status: index % 5 === 0
+    ? 'Inactive'
+    : 'Active'
 }))
 
 export const Paginated: Story = {
@@ -241,7 +289,12 @@ export const Paginated: Story = {
     setup() {
       const selected = ref<(string | number)[]>([])
       const page = ref(1)
-      return { columns: columns.slice(0, 5), items: manyRows, selected, page }
+      return {
+        columns: columns.slice(0, 5),
+        items: manyRows,
+        selected,
+        page
+      }
     },
     template: `
       <div>
@@ -266,9 +319,15 @@ export const PaginatedWithFilter: Story = {
       const query = ref('')
       const items = computed(() => {
         const term = query.value.trim().toLowerCase()
-        return term ? manyRows.filter(row => `${row.name} ${row.role}`.toLowerCase().includes(term)) : manyRows
+        return term
+          ? manyRows.filter(row => `${row.name} ${row.role}`.toLowerCase().includes(term))
+          : manyRows
       })
-      return { columns: columns.slice(0, 5), items, query }
+      return {
+        columns: columns.slice(0, 5),
+        items,
+        query
+      }
     },
     template: `
       <UiDatatable :columns="columns" :items="items" :pagination="{ pageSize: 10 }" default-sort-key="name">
@@ -283,13 +342,21 @@ export const PaginatedWithFilter: Story = {
 export const StickyHeader: Story = {
   args: {
     columns,
-    items: [...sampleData, ...sampleData, ...sampleData].map((item, index) => ({ ...item, id: index + 1 })),
+    items: [
+      ...sampleData,
+      ...sampleData,
+      ...sampleData
+    ].map((item, index) => ({ ...item, id: index + 1 })),
     stickyHeader: true
   },
   render: _args => ({
     components: { UiDatatable, UiButton },
     setup() {
-      const manyItems = [...sampleData, ...sampleData, ...sampleData].map((item, index) => ({ ...item, id: index + 1 }))
+      const manyItems = [
+        ...sampleData,
+        ...sampleData,
+        ...sampleData
+      ].map((item, index) => ({ ...item, id: index + 1 }))
       return {
         columns,
         items: manyItems

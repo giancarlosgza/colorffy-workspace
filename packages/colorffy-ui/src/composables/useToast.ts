@@ -23,5 +23,12 @@ export function useToast(toast: Ref<IToastDisplay | null>) {
   const info = (message: string, opts?: ToastOptions) => onToastMessage('info', message, opts)
   const primary = (message: string, opts?: ToastOptions) => onToastMessage('primary', message, opts)
 
-  return { onToastMessage, success, warning, danger, info, primary }
+  return {
+    onToastMessage,
+    success,
+    warning,
+    danger,
+    info,
+    primary
+  }
 }

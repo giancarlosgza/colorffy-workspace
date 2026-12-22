@@ -146,7 +146,14 @@ export const SmallModal: Story = {
 
 export const WithMenusAndTooltips: Story = {
   render: _args => ({
-    components: { UiModal, UiButton, UiButtonMenu, UiButtonMenuItem, UiButtonTooltip, UiIconMaterial },
+    components: {
+      UiModal,
+      UiButton,
+      UiButtonMenu,
+      UiButtonMenuItem,
+      UiButtonTooltip,
+      UiIconMaterial
+    },
     setup() {
       const modalRef = ref<InstanceType<typeof UiModal> | null>(null)
       const picked = ref('none')

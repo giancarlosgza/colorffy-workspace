@@ -51,7 +51,10 @@ const progressBarClasses = computed(() => {
 
   return classes
 })
-const progressBarStyles = computed(() => [{ '--cffy-progress-value': `${props.value}%` }, props.barStyles])
+const progressBarStyles = computed(() => [
+  { '--cffy-progress-value': `${props.value}%` },
+  props.barStyles
+])
 </script>
 
 <template>

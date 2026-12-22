@@ -13,8 +13,12 @@ function chrome() {
     enabled: true,
     headless: true,
     screenshotFailures: false,
-    provider: playwright({ launchOptions: { channel: 'chrome' } }),
-    instances: [{ browser: 'chromium' as const }]
+    provider: playwright({
+      launchOptions: { channel: 'chrome' }
+    }),
+    instances: [
+      { browser: 'chromium' as const }
+    ]
   }
 }
 
@@ -40,7 +44,15 @@ export default defineConfig({
     },
     sourcemap: true,
     rollupOptions: {
-      external: ['vue', 'floating-vue', '@vueuse/core', '@vueuse/components', '@colorffy/css', '@nuxt/kit', '@nuxt/schema'],
+      external: [
+        'vue',
+        'floating-vue',
+        '@vueuse/core',
+        '@vueuse/components',
+        '@colorffy/css',
+        '@nuxt/kit',
+        '@nuxt/schema'
+      ],
       output: {
         exports: 'named',
         globals: {
@@ -56,25 +68,28 @@ export default defineConfig({
     }
   },
   test: {
-    projects: [{
-      extends: true,
-      test: {
-        name: 'unit',
-        include: ['tests/**/*.test.ts'],
-        browser: chrome(),
-        setupFiles: ['tests/setup.ts']
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          include: ['tests/**/*.test.ts'],
+          browser: chrome(),
+          setupFiles: ['tests/setup.ts']
+        }
+      },
+      {
+        extends: true,
+        plugins: [
+          storybookTest({
+            configDir: resolve(__dirname, '.storybook')
+          })
+        ],
+        test: {
+          name: 'storybook',
+          browser: chrome()
+        }
       }
-    }, {
-      extends: true,
-      plugins: [
-        storybookTest({
-          configDir: resolve(__dirname, '.storybook')
-        })
-      ],
-      test: {
-        name: 'storybook',
-        browser: chrome()
-      }
-    }]
+    ]
   }
 })

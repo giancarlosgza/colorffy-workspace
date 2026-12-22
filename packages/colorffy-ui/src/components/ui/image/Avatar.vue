@@ -26,7 +26,9 @@ const altText = computed(() => props.alt ?? l10n.value.alt)
 const initialsAttrs = computed(() => props.alt === ''
   ? { 'aria-hidden': 'true' as const }
   : { 'role': 'img', 'aria-label': props.alt ?? props.initials ?? undefined })
-const placeholderAttrs = computed(() => props.alt ? { 'role': 'img', 'aria-label': props.alt } : {})
+const placeholderAttrs = computed(() => props.alt
+  ? { 'role': 'img', 'aria-label': props.alt }
+  : {})
 const avatarClasses = computed(() => {
   const classes = ['img-avatar']
   if (props.size) {

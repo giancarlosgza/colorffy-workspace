@@ -25,11 +25,20 @@ const generatedHeadingId = useId()
 const headingId = computed(() => props.headingId ?? generatedHeadingId)
 
 /** Computed */
-const heroClasses = computed(() => [props.align === 'start' ? null : `hero-${props.align}`, props.customClass])
+const heroClasses = computed(() => [
+  props.align === 'start'
+    ? null
+    : `hero-${props.align}`,
+  props.customClass
+])
 const viewTransitionClass = computed(() => (props.viewTransitionName ? 'hero-vt' : null))
 const titleClasses = computed(() => ['hero-title', TITLE_DISPLAY_CLASSES[props.size ?? ''] ?? 'display-1', viewTransitionClass.value])
-const titleStyle = computed(() => (props.viewTransitionName ? { viewTransitionName: props.viewTransitionName } : undefined))
-const descriptionStyle = computed(() => (props.viewTransitionName ? { viewTransitionName: `${props.viewTransitionName}-description` } : undefined))
+const titleStyle = computed(() => (props.viewTransitionName
+  ? { viewTransitionName: props.viewTransitionName }
+  : undefined))
+const descriptionStyle = computed(() => (props.viewTransitionName
+  ? { viewTransitionName: `${props.viewTransitionName}-description` }
+  : undefined))
 </script>
 
 <template>

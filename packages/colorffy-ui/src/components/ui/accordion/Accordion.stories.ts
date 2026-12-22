@@ -13,7 +13,10 @@ const meta = {
     text: { control: 'text' },
     open: { control: 'boolean' },
     disabled: { control: 'boolean' },
-    size: { control: 'select', options: ['md', 'sm'] }
+    size: {
+      control: 'select',
+      options: ['md', 'sm']
+    }
   }
 } satisfies Meta<typeof UiAccordion>
 
