@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ISidebarLinkProps } from '@/types/sidebar'
 import { Tooltip as VTooltip } from 'floating-vue'
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { useFloatingContainer } from '@/composables/useFloatingContainer'
 import UiIconMaterial from '../icon/Material.vue'
 
@@ -23,7 +23,8 @@ const props = withDefaults(defineProps<ISidebarLinkProps>(), {
 })
 
 /** Data */
-const tooltipId = computed(() => `${props.id}-tooltip`)
+const uid = useId()
+const tooltipId = computed(() => `${props.id || uid}-tooltip`)
 
 /** Composables */
 const floatingProps = useFloatingContainer()
