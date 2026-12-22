@@ -3,7 +3,8 @@ packages:
   - 'playground/*'
   - 'docs'
 
-onlyBuiltDependencies:
+# Ships its own binaries, and compiling it needs C++ build tools
+ignoredBuiltDependencies:
   - better-sqlite3
 
 overrides:

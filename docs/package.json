@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "docus": "^5.15.1",
-    "better-sqlite3": "^12.5.0",
+    "better-sqlite3": "^13.2.0",
     "nuxt": "^4.7.1"
   }
 }
