@@ -55,8 +55,10 @@ onMounted(() => {
       @update:open="sidebarCollapse = $event"
     >
       <template #header>
-        <span class="workspace-logo bg-primary text-on-primary" aria-hidden="true">O</span>
         <UiSidebarDropdown :title="workspace.name" :subtitle="workspace.team" placement="right-start">
+          <template #leading>
+            <span class="workspace-logo bg-primary text-on-primary" aria-hidden="true">O</span>
+          </template>
           <UiButtonMenuText item-text="Switch workspace" />
           <UiButtonMenuItem item-text="Orbit · Product team" icon="&#xe5ca;" icon-class="bg-primary-container text-on-primary-container rounded-sm p-1" />
           <UiButtonMenuItem item-text="Personal" icon="&#xe7fd;" icon-class="bg-accent-container text-on-accent-container rounded-sm p-1" />
@@ -89,7 +91,7 @@ onMounted(() => {
           />
         </UiSidebarGroup>
 
-        <UiSidebarGroup text="Workspace" icon="&#xe8b8;" collapsible :default-open="true">
+        <UiSidebarGroup text="Workspace" icon="&#xe8b8;" tooltip-text="Workspace" collapsible :default-open="true">
           <UiSidebarLink :as="NuxtLink" to="/billing" text="Billing" icon="&#xe870;" tooltip-text="Billing" child />
           <UiSidebarLink :as="NuxtLink" to="/settings" text="Settings" icon="&#xe8b8;" tooltip-text="Settings" child />
         </UiSidebarGroup>
@@ -100,14 +102,17 @@ onMounted(() => {
       </template>
 
       <template #footer>
-        <div class="trial-card bg-primary-container text-on-primary-container">
+        <div class="trial-card drawer-rail-hidden bg-primary-container text-on-primary-container">
           <p class="fw-700 mb-1">
             Pro trial · {{ workspace.trialDaysLeft }} days left
           </p>
           <UiProgressBar :value="Math.round(((30 - workspace.trialDaysLeft) / 30) * 100)" size="sm" />
           <UiButton :as="NuxtLink" to="/billing" text="Upgrade" variant="filled" color="primary" size="sm" fluid class="mt-2" />
         </div>
-        <UiSidebarDropdown :title="currentUser.name" :subtitle="currentUser.email">
+        <UiSidebarDropdown :title="currentUser.name" :subtitle="currentUser.email" placement="right-end">
+          <template #leading>
+            <UiAvatar :src="currentUser.avatar" :initials="currentUser.initials" size="navbar" aria-hidden="true" />
+          </template>
           <UiButtonMenuItem item-text="Profile" icon="&#xe7fd;" @click="navigateTo('/settings')" />
           <UiButtonMenuItem item-text="Sign out" icon="&#xe9ba;" is-destructive @click="navigateTo('/sign-in')" />
         </UiSidebarDropdown>
@@ -306,7 +311,7 @@ onMounted(() => {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 2.25rem;
+  width: 100%;
   aspect-ratio: 1;
   border-radius: var(--cffy-shape-control);
   font-weight: var(--cffy-fw-800);

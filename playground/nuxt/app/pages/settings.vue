@@ -139,6 +139,9 @@ const sessions = ref([
 ])
 const deleteModal = ref<IDialogDisplay | null>(null)
 const deletingWorkspace = ref(false)
+const exportingData = ref(false)
+const signOutModal = ref<IDialogDisplay | null>(null)
+const signingOut = ref(false)
 const deleteSummary = `All ${projects.length} projects, ${tasks.length} tasks and ${files.length} shared files will be removed for ${members.length} members after a 14-day grace period.`
 
 /** Composables */
@@ -276,8 +279,20 @@ function signOutSession(id: string): void {
 }
 function signOutOthers(): void {
   const count = otherSessions.value
-  sessions.value = sessions.value.filter(session => session.current)
-  notify('Other sessions signed out', `Signed out of ${count} other ${count === 1 ? 'device' : 'devices'}.`)
+  signingOut.value = true
+  later(() => {
+    signingOut.value = false
+    signOutModal.value?.closeDialog()
+    sessions.value = sessions.value.filter(session => session.current)
+    notify('Other sessions signed out', `Signed out of ${count} other ${count === 1 ? 'device' : 'devices'}.`)
+  }, 900)
+}
+function exportData(): void {
+  exportingData.value = true
+  later(() => {
+    exportingData.value = false
+    notify('Export started', `We'll email the download link to ${currentUser.email}.`)
+  }, 900)
 }
 function confirmDeleteWorkspace(): void {
   deletingWorkspace.value = true
@@ -1166,7 +1181,7 @@ onBeforeUnmount(() => {
               variant="outline"
               size="sm"
               :disabled="otherSessions === 0"
-              @click="signOutOthers"
+              @click="signOutModal?.showDialog()"
             >
               <template #icon>
                 <UiIconMaterial icon-code="&#xe9ba;" />
@@ -1217,6 +1232,40 @@ onBeforeUnmount(() => {
           loading-label="Deleting…"
           :is-loading="deletingWorkspace"
           @confirm="confirmDeleteWorkspace"
+        >
+          <template #messages>
+            <p>
+              Only an owner can restore it during that time.
+            </p>
+            <UiAlert
+              type="tonal"
+              variant="warning"
+              title="Export your data first"
+              message="Files and comments can't be recovered after the grace period."
+            >
+              <template #actions>
+                <UiButton
+                  text="Export data"
+                  variant="filled"
+                  color="warning"
+                  size="sm"
+                  :loading="exportingData"
+                  @click="exportData"
+                />
+              </template>
+            </UiAlert>
+          </template>
+        </UiConfirmModal>
+
+        <UiConfirmModal
+          ref="signOutModal"
+          variant="warning"
+          title="Sign out everywhere else?"
+          message="This device stays signed in."
+          confirm-label="Sign out"
+          loading-label="Signing out…"
+          :is-loading="signingOut"
+          @confirm="signOutOthers"
         />
       </section>
     </Transition>
