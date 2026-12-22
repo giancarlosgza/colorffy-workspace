@@ -235,22 +235,22 @@
       width: clamp(var(--cffy-container-2xs), 90vw, var(--cffy-container-sm));
       height: fit-content;
 
-      & .dialog-content {
+      > .dialog-content {
         height: auto;
         min-height: auto;
       }
 
-      & .dialog-body {
+      > .dialog-content > .dialog-body {
         display: grid;
-        place-content: center;
+        align-content: center;
 
-        & i {
+        > i:first-child {
           font-size: var(--cffy-fs-3xl);
           font-variation-settings: var(--cffy-iw-semi-bold);
           margin-bottom: var(--cffy-space-8);
         }
 
-        & p:not(.text-muted) {
+        > .dialog-title {
           font-size: var(--cffy-fs-lg);
           font-family: var(--cffy-font-primary);
           font-weight: var(--cffy-fw-700);
@@ -421,13 +421,12 @@
         margin: auto;
         transform-origin: center;
 
-        & .dialog-content {
+        > .dialog-content {
           height: auto;
           min-height: auto;
         }
 
-        .dialog-content
-        .dialog-footer {
+        > .dialog-content > .dialog-footer {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
 

@@ -152,7 +152,7 @@ defineExpose({
         />
         <p
           v-if="title"
-          class="subtitle-1 mb-3"
+          class="dialog-title subtitle-1 mb-3"
         >
           {{ title }}
         </p>
