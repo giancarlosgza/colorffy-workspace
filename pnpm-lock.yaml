@@ -40,7 +40,7 @@ importers:
     dependencies:
       '@material-symbols/font-700':
         specifier: '>=0.40.0 <1.0.0'
-        version: 0.42.3
+        version: 0.51.0
       floating-vue:
         specifier: ^5.4.0
         version: 5.4.0(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.3.1)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.2)(mlly@1.8.2)(oxc-parser@0.163.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))))(vue@3.5.48(typescript@6.0.3))
@@ -1420,9 +1420,6 @@ packages:
     resolution: {integrity: sha512-uwPAhccfFJlsfCxMYTwOdVfOz3xqyj8xYL3zJj8f0pb30tLohnnFPhLuqp4/qoEz8sNxe4SESZedcBojRefIzg==}
     engines: {node: '>=18'}
     hasBin: true
-
-  '@material-symbols/font-700@0.42.3':
-    resolution: {integrity: sha512-E1mV6KVno/8ZzNepQ+zB1oNrrBsFd9qPHJktw1gbcDqSis0mAodwkogGhNdNqv5s1xub7JhnSExAMO8CVSP7xQ==}
 
   '@material-symbols/font-700@0.51.0':
     resolution: {integrity: sha512-zG7EQ+DA6xz7HDvTIkFq4IVIAadznBfacqjuyc2cFpqF/6VH5hBV8lLsJBuY+Fa9DhBhxecpTx+Ej3eqioVUTw==}
@@ -10270,8 +10267,6 @@ snapshots:
     transitivePeerDependencies:
       - encoding
       - supports-color
-
-  '@material-symbols/font-700@0.42.3': {}
 
   '@material-symbols/font-700@0.51.0': {}
 
