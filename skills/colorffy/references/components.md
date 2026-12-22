@@ -1913,6 +1913,7 @@ Data table with type-aware sorting, a column manager, row selection, a sticky he
 - `toolbarButton` (`{ variant?, color?, size?, customClass?, rounded? }`) - Restyles both built-in toolbar buttons (default: outline, `sm`); for an icon-row toolbar use `{ variant: 'text', customClass: 'text-neutral' }` with text buttons in the slots, and the group tightens its gap
 - `rowKey` (string) - Row field used as the stable `v-for` key (falls back to `id`, then index); also the row-selection identity
 - `selectable` (boolean, default: false) - Leading checkbox column; the header checkbox selects/clears the rows on screen (the current page with `pagination`) and goes indeterminate when only some are selected. Pair with `v-model:selected`
+- `selectOnRowClick` (boolean, default: false) - With `selectable`, a click anywhere on the row toggles its checkbox
 - `selected` (`(string | number)[]`, default: `[]`) - Selected row identities, bound via `v-model:selected`
 - `pagination` (`{ pageSize, siblingCount?, showEdges?, compact?, size?, ariaLabel?, labels? }`, default: null) - Shows one page of the sorted rows with a `UiPagination` under the table (hidden when everything fits on one page); the page resets to 1 when the sort, page size or row count changes
 - `page` (number, default: 1) - Current page with `pagination`, bound via `v-model:page`
@@ -1944,7 +1945,9 @@ const selected = ref<(string | number)[]>([])
 </template>
 ```
 
-**Emits:** `update:selected` (row identities array), `update:page` (page number)
+**Emits:** `row-click` (`item`, `MouseEvent`), `update:selected` (row identities array), `update:page` (page number)
+
+`@row-click` opens a record from anywhere on its row: `@row-click="item => navigateTo(`/projects/${item.id}`)"`. It ignores links, buttons, fields, the checkbox cell and text selections; `@click.stop` excludes anything else. Rows aren't keyboard-focusable, so always keep a real link or button in one cell that does the same thing.
 
 > **Note:** Filtering is not built in: filter `items` in the parent (with `pagination`, a new row count starts again at page 1). To page on the server, leave `pagination` off, pass the current page's rows and render `UiPagination` yourself.
 

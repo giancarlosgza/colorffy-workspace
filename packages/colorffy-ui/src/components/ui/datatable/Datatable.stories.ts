@@ -150,6 +150,15 @@ export const Striped: Story = {
   })
 }
 
+export const SelectOnRowClick: Story = {
+  args: {
+    columns,
+    items: sampleData,
+    selectable: true,
+    selectOnRowClick: true
+  }
+}
+
 export const WithColumnManager: Story = {
   args: {
     columns,

@@ -491,6 +491,7 @@ onMounted(() => {
             :items="filteredInvoices"
             row-key="id"
             selectable
+            select-on-row-click
             default-sort-key="id"
             default-sort-order="desc"
             :pagination="{ pageSize: 8, ariaLabel: 'Invoice pages' }"

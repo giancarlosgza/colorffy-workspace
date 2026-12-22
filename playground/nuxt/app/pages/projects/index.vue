@@ -188,6 +188,13 @@ function openFromQuery() {
   const { new: _new, ...query } = route.query
   router.replace({ query })
 }
+function openProject(item: Record<string, any>, event: MouseEvent) {
+  const path = `/projects/${item.id}`
+  if (event.ctrlKey || event.metaKey)
+    window.open(path, '_blank')
+  else
+    navigateTo(path)
+}
 function openRename(project: Project) {
   renameTarget.value = project
   renameValue.value = project.name
@@ -395,6 +402,7 @@ onMounted(() => {
             column-manager
             column-manager-tooltip="Choose columns"
             caption="Projects in the Orbit product workspace"
+            @row-click="openProject"
           >
             <template #controls>
               <span class="caption text-muted">{{ filteredProjects.length }} of {{ items.length }} projects</span>

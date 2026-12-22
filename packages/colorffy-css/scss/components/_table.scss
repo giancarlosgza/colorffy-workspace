@@ -145,6 +145,10 @@
       tr.is-selected {
         --_table-row-bg-color: var(--cffy-table-selected-bg-color, var(--cffy-primary-container));
       }
+
+      tr.is-clickable {
+        cursor: pointer;
+      }
     }
 
     // Selection column
@@ -249,6 +253,11 @@
 
           &:is(:hover) {
             --_table-row-state: var(--cffy-state-hover-opacity);
+          }
+
+          // Pressed, unless a control inside the row is
+          &.is-clickable:active:not(:has(:is(a, button, input, select, textarea, label):active)) {
+            --_table-row-state: var(--cffy-state-pressed-opacity);
           }
         }
       }

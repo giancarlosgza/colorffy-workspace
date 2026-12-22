@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { IDatatableColumn, IDatatableColumnSlotProps, IDatatableProps } from '@/types/datatable'
-import { computed, ref, useId, useSlots, watch } from 'vue'
+import type { IDatatableColumn, IDatatableColumnSlotProps, IDatatableEmits, IDatatableProps } from '@/types/datatable'
+import { computed, getCurrentInstance, ref, useId, useSlots, watch } from 'vue'
 import { formatLabel, useLabels } from '@/composables/useColorffyConfig'
 import StateEmpty from '../../state/Empty.vue'
 import StateTableSkeleton from '../../state/TableSkeleton.vue'
@@ -20,6 +20,7 @@ const props = withDefaults(defineProps<IDatatableProps>(), {
   defaultSortOrder: 'asc',
   sortable: true,
   selectable: false,
+  selectOnRowClick: false,
   stickyHeader: false,
   stickyHeight: null,
   pagination: null,
@@ -28,6 +29,9 @@ const props = withDefaults(defineProps<IDatatableProps>(), {
   emptyStateUseCustomIcon: false,
   emptyStateIconCode: '&#xeb83;'
 })
+
+/** Emits */
+const emit = defineEmits<IDatatableEmits>()
 
 /** Slots */
 const slots = useSlots()
@@ -40,6 +44,23 @@ const pageModel = defineModel<number>('page', { default: 1 })
 const l10n = useLabels('datatable')
 
 /** Data */
+const ROW_CONTROLS = [
+  'a',
+  'button',
+  'input',
+  'select',
+  'textarea',
+  'label',
+  'summary',
+  'dialog',
+  '[popover]',
+  '[contenteditable]:not([contenteditable="false"])',
+  '[tabindex]:not([tabindex="-1"])',
+  '[role="button"]',
+  '[role="link"]',
+  '[role="menuitem"]'
+].join(',')
+const instance = getCurrentInstance()
 const sortKey = ref(props.defaultSortKey)
 const sortOrder = ref(props.defaultSortOrder)
 const managedHiddenColumns = ref<string[]>([])
@@ -146,6 +167,33 @@ function toggleRowSelection(item: Record<string, any>, index: number) {
   selectedModel.value = isRowSelected(item, index)
     ? selectedModel.value.filter(selectedKey => selectedKey !== key)
     : [...selectedModel.value, key]
+}
+function canSelectOnRowClick() {
+  return props.selectable && props.selectOnRowClick
+}
+function isRowClickable() {
+  return canSelectOnRowClick() || Boolean(instance?.vnode.props?.onRowClick)
+}
+function isRowControl(target: Element, row: Element) {
+  // The table can sit inside a dialog, so only a match within the row counts
+  const control = target.closest(ROW_CONTROLS)
+  return control !== null && row.contains(control)
+}
+function hasSelectedText(row: Element) {
+  const selection = window.getSelection()
+  return selection !== null && !selection.isCollapsed && selection.containsNode(row, true)
+}
+function onRowClick(item: Record<string, any>, index: number, event: MouseEvent) {
+  const row = event.currentTarget as Element
+  const target = event.target as Element
+  if (event.defaultPrevented || isRowControl(target, row) || hasSelectedText(row))
+    return
+
+  if (canSelectOnRowClick())
+    toggleRowSelection(item, index)
+  // A near miss on the checkbox shouldn't open the record
+  if (!target.closest('.table-select-col'))
+    emit('rowClick', item, event)
 }
 function toggleSelectAll() {
   if (isAllSelected.value) {
@@ -362,7 +410,8 @@ watch(() => props.items.length, (_length, previous) => {
           <tr
             v-for="(item, index) in pageItems"
             :key="getRowKey(item, pageOffset + index)"
-            :class="{ 'is-selected': selectable && isRowSelected(item, pageOffset + index) }"
+            :class="{ 'is-selected': selectable && isRowSelected(item, pageOffset + index), 'is-clickable': isRowClickable() }"
+            v-on="isRowClickable() ? { click: (event: MouseEvent) => onRowClick(item, pageOffset + index, event) } : {}"
           >
             <td
               v-if="selectable"

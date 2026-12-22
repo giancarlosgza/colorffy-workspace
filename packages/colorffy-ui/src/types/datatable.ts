@@ -185,6 +185,13 @@ export interface IDatatableProps {
    */
   selectable?: boolean
   /**
+   * When true, a click anywhere on a row toggles its checkbox. Needs
+   * `selectable`. Clicks on links, buttons and fields in the row, and clicks
+   * that end a text selection, are ignored.
+   * @default false
+   */
+  selectOnRowClick?: boolean
+  /**
    * Selected row identities, bound via `v-model:selected`. Each entry is a
    * row's identity as resolved by `rowKey` (see above) — the same value
    * used for the row's `:key`.
@@ -286,4 +293,10 @@ export interface IDatatableProps {
 export interface IDatatableEmits {
   (e: 'update:selected', value: (string | number)[]): void
   (e: 'update:page', value: number): void
+  /**
+   * Emitted when a row is clicked outside its links, buttons and fields.
+   * Rows can't be reached with the keyboard, so keep a link or button in one
+   * cell that does the same thing.
+   */
+  (e: 'rowClick', item: Record<string, any>, event: MouseEvent): void
 }
