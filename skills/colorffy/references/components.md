@@ -1607,7 +1607,7 @@ const menuOpen = ref(false)
 
 **Sub-components:**
 - `UiNavbarBrand` - Brand link. `text`, `logo` (image URL), `initials` (shown when there is no `logo`), `as` (default 'a'), `to` / `href`, `customClass`. The logo or initials are part of the link. `#link="{ linkTarget, brandText }"` replaces the link and leaves them beside it
-- `UiNavbarTitle` - `title`, `customClass`; `#brand` slot before the title, `#title` slot after it. In a `sticky` navbar the `title` text fades in once it is stuck to the top (always visible when not sticky, or without CSS scroll-state support)
+- `UiNavbarTitle` - `title`, `customClass`; `#brand` slot before the title, `#title` slot after it. In a `sticky` navbar the `title` text fades in once it is stuck to the top (always visible when not sticky, or without CSS scroll-state support). For an always-visible page name, put a `UiBreadcrumb` (`:structured-data="false"`) in `#title`
 - `UiNavbarToggle` - Sidebar toggle button
   - `collapsed` (boolean, default: false) - Sets `aria-expanded="!collapsed"` and swaps the icon and tooltip
   - `collapseText` (default 'Collapse sidebar') / `expandText` (default 'Expand sidebar') - Tooltip text

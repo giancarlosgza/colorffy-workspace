@@ -12,6 +12,7 @@ import UiNavbarMobileMenu from '@/components/ui/navbar/NavbarMobileMenu.vue'
 import UiNavbarNav from '@/components/ui/navbar/NavbarNav.vue'
 import UiNavbarTitle from '@/components/ui/navbar/NavbarTitle.vue'
 import UiNavbarToggle from '@/components/ui/navbar/NavbarToggle.vue'
+import UiBreadcrumb from '@/components/ui/navigation/Breadcrumb.vue'
 import { get, mount } from './mount'
 
 const LOGO = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'/%3E'
@@ -88,6 +89,37 @@ it('centers the brand on mobile and fits a short title once stuck', async () => 
   expect(title.scrollWidth).toBeLessThanOrEqual(title.clientWidth)
   expect(offCenter()).toBeLessThan(10)
   window.scrollTo(0, 0)
+})
+
+it.each([375, 1000])('cuts a long breadcrumb without pushing the avatar: %ipx', async (width) => {
+  await page.viewport(width, 700)
+  const items = [
+    { label: 'Projects', href: '/' },
+    { label: 'A very long project name that needs cutting in a navbar, even on a laptop with several links beside it' }
+  ]
+  const root = await mount({
+    render: () => h('div', { style: '--cffy-breadcrumb-current-max-width: none' }, h(UiNavbar, { fluid: true }, () => [
+      h(UiNavbarToggle, { showToggleButton: true }),
+      h(UiNavbarTitle, null, {
+        title: () => h(UiBreadcrumb, { items, structuredData: false })
+      }),
+      h(UiNavbarMobileMenu, null, () => h(UiNavbarAvatar, { src: LOGO, size: 'sm' })),
+      h(UiNavbarCollapse, null, () => h(UiNavbarNav, { position: 'end' }, () => [
+        'Docs',
+        'Pricing',
+        'Changelog',
+        'Support'
+      ].map(text => h(UiNavbarLink, { text, href: '#' }))))
+    ]))
+  })
+  const end = get(root, width < 992
+    ? '.navbar-sm-avatar-wrapper'
+    : '.navbar-collapse').getBoundingClientRect()
+  const label = get(root, '.breadcrumb-current .breadcrumb-label')
+  expect(label.scrollWidth).toBeGreaterThan(label.clientWidth)
+  expect(label.getBoundingClientRect().right).toBeLessThanOrEqual(end.left)
+  expect(end.right).toBeLessThanOrEqual(width)
+  expect(get(root, '.navbar').getBoundingClientRect().height).toBeLessThan(80)
 })
 
 it('draws a border that follows the layout token', async () => {

@@ -15,6 +15,7 @@
     --_breadcrumb-duration: var(--cffy-breadcrumb-duration, var(--cffy-duration-150));
 
     display: block;
+    min-inline-size: 0;
     font-size: var(--cffy-fs-4xs);
   }
 
