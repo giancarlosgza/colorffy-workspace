@@ -41,6 +41,7 @@ export default antfu({
     'style/comma-dangle': ['error', 'never'],
     'style/brace-style': ['error', '1tbs'],
     'node/prefer-global/process': ['off'],
+    'antfu/reasonable-newline': ['off'],
     'no-console': [
       'error',
       { allow: ['log'] }
