@@ -39,6 +39,20 @@ cd packages/colorffy-ui
 pnpm storybook
 ```
 
+### Run the Tests
+
+The tests run in the Chrome installed on your machine.
+
+```bash
+cd packages/colorffy-ui
+
+# Behavior tests in tests/ and every story as a render test
+pnpm test
+
+# Behavior tests only
+pnpm test:unit
+```
+
 ### Build Packages
 
 ```bash

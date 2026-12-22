@@ -7,6 +7,16 @@ import dts from 'vite-plugin-dts'
 import { defineConfig } from 'vitest/config'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
+// The installed Chrome, so tests need no browser download. Vitest names the instances, so each project gets its own
+function chrome() {
+  return {
+    enabled: true,
+    headless: true,
+    screenshotFailures: false,
+    provider: playwright({ launchOptions: { channel: 'chrome' } }),
+    instances: [{ browser: 'chromium' as const }]
+  }
+}
 
 export default defineConfig({
   plugins: [
@@ -48,6 +58,14 @@ export default defineConfig({
   test: {
     projects: [{
       extends: true,
+      test: {
+        name: 'unit',
+        include: ['tests/**/*.test.ts'],
+        browser: chrome(),
+        setupFiles: ['tests/setup.ts']
+      }
+    }, {
+      extends: true,
       plugins: [
         storybookTest({
           configDir: resolve(__dirname, '.storybook')
@@ -55,14 +73,7 @@ export default defineConfig({
       ],
       test: {
         name: 'storybook',
-        browser: {
-          enabled: true,
-          headless: true,
-          provider: playwright({}),
-          instances: [{
-            browser: 'chromium'
-          }]
-        },
+        browser: chrome(),
         setupFiles: ['.storybook/vitest.setup.ts']
       }
     }]

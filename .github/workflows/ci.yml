@@ -32,6 +32,12 @@ jobs:
       - name: Build @colorffy/ui
         run: pnpm --filter @colorffy/ui build
       
-      - name: Lint (if lint script exists)
-        run: pnpm lint || echo "No lint script found"
-        continue-on-error: true
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type-check @colorffy/ui
+        run: pnpm --filter @colorffy/ui typecheck
+
+      # Uses the Chrome that comes with the runner
+      - name: Test @colorffy/ui
+        run: pnpm --filter @colorffy/ui test
