@@ -85,12 +85,14 @@ function toggleGroup() {
     </p>
 
     <!-- Group content -->
-    <div
-      v-if="!collapsible || isOpen"
-      :id="contentId"
-      class="drawer-group-content"
-    >
-      <slot />
-    </div>
+    <Transition name="drawer-group">
+      <div
+        v-if="!collapsible || isOpen"
+        :id="contentId"
+        class="drawer-group-content"
+      >
+        <slot />
+      </div>
+    </Transition>
   </div>
 </template>

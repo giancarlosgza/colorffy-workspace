@@ -125,6 +125,31 @@
           & .drawer-group-content {
             display: flex;
             flex-direction: column;
+
+            // Expand and collapse
+            &:is(.drawer-group-enter-active, .drawer-group-leave-active) {
+              transition: opacity var(--cffy-duration-200) ease-in-out;
+            }
+
+            &:is(.drawer-group-enter-from, .drawer-group-leave-to) {
+              opacity: 0;
+            }
+
+            @supports (interpolate-size: allow-keywords) {
+              @media (prefers-reduced-motion: no-preference) {
+                &:is(.drawer-group-enter-active, .drawer-group-leave-active) {
+                  interpolate-size: allow-keywords;
+                  min-block-size: 0;
+                  overflow-y: clip;
+                  transition: opacity var(--cffy-duration-200) ease-in-out,
+                    block-size var(--_sidebar-duration) var(--_sidebar-easing);
+                }
+
+                &:is(.drawer-group-enter-from, .drawer-group-leave-to) {
+                  block-size: 0;
+                }
+              }
+            }
           }
         }
 
@@ -165,6 +190,8 @@
             // Arrow icon for collapsible groups
             &:last-child:not(:first-child) {
               margin-left: auto;
+              transition: rotate var(--_sidebar-duration) var(--_sidebar-easing),
+                opacity var(--cffy-duration-150) ease-in-out;
             }
 
             &:first-child ~ * {
