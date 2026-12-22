@@ -14,6 +14,7 @@
     --_sidebar-bg-color: var(--cffy-sidebar-bg-color, var(--cffy-background));
     --_sidebar-color: var(--cffy-sidebar-color, var(--cffy-on-background));
     --_sidebar-border-color: var(--cffy-sidebar-border-color, var(--cffy-outline-layout, var(--cffy-outline-surface)));
+    --_sidebar-divider-color: var(--cffy-sidebar-border-color, var(--cffy-outline-surface));
     --_sidebar-shadow: var(--cffy-sidebar-shadow, var(--cffy-shadow-lg));
     --_sidebar-radius: 0 var(--cffy-sidebar-radius, calc(var(--cffy-shape-container) * 2)) var(--cffy-sidebar-radius, calc(var(--cffy-shape-container) * 2)) 0;
     --_sidebar-padding: var(--cffy-sidebar-padding, var(--cffy-space-16));
@@ -223,7 +224,7 @@
             content: '';
             position: absolute;
             inset: 50% var(--_sidebar-spacing) auto;
-            border-top: var(--cffy-border-width-sm) solid var(--_sidebar-border-color);
+            border-top: var(--cffy-border-width-sm) solid var(--_sidebar-divider-color);
             opacity: 0;
             transition: opacity var(--cffy-duration-150) ease-in-out;
           }
