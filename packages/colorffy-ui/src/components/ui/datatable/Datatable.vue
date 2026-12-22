@@ -19,6 +19,7 @@ const props = withDefaults(defineProps<IDatatableProps>(), {
   defaultSortKey: '',
   defaultSortOrder: 'asc',
   sortable: true,
+  manualSort: false,
   selectable: false,
   selectOnRowClick: false,
   stickyHeader: false,
@@ -39,6 +40,8 @@ const slots = useSlots()
 /** Model */
 const selectedModel = defineModel<(string | number)[]>('selected', { default: () => [] })
 const pageModel = defineModel<number>('page', { default: 1 })
+const sortKeyModel = defineModel<string>('sortKey')
+const sortOrderModel = defineModel<'asc' | 'desc'>('sortOrder')
 
 /** Labels */
 const l10n = useLabels('datatable')
@@ -61,13 +64,15 @@ const ROW_CONTROLS = [
   '[role="menuitem"]'
 ].join(',')
 const instance = getCurrentInstance()
-const sortKey = ref(props.defaultSortKey)
-const sortOrder = ref(props.defaultSortOrder)
+const initialSortKey = props.defaultSortKey
+const initialSortOrder = props.defaultSortOrder
 const managedHiddenColumns = ref<string[]>([])
 const selectAllId = useId()
 const toolbarId = useId()
 
 /** Computed */
+const sortKey = computed(() => sortKeyModel.value ?? initialSortKey)
+const sortOrder = computed(() => sortOrderModel.value ?? initialSortOrder)
 const hideableColumns = computed(() => props.columns.filter(col => col.hideable ?? !!col.label?.trim()))
 const defaultHiddenKeys = computed(() => hideableColumns.value.filter(col => col.hidden).map(col => col.key))
 const areAllColumnsVisible = computed(() => managedHiddenColumns.value.length === 0)
@@ -101,7 +106,7 @@ const columnSlotProps = computed<IDatatableColumnSlotProps>(() => ({
   toggleAll: toggleShowAllColumns
 }))
 const sortedItems = computed(() => {
-  if (!sortKey.value) {
+  if (props.manualSort || !sortKey.value) {
     return props.items
   }
 
@@ -214,10 +219,10 @@ function ariaSortFor(column: IDatatableColumn): 'ascending' | 'descending' | 'no
 }
 function sortBy(key: string) {
   if (sortKey.value === key) {
-    sortOrder.value = sortOrder.value === 'asc' ? 'desc' : 'asc'
+    sortOrderModel.value = sortOrder.value === 'asc' ? 'desc' : 'asc'
   } else {
-    sortKey.value = key
-    sortOrder.value = 'asc'
+    sortKeyModel.value = key
+    sortOrderModel.value = 'asc'
   }
 }
 function cellClasses(column: IDatatableColumn) {

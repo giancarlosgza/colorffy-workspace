@@ -230,7 +230,7 @@ export interface IDatatableProps {
    */
   stickyHeight?: string | number | null
   /**
-   * Column `key` to sort by initially.
+   * Column `key` to sort by initially. Ignored when `sortKey` is bound.
    * @default ''
    */
   defaultSortKey?: string
@@ -244,6 +244,22 @@ export interface IDatatableProps {
    * @default true
    */
   sortable?: boolean
+  /**
+   * Column `key` the table is sorted by, or an empty string for none. Bind via
+   * `v-model:sort-key` to read the sort or set it from outside.
+   */
+  sortKey?: string
+  /**
+   * Current sort direction. Bind via `v-model:sort-order`.
+   */
+  sortOrder?: 'asc' | 'desc'
+  /**
+   * When true, the headers only report the sort and the rows keep the order of
+   * `items`, for a server that sorts. Pair with `v-model:sort-key` and
+   * `v-model:sort-order`.
+   * @default false
+   */
+  manualSort?: boolean
   /**
    * When true, shows the column manager menu.
    * @default false
@@ -293,6 +309,8 @@ export interface IDatatableProps {
 export interface IDatatableEmits {
   (e: 'update:selected', value: (string | number)[]): void
   (e: 'update:page', value: number): void
+  (e: 'update:sortKey', value: string): void
+  (e: 'update:sortOrder', value: 'asc' | 'desc'): void
   /**
    * Emitted when a row is clicked outside its links, buttons and fields.
    * Rows can't be reached with the keyboard, so keep a link or button in one

@@ -1907,6 +1907,8 @@ Data table with type-aware sorting, a column manager, row selection, a sticky he
 - `items` (`Record<string, any>[]`, required) - Rows keyed by each column's `key`
 - `sortable` (boolean, default: true) - Enable sorting; numbers and numeric strings compare numerically, nullish values sort last
 - `defaultSortKey` (string, default: '') / `defaultSortOrder` ('asc' | 'desc', default: 'asc') - Initial sort
+- `sortKey` (string) / `sortOrder` ('asc' | 'desc') - Current sort, bound via `v-model:sort-key` and `v-model:sort-order`; the refs replace the defaults above
+- `manualSort` (boolean, default: false) - Rows keep the order of `items` and the headers only report the sort, for a server that sorts
 - `tableClass` ('table-bordered' | 'table-striped' | 'table-borderless' | string, default: '') - Classes on the `<table>`
 - `columnManager` (boolean, default: false) - Icon-only show/hide column menu; `columnManagerTooltip` (string, default: 'Manage columns') is its tooltip and accessible name
 - `columnsToggleTooltip` (string | `{ showAll, hideDefault }`) - Tooltip of the "show all / restore hidden" button, which appears automatically when any column is `hidden`
@@ -1945,11 +1947,11 @@ const selected = ref<(string | number)[]>([])
 </template>
 ```
 
-**Emits:** `row-click` (`item`, `MouseEvent`), `update:selected` (row identities array), `update:page` (page number)
+**Emits:** `row-click` (`item`, `MouseEvent`), `update:selected` (row identities array), `update:page` (page number), `update:sortKey`, `update:sortOrder`
 
 `@row-click` opens a record from anywhere on its row: `@row-click="item => navigateTo(`/projects/${item.id}`)"`. It ignores links, buttons, fields, the checkbox cell and text selections; `@click.stop` excludes anything else. Rows aren't keyboard-focusable, so always keep a real link or button in one cell that does the same thing.
 
-> **Note:** Filtering is not built in: filter `items` in the parent (with `pagination`, a new row count starts again at page 1). To page on the server, leave `pagination` off, pass the current page's rows and render `UiPagination` yourself.
+> **Note:** Filtering is not built in: filter `items` in the parent (with `pagination`, a new row count starts again at page 1). To page on the server, leave `pagination` off, pass the current page's rows and render `UiPagination` yourself; bind the sort with `manual-sort`, send it with the request and go back to page 1 when it changes.
 
 ## Timeline
 

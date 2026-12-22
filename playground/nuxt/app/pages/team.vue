@@ -48,7 +48,11 @@ const profileSheet = ref<InstanceType<typeof UiModal> | null>(null)
 const profileId = ref<string | null>(null)
 
 /** Composables */
+const route = useRoute()
+const router = useRouter()
 const { notify } = useNotify()
+const sortKey = ref(columns.find(column => column.key === route.query.sort)?.key ?? '')
+const sortOrder = ref<'asc' | 'desc'>(route.query.order === 'desc' ? 'desc' : 'asc')
 
 /** Computed */
 const activeMembers = computed(() => teamMembers.value.filter(m => m.status === 'active' && m.role !== 'Guest'))
@@ -239,6 +243,9 @@ async function removeMember(): Promise<void> {
 }
 
 /** Watchers */
+watch([sortKey, sortOrder], ([sort, order]) => {
+  router.replace({ query: { ...route.query, sort, order } })
+})
 watch(() => [...inviteForm.emails], () => {
   if (inviteErrors.value.length)
     inviteErrors.value = inviteEmailErrors()
@@ -316,6 +323,8 @@ watch(() => [...inviteForm.emails], () => {
     <UiCard variant="pane" class="shadow-sm">
       <template #body>
         <UiDatatable
+          v-model:sort-key="sortKey"
+          v-model:sort-order="sortOrder"
           data-density="compact"
           :columns="columns"
           :items="visibleRows"
