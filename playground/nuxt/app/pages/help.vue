@@ -324,7 +324,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
                   <span class="fw-700 fs-sm">{{ category.title }}</span>
                   <UiBadge v-if="index === 0" text="Start here" variant="tonal tonal-primary" size="sm" />
                 </span>
-                <span class="caption text-muted">{{ category.description }}</span>
+                <span class="subtitle-2 text-muted">{{ category.description }}</span>
                 <span class="caption fw-700" :class="`text-${category.tone}-emphasis`">{{ category.articles }} articles</span>
               </span>
             </div>

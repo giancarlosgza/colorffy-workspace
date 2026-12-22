@@ -14,9 +14,9 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 ## Shared rules
 
 - **Page frame:** `<div class="container mt-3 mb-5">` then `UiHeaderContent` (title, subtitle, `#actions`, `view-transition-name="page-title"`). `container-fluid` only for multi-pane screens. Title the navbar with `definePageMeta({ pageTitle: '…' })`.
-- **Surfaces:** `UiCard variant="pane"`; `custom-class="h-100"` for cards in one row. Card header = `.card-title` + one `caption text-muted mb-0` line. `variant="outline"` only for options nested inside a pane.
+- **Surfaces:** `UiCard variant="pane"`; `custom-class="h-100"` for cards in one row. Card header = `.card-title` + one `subtitle-2 text-muted mb-0` line. `variant="outline"` only for options nested inside a pane.
 - **Layout:** `row` + `col-* mb-3`; `d-grid gap-6` to stack a section's cards; `gap-block-*` on wrapping rows; `d-flex gap-2|3` inside cards. No fixed widths (use the `w-fixed` + `--cffy-w-fixed` hook).
-- **Type:** metrics `fs-3xl fw-800 lh-1 tabular-numbers`; meta `caption text-muted`; labels `fw-700 mb-1` (`fw-600` in list rows); card-body headings `UiSubheadingContent as="h2" gutter="none"`.
+- **Type:** metrics `fs-3xl fw-800 lh-1 tabular-numbers`; descriptions and hints under a title `subtitle-2 text-muted`; meta (dates, counts) `caption text-muted`; labels `fw-700 mb-1` (`fw-600` in list rows); card-body headings `UiSubheadingContent as="h2" gutter="none"`.
 - **Color:** at most one emphasized surface per screen (`bg-primary` card + `text-on-primary` content). Callouts `bg-<intent>-container text-on-<intent>-container rounded-md p-3`. Icon chips `UiIconMaterial class="icon-wrap icon-wrap-xs bg-<c>-container text-on-<c>-container"`. Status via `UiBadge` intent variants, not colored text.
 - **Actions:** one filled primary per region; secondary `outline`, tertiary `text`; header actions `size="sm"` in `UiButtonGroup`; icon-only = `UiButtonTooltip` + `aria-label`; destructive = `UiConfirmModal`; row actions = `UiButtonMenu` at the row end.
 - **States:** every collection has loading (skeleton sized like the content), empty (`UiEmpty` + the action that fills it) and no-results (`UiEmpty` + reset). Confirm actions with the shared toast. Async results in `aria-live="polite"`.
@@ -316,7 +316,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 
 **Rules:**
 - Each tab item sets `panelId`; each panel is `section[role=tabpanel]` with that `id` and `aria-labelledby="tab-<id>"` (UiTabs renders tab buttons as `tab-<id>`). Derive the active tab from `route.query.tab` so deep links work.
-- Setting row: `row` with label column (`fw-700 mb-1` title + `caption text-muted mb-3 mb-md-0` hint) and control column; `col-md-4`/`col-md-8` for forms, `col-md-5`/`col-md-7` + `align-items-center` for a single short control. `UiDivider custom-class="my-4"` between rows.
+- Setting row: `row` with label column (`fw-700 mb-1` title + `subtitle-2 text-muted mb-3 mb-md-0` hint) and control column; `col-md-4`/`col-md-8` for forms, `col-md-5`/`col-md-7` + `align-items-center` for a single short control. `UiDivider custom-class="my-4"` between rows.
 - Every input keeps a `label`; use `hide-label` when the row title shows it. Matrix switches get a label naming channel and event.
 - One filled primary save per card, right-aligned in `#footer`, with `:loading` and `:disabled` while invalid. Cards that apply instantly (theme, density) have no footer.
 - Status via `UiBadge` `tonal tonal-success|warning` in the card header; 2FA uses `UiInputOtp :length="6" @complete` plus a verify button, and a `role="status"` `bg-success-container` callout when on.
