@@ -73,8 +73,7 @@ export default defineConfig({
       ],
       test: {
         name: 'storybook',
-        browser: chrome(),
-        setupFiles: ['.storybook/vitest.setup.ts']
+        browser: chrome()
       }
     }]
   }
