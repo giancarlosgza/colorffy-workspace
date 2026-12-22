@@ -1,5 +1,3 @@
-import type { LocationQueryValue } from 'vue-router'
-
 export function useTextUtils() {
   /**
    * Formats a phone number into dash-separated groups of three digits, with the
@@ -27,7 +25,7 @@ export function useTextUtils() {
    * `Number()` (not `parseInt`, which accepts '12abc') and reads the first
    * element of array params.
    */
-  const isQueryParamNumber = (queryParam: string | number | LocationQueryValue | LocationQueryValue[]) => {
+  const isQueryParamNumber = (queryParam: string | number | null | (string | null)[]) => {
     const value = Array.isArray(queryParam) ? queryParam[0] : queryParam
     if (value === undefined || value === null || value === '')
       return false

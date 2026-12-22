@@ -44,7 +44,7 @@
     "deploy-storybook": "npm run build-storybook && touch ./storybook-static/.nojekyll && gh-pages -d storybook-static -t"
   },
   "peerDependencies": {
-    "@colorffy/css": "^3.0.0",
+    "@colorffy/css": "^3.4.0",
     "@nuxt/kit": "^3.0.0 || ^4.0.0",
     "@vueuse/components": "^14.0.0 || ^15.0.0",
     "@vueuse/core": "^14.0.0 || ^15.0.0",
