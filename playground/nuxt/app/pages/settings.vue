@@ -10,7 +10,8 @@ definePageMeta({ pageTitle: 'Settings' })
 type TabId = 'profile' | 'appearance' | 'notifications' | 'security'
 type EventId = 'mentions' | 'assignments' | 'status' | 'digest'
 type ChannelId = 'email' | 'push' | 'slack'
-interface ThemePreset { id: string, name: string, description: string, brand: string, dark: string, shape: string }
+interface ThemePreset { id: string, name: string, description: string, brand: string, dark: string, shape: string, borders: string }
+interface BorderPreset { id: string, name: string, description: string, color: string | null }
 
 /** Data */
 const DEFAULT_BRAND = '#004617'
@@ -68,12 +69,12 @@ const brandPresets = [
   { name: 'Lime', hex: '#a3e635', dark: '#d6f5a0' }
 ]
 const themePresets: ThemePreset[] = [
-  { id: 'orbit', name: 'Orbit', description: 'Forest green with balanced corners', brand: DEFAULT_BRAND, dark: '#d4f5de', shape: 'default' },
-  { id: 'luxury', name: 'Luxury', description: 'Black ink and square edges, champagne at night', brand: '#111111', dark: '#e8d5a8', shape: 'sharp' },
-  { id: 'playful', name: 'Playful', description: 'Bright blue on pill-shaped controls', brand: '#2f6bff', dark: '#a9c1ff', shape: 'pill' },
-  { id: 'enterprise', name: 'Enterprise', description: 'Navy with balanced corners', brand: '#1e3a8a', dark: '#c3d3f7', shape: 'default' },
-  { id: 'wellness', name: 'Wellness', description: 'Sage green and soft, rounded panels', brand: '#4f7a5c', dark: '#c6e3cd', shape: 'soft' },
-  { id: 'studio', name: 'Studio', description: 'Violet with tight, subtle corners', brand: '#6d28d9', dark: '#dac8ff', shape: 'subtle' }
+  { id: 'orbit', name: 'Orbit', description: 'Forest green with balanced corners', brand: DEFAULT_BRAND, dark: '#d4f5de', shape: 'default', borders: 'default' },
+  { id: 'luxury', name: 'Luxury', description: 'Black ink, square edges and crisp lines', brand: '#111111', dark: '#e8d5a8', shape: 'sharp', borders: 'strong' },
+  { id: 'playful', name: 'Playful', description: 'Bright blue pills, no lines', brand: '#2f6bff', dark: '#a9c1ff', shape: 'pill', borders: 'none' },
+  { id: 'enterprise', name: 'Enterprise', description: 'Navy with balanced corners', brand: '#1e3a8a', dark: '#c3d3f7', shape: 'default', borders: 'default' },
+  { id: 'wellness', name: 'Wellness', description: 'Sage green, soft and borderless', brand: '#4f7a5c', dark: '#c6e3cd', shape: 'soft', borders: 'none' },
+  { id: 'studio', name: 'Studio', description: 'Violet lines and tight, subtle corners', brand: '#6d28d9', dark: '#dac8ff', shape: 'subtle', borders: 'brand' }
 ]
 const leadProject = projects[0]!
 const SHAPE_ROLES = ['container', 'field', 'control'] as const
@@ -96,6 +97,14 @@ const previewRoles: IChipOption[] = [
   { id: 'viewer', text: 'Viewer' }
 ]
 const shape = useState<string>('orbit-shape', () => 'default')
+const BORDER_TOKENS = ['--cffy-outline-overlay', '--cffy-outline-layout'] as const
+const borderPresets: BorderPreset[] = [
+  { id: 'default', name: 'Default', description: 'A light line around panels', color: null },
+  { id: 'none', name: 'None', description: 'Shadows and surfaces only', color: 'transparent' },
+  { id: 'strong', name: 'Strong', description: 'High-contrast lines', color: 'var(--cffy-muted-a10)' },
+  { id: 'brand', name: 'Brand', description: 'Lines in your brand color', color: 'var(--cffy-primary-a10)' }
+]
+const borders = useState<string>('orbit-borders', () => 'default')
 const densityOptions: IButtonToggleOption[] = [
   { id: 'compact', icon: '&#xeba8;', title: 'Compact', text: 'Tighter spacing, shorter fields and buttons' },
   { id: 'comfortable', icon: '&#xeb9e;', title: 'Comfortable', text: 'The default spacing' },
@@ -174,7 +183,7 @@ const brandErrors = computed(() => !brandColor.value || HEX_PATTERN.test(brandCo
 const isCustomBrand = computed(() => (brandColor.value ?? DEFAULT_BRAND).toLowerCase() !== DEFAULT_BRAND)
 const activePreset = computed(() => {
   const brand = (brandColor.value ?? DEFAULT_BRAND).toLowerCase()
-  return themePresets.find(preset => preset.brand === brand && preset.shape === shape.value)?.id ?? null
+  return themePresets.find(preset => preset.brand === brand && preset.shape === shape.value && preset.borders === borders.value)?.id ?? null
 })
 const quietLabel = computed(() => {
   const hour = Number(quietStart.value ?? 20)
@@ -223,10 +232,15 @@ function darkTint(hex: string): string {
 function applyPreset(preset: ThemePreset): void {
   brandColor.value = preset.brand
   shape.value = preset.shape
+  borders.value = preset.borders
+}
+function borderColor(id: string): string {
+  return borderPresets.find(preset => preset.id === id)?.color ?? 'var(--cffy-outline-surface)'
 }
 function presetPreviewStyle(preset: ThemePreset): Record<string, string> {
   const radii = shapePresets[preset.shape]!
   return {
+    '--preset-border': preset.borders === 'brand' ? 'var(--preset-color)' : borderColor(preset.borders),
     '--preset-color': `light-dark(${preset.brand}, ${preset.dark})`,
     '--preset-container': radii.container,
     '--preset-field': radii.field,
@@ -347,6 +361,18 @@ watch(shape, (preset) => {
       style.setProperty(`--cffy-shape-${role}`, radii[role])
     else
       style.removeProperty(`--cffy-shape-${role}`)
+  })
+})
+watch(borders, (id) => {
+  if (!import.meta.client)
+    return
+  const style = document.documentElement.style
+  const color = borderPresets.find(preset => preset.id === id)?.color
+  BORDER_TOKENS.forEach((token) => {
+    if (color)
+      style.setProperty(token, color)
+    else
+      style.removeProperty(token)
   })
 })
 watch(density, (mode) => {
@@ -563,7 +589,7 @@ onBeforeUnmount(() => {
                   Theme presets
                 </p>
                 <p class="subtitle-2 text-muted mb-0">
-                  Each preset pairs a brand color with a shape. Pick one, then fine-tune its color and corners below.
+                  Each preset combines a brand color, a shape and a border style. Pick one, then fine-tune them below.
                 </p>
               </div>
               <UiBadge v-if="!activePreset" text="Custom" variant="tonal tonal-primary" icon-code="&#xe429;" />
@@ -732,6 +758,48 @@ onBeforeUnmount(() => {
                   </template>
                 </UiCard>
               </div>
+            </div>
+          </template>
+        </UiCard>
+
+        <UiCard variant="pane" class="shadow-sm">
+          <template #header>
+            <p class="card-title">
+              Borders
+            </p>
+            <p class="subtitle-2 text-muted mb-0">
+              Colors the lines of the sidebar, menus, popovers and dialogs. Cards, tables, fields and buttons keep theirs.
+            </p>
+          </template>
+
+          <template #body>
+            <div class="toggle-btn-group theme-presets grid-repeat-cols-1 grid-repeat-cols-sm-2 grid-repeat-cols-lg-4" role="radiogroup" aria-label="Borders">
+              <label
+                v-for="preset in borderPresets"
+                :key="preset.id"
+                class="toggle-btn"
+                :class="{ 'toggle-btn-active': borders === preset.id }"
+              >
+                <input
+                  v-model="borders"
+                  type="radio"
+                  name="border-preset"
+                  class="visually-hidden"
+                  :value="preset.id"
+                >
+                <span class="border-preview" :style="{ '--preset-border': borderColor(preset.id) }" aria-hidden="true">
+                  <span class="border-preview-sidebar">
+                    <span class="theme-preview-line" />
+                    <span class="theme-preview-line theme-preview-line-short" />
+                  </span>
+                  <span class="border-preview-panel">
+                    <span class="theme-preview-line" />
+                    <span class="theme-preview-line theme-preview-line-short" />
+                  </span>
+                </span>
+                <span class="d-block fw-700 fs-xs mt-3">{{ preset.name }}</span>
+                <span class="d-block subtitle-2 text-muted">{{ preset.description }}</span>
+              </label>
             </div>
           </template>
         </UiCard>
@@ -1295,9 +1363,10 @@ onBeforeUnmount(() => {
   display: grid;
   gap: var(--cffy-space-6);
   padding: var(--cffy-space-12);
-  border: var(--cffy-border-width-sm) solid var(--cffy-outline-surface);
+  border: var(--cffy-border-width-sm) solid var(--preset-border);
   border-radius: var(--preset-container);
-  background-color: var(--cffy-surface-container-low);
+  background-color: var(--cffy-surface-overlay);
+  box-shadow: var(--cffy-shadow-md);
 }
 
 .theme-preview-line {
@@ -1329,5 +1398,33 @@ onBeforeUnmount(() => {
   block-size: 1.25rem;
   border-radius: var(--preset-control);
   background-color: var(--preset-color);
+}
+
+.border-preview {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  overflow: hidden;
+  border-radius: var(--cffy-radius-md);
+  background-color: var(--cffy-surface-container-low);
+}
+
+.border-preview-sidebar,
+.border-preview-panel {
+  display: grid;
+  align-content: start;
+  gap: var(--cffy-space-6);
+  padding: var(--cffy-space-12);
+}
+
+.border-preview-sidebar {
+  border-inline-end: var(--cffy-border-width-sm) solid var(--preset-border);
+}
+
+.border-preview-panel {
+  margin: var(--cffy-space-12);
+  border: var(--cffy-border-width-sm) solid var(--preset-border);
+  border-radius: var(--cffy-radius-md);
+  background-color: var(--cffy-surface-overlay);
+  box-shadow: var(--cffy-shadow-md);
 }
 </style>
