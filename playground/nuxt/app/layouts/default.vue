@@ -61,6 +61,7 @@ const accountLinks = [
 
 /** Composables */
 const route = useRoute()
+const breadcrumb = useNavbarBreadcrumb()
 const { register } = useNotify()
 
 /** Computed */
@@ -174,7 +175,12 @@ onMounted(() => {
           @toggle="sidebarCollapse = !sidebarCollapse"
         />
 
-        <UiNavbarTitle :title="(route.meta.pageTitle as string) || 'Home'">
+        <UiNavbarTitle v-if="breadcrumb">
+          <template #title>
+            <UiBreadcrumb :as="NuxtLink" :items="breadcrumb" :structured-data="false" />
+          </template>
+        </UiNavbarTitle>
+        <UiNavbarTitle v-else :title="(route.meta.pageTitle as string) || 'Home'">
           <template #brand>
             <UiNavbarBrand text="Orbit" initials="O" :as="NuxtLink" to="/" />
           </template>

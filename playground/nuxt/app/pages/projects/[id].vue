@@ -481,13 +481,6 @@ watch(() => route.params.id, () => {
 <template>
   <div class="container mt-3 mb-5">
     <template v-if="project">
-      <!-- Breadcrumb -->
-      <UiBreadcrumb
-        :as="NuxtLink"
-        :items="[{ label: 'Projects', to: '/projects', icon: '&#xe2c7;' }, { label: project.name }]"
-        separator-icon="&#xe5cc;" :structured-data="false" class="mb-3"
-      />
-
       <!-- Header -->
       <div class="d-flex align-items-start gap-3">
         <span
