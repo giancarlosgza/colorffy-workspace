@@ -1600,13 +1600,14 @@ const menuOpen = ref(false)
 **`UiNavbar` props:**
 - `sticky` (boolean, default: false) - Wraps the bar in `.nav-sticky` (sticks to the top)
 - `fluid` (boolean, default: false) - `.container-fluid` instead of `.container`
+- `bordered` (boolean, default: false) - Line under the navbar, or around it with `nav-island`; follows `--cffy-outline-layout`
 - `ariaLabel` (string, default: 'Main navigation') - `<nav>` landmark name; give it a distinct name when a `UiSidebar` (same default) is on the page
-- `customClass` (ClassValue) - Classes on `nav.navbar` (e.g. `nav-island`, `nav-transparent`)
+- `customClass` (ClassValue) - Classes on `nav.navbar` (e.g. `nav-island`, `nav-transparent`; with `sticky` both turn solid on scroll, colored by `--cffy-navbar-stuck-bg-color`)
 - **Slots:** default
 
 **Sub-components:**
-- `UiNavbarBrand` - Brand link. `text`, `logo` (image URL), `initials` (shown when there is no `logo`), `as` (default 'a'), `to` / `href`, `customClass`. `#link="{ linkTarget, brandText }"` replaces the link
-- `UiNavbarTitle` - `title`, `customClass`; `#brand` slot before the title, `#title` slot after it. The `title` text only fades in once a `sticky` navbar is stuck to the top (CSS scroll-state query)
+- `UiNavbarBrand` - Brand link. `text`, `logo` (image URL), `initials` (shown when there is no `logo`), `as` (default 'a'), `to` / `href`, `customClass`. The logo or initials are part of the link. `#link="{ linkTarget, brandText }"` replaces the link and leaves them beside it
+- `UiNavbarTitle` - `title`, `customClass`; `#brand` slot before the title, `#title` slot after it. In a `sticky` navbar the `title` text fades in once it is stuck to the top (always visible when not sticky, or without CSS scroll-state support)
 - `UiNavbarToggle` - Sidebar toggle button
   - `collapsed` (boolean, default: false) - Sets `aria-expanded="!collapsed"` and swaps the icon and tooltip
   - `collapseText` (default 'Collapse sidebar') / `expandText` (default 'Expand sidebar') - Tooltip text
@@ -1622,11 +1623,11 @@ const menuOpen = ref(false)
   - The `#icon` slot renders before the text; the `icon` prop is not rendered
   - External targets open in a new tab
 - `UiNavbarAvatar` - Clickable avatar (`role="button"`, Enter/Space activate)
-  - Props: `src` (a placeholder renders when empty), `alt` (default 'User avatar'; also the accessible name), `size` ('sm' | 'navbar', default 'navbar'), `customClass`
+  - Props: those of `UiAvatar` (`src`, `initials`, `color`, `variant`, `status`, `maskShape`, `maskStretch`; a placeholder renders without `src` and `initials`), plus `alt` (default 'User avatar'; also the accessible name), `size` ('sm' | 'navbar', default 'navbar'), `customClass`
   - **Emits:** `click`
 - `UiNavbarMobileMenu` - Wrapper shown only below 992px (put the `size="sm"` avatar here). `customClass`
 
-The current-page link is highlighted from the router's `.router-link-exact-active` / `.nuxt-link-exact-active` class, so use a router `as` for nav links. `active` only adds `aria-current="page"`.
+The current-page link is highlighted from the router's `.router-link-exact-active` / `.nuxt-link-exact-active` class, so use a router `as` for nav links. Without a router, `active` highlights the link and adds `aria-current="page"`.
 
 ### UiBreadcrumb
 SEO-friendly breadcrumb trail. Pass an ordered `items` list (root → current). The last entry is auto-marked as the current page (`aria-current="page"`, non-link). Emits a schema.org `BreadcrumbList` as inline JSON-LD by default.

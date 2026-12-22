@@ -1,3 +1,4 @@
+import type { IAvatarProps } from '@/types/avatar'
 import type { ClassValue, IBaseLinkProps } from '@/types/shared'
 
 export type NavbarClassName = ClassValue
@@ -17,6 +18,12 @@ export interface INavbarProps {
    * @default false
    */
   fluid?: boolean
+
+  /**
+   * Adds a line under the navbar, or around it with `nav-island`.
+   * @default false
+   */
+  bordered?: boolean
 
   /**
    * Accessible label for the navigation landmark.
@@ -118,15 +125,16 @@ export interface INavbarToggleEmits {
 
 /**
  * Interface props for the NavbarAvatar component.
+ * Takes the props of `UiAvatar`, except for its larger sizes.
  */
-export interface INavbarAvatarProps {
+export interface INavbarAvatarProps extends Omit<IAvatarProps, 'src' | 'alt' | 'size'> {
   /**
-   * Avatar image source URL.
+   * Avatar image source URL. Takes precedence over `initials`.
    */
   src?: string | null
 
   /**
-   * Image alt text.
+   * Image alt text, also the accessible name of the button.
    */
   alt?: string
 

@@ -7,6 +7,7 @@ import { useLabels } from '@/composables/useColorffyConfig'
 const props = withDefaults(defineProps<INavbarProps>(), {
   sticky: false,
   fluid: false,
+  bordered: false,
   customClass: null
 })
 
@@ -15,19 +16,19 @@ const l10n = useLabels('navbar')
 
 /** Computed */
 const navText = computed(() => props.ariaLabel ?? l10n.value.ariaLabel)
+const navClasses = computed(() => ['navbar', { 'navbar-bordered': props.bordered }, props.customClass])
 const containerClass = computed(() => props.fluid ? 'container-fluid' : 'container')
 </script>
 
 <template>
   <component
     :is="sticky ? 'div' : 'nav'"
-    :class="sticky ? 'nav-sticky' : ['navbar', customClass]"
+    :class="sticky ? 'nav-sticky' : navClasses"
     :aria-label="sticky ? undefined : navText"
   >
     <nav
       v-if="sticky"
-      class="navbar"
-      :class="customClass"
+      :class="navClasses"
       :aria-label="navText"
     >
       <div :class="containerClass">

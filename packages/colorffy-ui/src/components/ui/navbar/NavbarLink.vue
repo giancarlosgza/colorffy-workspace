@@ -21,6 +21,8 @@ const isExternalLink = computed(() => {
   const target = linkTarget.value
   return typeof target === 'string' && /^(?:https?:|mailto:|tel:|\/\/)/.test(target)
 })
+const isDisabledLink = computed(() => props.disabled && !!linkTarget.value)
+const linkTag = computed(() => isDisabledLink.value ? 'a' : props.as)
 const linkProps = computed(() => {
   const baseProps = {
     'class': ['nav-link', { active: props.active, disabled: props.disabled }, props.customClass],
@@ -29,12 +31,15 @@ const linkProps = computed(() => {
     'disabled': props.disabled || undefined
   }
 
+  if (isDisabledLink.value)
+    return { ...baseProps, role: 'link' }
+
   const target = linkTarget.value
 
   if (typeof target === 'string' && (props.as === 'a' || isExternalLink.value)) {
     return {
       ...baseProps,
-      href: props.disabled ? undefined : target,
+      href: target,
       ...(isExternalLink.value && {
         target: '_blank',
         rel: 'noopener noreferrer'
@@ -52,7 +57,7 @@ const linkProps = computed(() => {
 <template>
   <li class="nav-item">
     <component
-      :is="props.as"
+      :is="linkTag"
       v-bind="linkProps"
     >
       <slot name="icon" />

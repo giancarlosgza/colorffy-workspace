@@ -18,10 +18,12 @@
     @supports (container-type: scroll-state) {
       > .navbar {
         @container scroll-state(stuck: top) {
-          --_navbar-bg-color: var(--cffy-surface-body-pane);
+          &,
+          &:is(.nav-transparent, .nav-island) {
+            --_navbar-bg-color: var(--_navbar-stuck-bg-color);
+          }
 
           &:is(.nav-island) {
-            --_navbar-bg-color: var(--cffy-surface-body-pane);
             --_navbar-shadow: var(--cffy-shadow-md);
 
             translate: 0 1rem;
@@ -41,6 +43,21 @@
         }
       }
     }
+
+    // Safari has scroll timelines but no stuck query
+    @supports (animation-timeline: scroll()) and (not (container-type: scroll-state)) {
+      > .navbar.nav-transparent {
+        animation: navbar-stuck linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 var(--_navbar-min-height);
+      }
+    }
+  }
+
+  @keyframes navbar-stuck {
+    to {
+      background-color: var(--_navbar-stuck-bg-color);
+    }
   }
 
   // ==========================================================================
@@ -48,6 +65,8 @@
   // ==========================================================================
   .navbar {
     --_navbar-bg-color: var(--cffy-navbar-bg-color, var(--cffy-background));
+    --_navbar-stuck-bg-color: var(--cffy-navbar-stuck-bg-color, var(--cffy-surface-body-pane));
+    --_navbar-border-color: var(--cffy-navbar-border-color, var(--cffy-outline-layout, var(--cffy-outline-surface)));
     --_navbar-color: var(--cffy-navbar-color, var(--cffy-on-background));
     --_navbar-shadow: var(--cffy-navbar-shadow, none);
     --_navbar-padding-inline: var(--cffy-navbar-padding-inline, 0);
@@ -94,13 +113,25 @@
       margin-bottom: 0;
       margin-inline: var(--cffy-space-6) 0;
 
-      > :is(span, a):where(:not(.btn, .badge)) {
+      > :is(span, a):where(:not(.btn, .badge, .initials-avatar)) {
         font-size: var(--_navbar-brand-font-size);
         font-family: var(--cffy-font-secondary);
         font-weight: var(--_navbar-brand-font-weight);
-        line-height: 0;
+        line-height: 1;
         color: inherit;
         @extend .undecorated;
+      }
+
+      > a:where(:not(.btn, .badge)) {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--cffy-space-6);
+        min-block-size: var(--cffy-space-24);
+      }
+
+      .initials-avatar {
+        font-family: var(--cffy-font-secondary);
+        font-weight: var(--_navbar-brand-font-weight);
       }
 
       img {
@@ -123,25 +154,51 @@
       display: flex;
       align-items: center;
       gap: var(--cffy-space-6);
+      min-inline-size: 0;
 
       .page-title {
+        min-inline-size: 0;
+        overflow-x: clip;
+        text-overflow: ellipsis;
+        white-space: nowrap;
         font-size: var(--_navbar-title-font-size);
         font-weight: var(--_navbar-title-font-weight);
         color: var(--_navbar-color);
         letter-spacing: .5px;
         margin-bottom: 0;
-        opacity: 0;
-        visibility: hidden;
-        translate: 0 .5rem;
-        transition: opacity var(--cffy-duration-500) var(--_navbar-easing),
-        visibility var(--cffy-duration-500) var(--_navbar-easing),
-        translate var(--cffy-duration-500) var(--_navbar-easing);
 
-        /** Show the title when the navbar is sticky */
-        @container scroll-state(stuck: top) {
-          opacity: 1;
-          visibility: visible;
-          translate: 0;
+        // Divider after the brand
+        &:not(:first-child)::before {
+          content: '';
+          display: inline-block;
+          inline-size: var(--cffy-border-width-sm);
+          block-size: 1em;
+          margin-inline: var(--cffy-space-6) var(--cffy-space-12);
+          vertical-align: -0.125em;
+          background-color: currentColor;
+          opacity: 0.3;
+        }
+
+        // A sticky navbar shows the title once it is stuck
+        @supports (container-type: scroll-state) {
+          .nav-sticky & {
+            inline-size: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--cffy-duration-500) var(--_navbar-easing),
+            visibility var(--cffy-duration-500) var(--_navbar-easing),
+            inline-size var(--cffy-duration-500) var(--_navbar-easing);
+
+            @media (prefers-reduced-motion: no-preference) {
+              interpolate-size: allow-keywords;
+            }
+
+            @container scroll-state(stuck: top) {
+              inline-size: auto;
+              opacity: 1;
+              visibility: visible;
+            }
+          }
         }
       }
     }
@@ -149,6 +206,16 @@
     & .navbar-sm-avatar-wrapper {
       display: none;
       position: relative;
+
+      .avatar-link {
+        display: inline-flex;
+        border-radius: var(--cffy-radius-full);
+        cursor: pointer;
+      }
+
+      .img-avatar.avatar-sm {
+        @include m.make-image(32px);
+      }
     }
 
     // Avatar for mobile screens
@@ -233,8 +300,8 @@
               opacity: 0.65;
             }
 
-            // Nuxt and Vue Router active link
-            &:is(.nuxt-link-exact-active, .router-link-exact-active) {
+            // Active link
+            &:is(.active, .nuxt-link-exact-active, .router-link-exact-active) {
               --_navbar-link-color: var(--cffy-navbar-link-active-color, var(--cffy-primary-a10));
               --_navbar-link-bg-color: var(--cffy-navbar-link-active-bg-color, var(--cffy-surface-container));
               --_navbar-link-border-color: var(--_navbar-link-bg-color);
@@ -291,8 +358,18 @@
       --_navbar-radius: var(--cffy-radius-full);
       --_navbar-bg-color: transparent;
 
-      transition: translate var(--_navbar-duration) var(--_navbar-easing);
+      transition: translate var(--_navbar-duration) var(--_navbar-easing),
+        background-color var(--_navbar-duration) var(--_navbar-easing),
+        box-shadow var(--_navbar-duration) var(--_navbar-easing);
       @include m.container;
+    }
+
+    &.navbar-bordered {
+      border-bottom: var(--cffy-border-width-sm) solid var(--_navbar-border-color);
+
+      &.nav-island {
+        border: var(--cffy-border-width-sm) solid var(--_navbar-border-color);
+      }
     }
 
     @media (width >= 992px) {
@@ -581,6 +658,10 @@
   // REDUCED MOTION BEHAVIORS
   // ==========================================================================
   @media (prefers-reduced-motion) {
+    .navbar {
+      --_navbar-duration: 0ms;
+    }
+
     .popover-menu-container {
       .popover-menu {
         translate: 0;
@@ -626,7 +707,7 @@
         grid-template-columns: repeat(2, 1fr);
 
         &:has(.sidebar-collapse-visible-mobile) {
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
         }
       }
 
@@ -659,11 +740,11 @@
   @include m.media-query(768) {
     .navbar {
       &:has(.popover-menu-visible) {
-        --_navbar-bg-color: var(--cffy-surface-body-pane);
+        --_navbar-bg-color: var(--_navbar-stuck-bg-color);
       }
 
       &:has(.popover-menu:popover-open) {
-        --_navbar-bg-color: var(--cffy-surface-body-pane);
+        --_navbar-bg-color: var(--_navbar-stuck-bg-color);
       }
     }
 

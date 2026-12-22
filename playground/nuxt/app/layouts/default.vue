@@ -120,7 +120,7 @@ onMounted(() => {
     </UiSidebar>
 
     <main>
-      <UiNavbar v-on-click-outside="closeMenu" sticky fluid>
+      <UiNavbar v-on-click-outside="closeMenu" sticky fluid bordered>
         <UiNavbarToggle
           :show-toggle-button="true"
           :collapsed="sidebarCollapse"

@@ -1,0 +1,142 @@
+import type { Slot } from 'vue'
+import { expect, it } from 'vitest'
+import { page, userEvent } from 'vitest/browser'
+import { h } from 'vue'
+import UiAvatar from '@/components/ui/image/Avatar.vue'
+import UiNavbar from '@/components/ui/navbar/Navbar.vue'
+import UiNavbarAvatar from '@/components/ui/navbar/NavbarAvatar.vue'
+import UiNavbarBrand from '@/components/ui/navbar/NavbarBrand.vue'
+import UiNavbarCollapse from '@/components/ui/navbar/NavbarCollapse.vue'
+import UiNavbarLink from '@/components/ui/navbar/NavbarLink.vue'
+import UiNavbarMobileMenu from '@/components/ui/navbar/NavbarMobileMenu.vue'
+import UiNavbarNav from '@/components/ui/navbar/NavbarNav.vue'
+import UiNavbarTitle from '@/components/ui/navbar/NavbarTitle.vue'
+import UiNavbarToggle from '@/components/ui/navbar/NavbarToggle.vue'
+import { get, mount } from './mount'
+
+const LOGO = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'/%3E'
+const RouterLink = (props: { to: string }, { slots }: { slots: { default?: Slot } }) => h('a', { href: props.to }, slots.default?.())
+RouterLink.props = ['to']
+
+function mountPage(props: Record<string, unknown>) {
+  return mount({
+    render: () => h('div', { style: 'block-size: 3000px; --cffy-navbar-duration: 0ms; --cffy-navbar-stuck-bg-color: rgb(1, 2, 3)' }, h(UiNavbar, props, () => [
+      h(UiNavbarTitle, { title: 'Dashboard' }, { brand: () => h(UiNavbarBrand, { text: 'Acme', initials: 'A', href: '/' }) })
+    ]))
+  })
+}
+
+it.each(['', 'nav-transparent', 'nav-island'])('turns solid and shows the title once stuck: %s', async (customClass) => {
+  await page.viewport(1200, 700)
+  const root = await mountPage({ sticky: true, customClass })
+  const bar = get(root, '.navbar')
+  const title = get(root, '.page-title')
+  await expect.poll(() => title.getBoundingClientRect().width).toBe(0)
+  expect(getComputedStyle(bar).backgroundColor).not.toBe('rgb(1, 2, 3)')
+
+  window.scrollTo(0, 400)
+  await expect.poll(() => getComputedStyle(bar).backgroundColor).toBe('rgb(1, 2, 3)')
+  await expect.poll(() => getComputedStyle(title).opacity).toBe('1')
+  expect(title.getBoundingClientRect().width).toBeGreaterThan(40)
+  window.scrollTo(0, 0)
+})
+
+it('always shows the title when it is not sticky', async () => {
+  const root = await mountPage({})
+  expect(getComputedStyle(get(root, '.page-title')).opacity).toBe('1')
+  expect(getComputedStyle(get(root, '.page-title')).visibility).toBe('visible')
+})
+
+it('cuts a long title on mobile without shrinking the avatar', async () => {
+  await page.viewport(375, 700)
+  const root = await mount(UiNavbar, { fluid: true }, {
+    default: () => [
+      h(UiNavbarToggle, { showToggleButton: true }),
+      h(UiNavbarTitle, { title: 'A very long page title that needs cutting' }, { brand: () => h(UiNavbarBrand, { text: 'Acme', href: '/' }) }),
+      h(UiNavbarMobileMenu, null, () => h(UiNavbarAvatar, { src: LOGO, size: 'sm' }))
+    ]
+  })
+  expect(get(root, '.navbar-sm-avatar-wrapper img').getBoundingClientRect().width).toBe(32)
+  expect(get(root, '.navbar').scrollWidth).toBeLessThanOrEqual(375)
+})
+
+it('centers the brand on mobile and fits a short title once stuck', async () => {
+  await page.viewport(375, 700)
+  const root = await mount({
+    render: () => h('div', { style: 'block-size: 3000px' }, h(UiNavbar, { sticky: true, fluid: true }, () => [
+      h(UiNavbarToggle, { showToggleButton: true }),
+      h(UiNavbarTitle, { title: 'Settings' }, { brand: () => h(UiNavbarBrand, { text: 'Acme', initials: 'A', href: '/' }) }),
+      h(UiNavbarMobileMenu, null, () => h(UiNavbarAvatar, { src: LOGO, size: 'sm' }))
+    ]))
+  })
+  const title = get(root, '.page-title')
+  const offCenter = () => {
+    const box = get(root, '.nav-title').getBoundingClientRect()
+    return Math.abs(box.left + box.width / 2 - 375 / 2)
+  }
+  expect(offCenter()).toBeLessThan(10)
+
+  window.scrollTo(0, 400)
+  await expect.poll(() => getComputedStyle(title).opacity).toBe('1')
+  expect(title.getBoundingClientRect().width).toBeGreaterThan(60)
+  expect(title.scrollWidth).toBeLessThanOrEqual(title.clientWidth)
+  expect(offCenter()).toBeLessThan(10)
+  window.scrollTo(0, 0)
+})
+
+it('draws a border that follows the layout token', async () => {
+  const root = await mount(UiNavbar, { bordered: true, style: '--cffy-outline-layout: rgb(4, 5, 6)' })
+  expect(getComputedStyle(get(root, '.navbar')).borderBottom).toBe('1px solid rgb(4, 5, 6)')
+})
+
+it.each([{ initials: 'A' }, { logo: LOGO }])('puts the brand media in the link: %o', async (media) => {
+  const root = await mount(UiNavbar, {}, { default: () => [h(UiNavbarBrand, { text: 'Acme', href: '/', ...media })] })
+  const link = get(root, '.navbar-logo')
+  expect(link.querySelector('.initials-navbar, img')).not.toBeNull()
+  expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(24)
+})
+
+it('names a brand that is only a logo', async () => {
+  const root = await mount(UiNavbarBrand, { logo: LOGO, href: '/' })
+  expect(get(root, 'a').hasAttribute('aria-label')).toBe(false)
+  expect(get<HTMLImageElement>(root, 'a img').alt).toBe('Brand logo')
+})
+
+it('keeps the brand media next to a custom link', async () => {
+  const root = await mount(UiNavbarBrand, { text: 'Acme', initials: 'A' }, { link: () => [h('a', { href: '/' }, 'Custom')] })
+  expect(root.querySelectorAll('.initials-navbar')).toHaveLength(1)
+  expect(root.querySelectorAll('a')).toHaveLength(1)
+})
+
+it('highlights an active link and skips a disabled one', async () => {
+  await page.viewport(1200, 700)
+  const root = await mount(UiNavbar, {}, {
+    default: () => [h(UiNavbarCollapse, null, () => h(UiNavbarNav, null, () => [
+      h(UiNavbarLink, { text: 'Docs', href: '#docs' }),
+      h(UiNavbarLink, { text: 'Off', as: RouterLink, to: '#off', disabled: true }),
+      h(UiNavbarLink, { text: 'Pricing', as: RouterLink, to: '#pricing', active: true })
+    ]))]
+  })
+  const [docs, off, pricing] = root.querySelectorAll<HTMLElement>('.nav-link')
+  expect(getComputedStyle(pricing!).color).not.toBe(getComputedStyle(docs!).color)
+  expect(off!.hasAttribute('href')).toBe(false)
+  expect(off!.getAttribute('aria-disabled')).toBe('true')
+  docs!.focus()
+  await userEvent.tab()
+  expect(document.activeElement).toBe(pricing)
+})
+
+it('shows initials in the avatar until there is a photo', async () => {
+  const initials = await mount(UiNavbarAvatar, { initials: 'GG', alt: 'Account' })
+  expect(get(initials, '[role="button"]').getAttribute('aria-label')).toBe('Account')
+  expect(get(initials, '.initials-avatar').textContent).toBe('GG')
+  const photo = await mount(UiNavbarAvatar, { initials: 'GG', src: LOGO })
+  expect(photo.querySelector('.initials-avatar')).toBeNull()
+})
+
+it('styles the avatar like UiAvatar', async () => {
+  const props = { initials: 'GG', alt: 'Account', size: 'navbar', color: 'secondary', variant: 'filled', status: 'online', maskShape: 'gem' }
+  const button = await mount(UiNavbarAvatar, props)
+  const avatar = await mount(UiAvatar, props)
+  expect(get(button, '[role="button"]').innerHTML).toBe(avatar.innerHTML)
+})

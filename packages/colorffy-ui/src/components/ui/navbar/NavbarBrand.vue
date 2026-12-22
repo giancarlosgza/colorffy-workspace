@@ -28,7 +28,7 @@ const isExternalLink = computed(() => {
 const linkProps = computed(() => {
   const baseProps = {
     'class': 'navbar-logo',
-    'aria-label': props.text
+    'aria-label': props.text || undefined
   }
 
   const target = linkTarget.value
@@ -53,33 +53,45 @@ const linkProps = computed(() => {
 
 <template>
   <div class="navbar-brand" :class="customClass">
-    <!-- Initials avatar -->
-    <span
-      v-if="initials && !logo"
-      class="initials-avatar initials-navbar"
-      v-text="initials"
-    />
-
-    <!-- Logo image -->
-    <img
-      v-else-if="logo"
-      :src="logo"
-      class="navbar-logo-img"
-      :alt="l10n.brandAlt"
-    >
+    <!-- Custom link -->
+    <template v-if="$slots.link">
+      <span
+        v-if="initials && !logo"
+        class="initials-avatar initials-navbar"
+        v-text="initials"
+      />
+      <img
+        v-else-if="logo"
+        :src="logo"
+        class="navbar-logo-img"
+        :alt="l10n.brandAlt"
+      >
+      <slot
+        name="link"
+        :link-target="linkTarget"
+        :brand-text="text"
+      />
+    </template>
 
     <!-- Brand link -->
-    <slot
-      name="link"
-      :link-target="linkTarget"
-      :brand-text="text"
+    <component
+      :is="props.as"
+      v-else
+      v-bind="linkProps"
     >
-      <component
-        :is="props.as"
-        v-bind="linkProps"
+      <span
+        v-if="initials && !logo"
+        class="initials-avatar initials-navbar"
+        :aria-hidden="text ? 'true' : undefined"
+        v-text="initials"
+      />
+      <img
+        v-else-if="logo"
+        :src="logo"
+        class="navbar-logo-img"
+        :alt="text ? '' : l10n.brandAlt"
       >
-        {{ text }}
-      </component>
-    </slot>
+      {{ text }}
+    </component>
   </div>
 </template>

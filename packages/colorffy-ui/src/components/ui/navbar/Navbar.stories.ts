@@ -19,7 +19,8 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     sticky: { control: 'boolean' },
-    fluid: { control: 'boolean' }
+    fluid: { control: 'boolean' },
+    bordered: { control: 'boolean' }
   },
   decorators: [
     () => ({
@@ -137,6 +138,49 @@ export const WithAvatar: Story = {
                 :alt="user.displayName"
                 size="navbar"
               />
+            </UiNavbarItem>
+          </template>
+        </UiNavbarCollapse>
+      </UiNavbar>
+    `
+  })
+}
+
+export const WithInitials: Story = {
+  args: {
+    sticky: true,
+    fluid: true,
+    bordered: true
+  },
+  render: args => ({
+    components: {
+      UiNavbar,
+      UiNavbarBrand,
+      UiNavbarTitle,
+      UiNavbarAvatar,
+      UiNavbarMobileMenu,
+      UiNavbarCollapse,
+      UiNavbarItem
+    },
+    setup() {
+      return { args }
+    },
+    template: `
+      <UiNavbar v-bind="args">
+        <UiNavbarTitle title="Dashboard">
+          <template #brand>
+            <UiNavbarBrand text="Admin" initials="A" to="/" />
+          </template>
+        </UiNavbarTitle>
+
+        <UiNavbarMobileMenu>
+          <UiNavbarAvatar initials="JD" color="secondary" variant="filled" status="online" alt="Account" size="sm" />
+        </UiNavbarMobileMenu>
+
+        <UiNavbarCollapse>
+          <template #end>
+            <UiNavbarItem>
+              <UiNavbarAvatar initials="JD" color="secondary" variant="filled" status="online" alt="Account" />
             </UiNavbarItem>
           </template>
         </UiNavbarCollapse>

@@ -199,7 +199,7 @@ In custom CSS alongside Colorffy, use these tokens (e.g. `border-radius: var(--c
 ### Border Colors
 Group tokens for surfaces without an outline variant; `transparent` removes the lines:
 - `--cffy-outline-overlay`: dialogs, popovers, popover menus, dropdowns, listboxes, date popup
-- `--cffy-outline-layout`: sidebar (edge, child line) and footer; unset by default, falls back to `--cffy-outline-surface`; rail dividers always use `--cffy-outline-surface`
+- `--cffy-outline-layout`: sidebar (edge, child line), `bordered` navbar and footer; unset by default, falls back to `--cffy-outline-surface`; rail dividers always use `--cffy-outline-surface`
 - `--cffy-outline-surface`: cards, tables, dividers, lists; `--cffy-outline-button` / `--cffy-outline-text-field`: buttons and fields
 
 A component hook (`--cffy-popover-border-color`) wins over them.

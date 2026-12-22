@@ -2,11 +2,18 @@
 import type { INavbarAvatarEmits, INavbarAvatarProps } from '@/types/navbar'
 import { computed } from 'vue'
 import { useLabels } from '@/composables/useColorffyConfig'
+import UiAvatar from '../image/Avatar.vue'
 
 /** Props */
 const props = withDefaults(defineProps<INavbarAvatarProps>(), {
   src: null,
+  initials: null,
   size: 'navbar',
+  maskShape: null,
+  maskStretch: false,
+  status: null,
+  color: null,
+  variant: null,
   customClass: null
 })
 
@@ -34,23 +41,16 @@ const altText = computed(() => props.alt ?? l10n.value.avatarAlt)
     @keydown.enter.prevent="$emit('click')"
     @keydown.space.prevent="$emit('click')"
   >
-    <img
-      v-if="src"
-      :src="src"
-      class="img-fluid img-avatar"
-      :class="{
-        'avatar-sm': size === 'sm',
-        'avatar-navbar': size === 'navbar',
-      }"
+    <UiAvatar
+      :src="src ?? undefined"
       :alt="altText"
-    >
-    <span
-      v-else
-      class="img-avatar avatar-placeholder"
-      :class="{
-        'avatar-sm': size === 'sm',
-        'avatar-navbar': size === 'navbar',
-      }"
+      :size
+      :initials
+      :color
+      :variant
+      :status
+      :mask-shape="maskShape"
+      :mask-stretch="maskStretch"
     />
   </span>
 </template>
