@@ -49,6 +49,7 @@ const linkProps = computed(() => {
   ]
 
   const baseProps = {
+    'id': props.id || undefined,
     'class': baseClasses,
     'aria-current': props.active ? 'page' : undefined,
     'aria-disabled': props.disabled || undefined,
