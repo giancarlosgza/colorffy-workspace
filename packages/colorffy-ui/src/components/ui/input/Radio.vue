@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { IRadioInputEmits, IRadioInputProps } from '@/types/input'
 import { computed, useId, watch } from 'vue'
+import { useFieldFeedback } from '@/composables/useFieldFeedback'
+import FieldFeedback from './FieldFeedback.vue'
 
 /** Props */
 const props = withDefaults(defineProps<IRadioInputProps>(), {
@@ -11,12 +13,15 @@ const props = withDefaults(defineProps<IRadioInputProps>(), {
   optionValue: null,
   modelValue: null,
   errorMessages: () => [],
+  optionalLabel: false,
+  caption: null,
   customClass: null,
   disabled: false,
   required: false,
   size: null,
   hideLabel: false,
-  inline: true
+  inline: true,
+  color: null
 })
 
 /** Emits */
@@ -27,12 +32,12 @@ const model = defineModel<string | number | null>('modelValue', { default: null 
 
 /** Data */
 const labelId = useId()
-const baseId = computed(() => props.id ?? undefined)
+
+/** Composables */
+const { baseId, hasErrors, describedBy, feedback } = useFieldFeedback(props)
 
 /** Computed */
-const groupName = computed(() => (baseId.value ? `radio-${baseId.value}` : undefined))
-const hasErrors = computed(() => props.errorMessages?.length > 0)
-const describedById = computed(() => (hasErrors.value && props.id ? `${props.id}-error-0` : undefined))
+const groupName = computed(() => `radio-${baseId.value}`)
 const groupClasses = computed(() => [
   'form-group',
   { 'form-invalid': hasErrors.value }
@@ -47,7 +52,8 @@ const optionsWrapperClasses = computed(() => [
 const checkClasses = computed(() => [
   'form-check',
   'mb-0',
-  props.size ? `form-${props.size}` : ''
+  props.size ? `form-${props.size}` : '',
+  props.color ? `form-check-${props.color}` : ''
 ])
 const checkLabelClasses = computed(() => [
   'form-check-label'
@@ -87,7 +93,7 @@ watch(model, (value) => {
       :class="optionsWrapperClasses"
       role="radiogroup"
       :aria-labelledby="label ? labelId : undefined"
-      :aria-describedby="describedById"
+      :aria-describedby="describedBy"
     >
       <div
         v-for="(option, index) in options"
@@ -96,7 +102,7 @@ watch(model, (value) => {
       >
         <!-- Input -->
         <input
-          :id="baseId ? `${baseId}-${index}` : undefined"
+          :id="`${baseId}-${index}`"
           v-model="model"
           :class="radioInputClasses"
           :name="groupName"
@@ -106,7 +112,7 @@ watch(model, (value) => {
           :required="required"
         >
         <label
-          :for="baseId ? `${baseId}-${index}` : undefined"
+          :for="`${baseId}-${index}`"
           :class="checkLabelClasses"
         >
           {{ optionLabel ? getField(option, optionLabel) : option }}
@@ -115,12 +121,10 @@ watch(model, (value) => {
     </div>
 
     <!-- Feedback -->
-    <p
-      v-if="hasErrors"
-      :id="describedById"
-      class="invalid-feedback"
-    >
-      {{ errorMessages?.[0] }}
-    </p>
+    <FieldFeedback v-bind="feedback">
+      <template v-if="$slots.caption" #default>
+        <slot name="caption" />
+      </template>
+    </FieldFeedback>
   </div>
 </template>

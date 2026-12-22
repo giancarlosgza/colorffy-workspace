@@ -2,6 +2,8 @@
 import type { ISelectInputEmits, ISelectInputProps } from '@/types/input'
 import { computed, watch } from 'vue'
 import { useLabels } from '@/composables/useColorffyConfig'
+import { useFieldFeedback } from '@/composables/useFieldFeedback'
+import FieldFeedback from './FieldFeedback.vue'
 
 /** Props */
 const props = withDefaults(defineProps<ISelectInputProps>(), {
@@ -15,6 +17,7 @@ const props = withDefaults(defineProps<ISelectInputProps>(), {
   disabled: false,
   required: false,
   optionalLabel: false,
+  caption: null,
   variant: null,
   rounded: false,
   customClass: null,
@@ -30,14 +33,11 @@ const model = defineModel<string | number | Record<string, unknown> | null>('mod
 
 /** Labels */
 const l10n = useLabels('select')
-const l10nCommon = useLabels('common')
 
-/** Data */
-const selectId = computed(() => props.id ?? undefined)
+/** Composables */
+const { baseId, hasErrors, describedBy, feedback } = useFieldFeedback(props)
 
 /** Computed */
-const hasErrors = computed(() => props.errorMessages?.length > 0)
-const describedById = computed(() => (hasErrors.value && props.id ? `${props.id}-error-0` : undefined))
 const placeholderText = computed(() => props.placeholder ?? l10n.value.placeholder)
 const groupClasses = computed(() => [
   'form-group',
@@ -79,20 +79,20 @@ watch(model, (value) => {
   <div :class="groupClasses">
     <!-- Input -->
     <label
-      :for="selectId"
+      :for="baseId"
       :class="labelClasses"
     >
       {{ label }}{{ required ? ' *' : '' }}
     </label>
     <select
-      :id="selectId"
+      :id="baseId"
       v-model="model"
       :class="selectClasses"
       :placeholder="placeholderText"
       :disabled="disabled"
       :required="required"
       :aria-invalid="hasErrors || undefined"
-      :aria-describedby="describedById"
+      :aria-describedby="describedBy"
     >
       <option
         :value="null"
@@ -110,18 +110,10 @@ watch(model, (value) => {
     </select>
 
     <!-- Feedback -->
-    <p
-      v-if="hasErrors"
-      :id="describedById"
-      class="invalid-feedback"
-    >
-      {{ errorMessages?.[0] }}
-    </p>
-    <p
-      v-else-if="optionalLabel"
-      class="caption text-muted mt-1"
-    >
-      {{ l10nCommon.optional }}
-    </p>
+    <FieldFeedback v-bind="feedback">
+      <template v-if="$slots.caption" #default>
+        <slot name="caption" />
+      </template>
+    </FieldFeedback>
   </div>
 </template>

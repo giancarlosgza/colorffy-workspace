@@ -229,7 +229,7 @@
     }
 
     // ==========================================================================
-    // LIST GROUP VARIANTS (FLUSH, LOW-CONTRAST)
+    // LIST GROUP VARIANTS (FLUSH, LOW-CONTRAST, PANE)
     // ==========================================================================
     &.list-group-flush {
       --_list-bg-color: transparent;
@@ -253,6 +253,10 @@
     &.list-group-low-contrast {
       --_list-bg-color: var(--cffy-surface-container-low);
       --_list-icon-bg-color: var(--cffy-surface-body-pane);
+    }
+
+    &.list-group-pane {
+      --_list-bg-color: var(--cffy-surface-body-pane);
     }
 
     // ==========================================================================

@@ -80,5 +80,8 @@ function onKeydown(event: KeyboardEvent): void {
         </template>
       </UiButton>
     </template>
+    <template v-if="$slots.caption" #caption>
+      <slot name="caption" />
+    </template>
   </UiInputText>
 </template>

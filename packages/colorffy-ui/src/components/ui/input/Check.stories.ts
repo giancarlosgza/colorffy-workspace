@@ -7,7 +7,9 @@ const meta: Meta<typeof UiInputCheck> = {
   tags: ['autodocs'],
   argTypes: {
     label: { control: 'text' },
-    type: { control: 'text' }
+    type: { control: 'text' },
+    variant: { control: 'select', options: [null, 'switch'] },
+    color: { control: 'select', options: [null, 'primary', 'secondary', 'accent', 'neutral', 'success', 'warning', 'danger', 'info'] }
   }
 }
 
@@ -63,4 +65,24 @@ export const Multiple: Story = {
       </div>
     `
   })
+}
+
+export const Colors: Story = {
+  render: () => ({
+    components: { UiInputCheck },
+    template: `
+      <div>
+        <UiInputCheck label="Published" variant="switch" color="success" :model-value="true" />
+        <UiInputCheck label="Maintenance mode" variant="switch" color="warning" :model-value="true" />
+        <UiInputCheck label="Delete all files as well" color="danger" :model-value="true" />
+      </div>
+    `
+  })
+}
+
+export const WithCaption: Story = {
+  args: {
+    label: 'Weekly report',
+    caption: 'Sent every Monday morning.'
+  }
 }

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { ITextareaInputEmits, ITextareaInputProps } from '@/types/input'
 import { computed, watch } from 'vue'
-import { useLabels } from '@/composables/useColorffyConfig'
+import { useFieldFeedback } from '@/composables/useFieldFeedback'
+import FieldFeedback from './FieldFeedback.vue'
 
 /** Props */
 const props = withDefaults(defineProps<ITextareaInputProps>(), {
@@ -16,6 +17,7 @@ const props = withDefaults(defineProps<ITextareaInputProps>(), {
   readonly: false,
   autofocus: false,
   optionalLabel: false,
+  caption: null,
   rows: 4,
   cols: undefined,
   resize: 'vertical',
@@ -32,15 +34,10 @@ const emit = defineEmits<ITextareaInputEmits>()
 /** Model */
 const model = defineModel<string | null>('modelValue', { default: null })
 
-/** Labels */
-const l10nCommon = useLabels('common')
-
-/** Data */
-const inputId = computed(() => props.id ?? undefined)
+/** Composables */
+const { baseId, hasErrors, describedBy, feedback } = useFieldFeedback(props)
 
 /** Computed */
-const hasErrors = computed(() => props.errorMessages?.length > 0)
-const describedById = computed(() => (hasErrors.value && props.id ? `${props.id}-error-0` : undefined))
 const placeholderText = computed(() => props.placeholder ?? undefined)
 const textareaStyle = computed(() => ({
   resize: props.resize
@@ -80,13 +77,13 @@ watch(model, (value) => {
   <div :class="groupClasses">
     <!-- Input -->
     <label
-      :for="inputId"
+      :for="baseId"
       :class="labelClasses"
     >
       {{ label }}{{ required ? ' *' : '' }}
     </label>
     <textarea
-      :id="inputId"
+      :id="baseId"
       v-model="model"
       :class="textareaClasses"
       :maxlength="maxlength"
@@ -99,22 +96,14 @@ watch(model, (value) => {
       :autofocus="autofocus"
       :style="textareaStyle"
       :aria-invalid="hasErrors || undefined"
-      :aria-describedby="describedById"
+      :aria-describedby="describedBy"
     />
 
     <!-- Feedback -->
-    <p
-      v-if="hasErrors"
-      :id="describedById"
-      class="invalid-feedback"
-    >
-      {{ errorMessages?.[0] }}
-    </p>
-    <p
-      v-else-if="optionalLabel"
-      class="caption text-muted mt-1"
-    >
-      {{ l10nCommon.optional }}
-    </p>
+    <FieldFeedback v-bind="feedback">
+      <template v-if="$slots.caption" #default>
+        <slot name="caption" />
+      </template>
+    </FieldFeedback>
   </div>
 </template>

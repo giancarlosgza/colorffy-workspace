@@ -4,9 +4,11 @@ import type { ComboboxValue, IComboboxInputEmits, IComboboxInputProps } from '@/
 import { computed, nextTick, onBeforeUnmount, ref, shallowReactive, useId, watch } from 'vue'
 import { useAnchoredPopup } from '@/composables/useAnchoredPopup'
 import { formatLabel, useLabels } from '@/composables/useColorffyConfig'
+import { useFieldFeedback } from '@/composables/useFieldFeedback'
 import { normalizeText, useListbox } from '@/composables/useListbox'
 import UiButton from '../button/Button.vue'
 import UiIconMaterial from '../icon/Material.vue'
+import FieldFeedback from './FieldFeedback.vue'
 
 /** Props */
 const props = withDefaults(defineProps<IComboboxInputProps>(), {
@@ -18,6 +20,7 @@ const props = withDefaults(defineProps<IComboboxInputProps>(), {
   required: false,
   readonly: false,
   optionalLabel: false,
+  caption: null,
   variant: null,
   rounded: false,
   customClass: null,
@@ -45,7 +48,6 @@ const model = defineModel<ComboboxValue | null>('modelValue', { default: null })
 
 /** Labels */
 const l10n = useLabels('combobox')
-const l10nCommon = useLabels('common')
 
 /** Data */
 const uid = useId()
@@ -64,6 +66,7 @@ const labelId = computed(() => `${fieldId.value}-label`)
 const listboxId = computed(() => `${fieldId.value}-listbox`)
 
 /** Composables */
+const { hasErrors, describedBy, feedback } = useFieldFeedback(props, fieldId)
 const { isOpen, isAnchored, anchorName, open, close } = useAnchoredPopup(anchorRef, popupRef)
 const listbox = useListbox({
   id: () => listboxId.value,
@@ -80,8 +83,6 @@ const { groups, visible, activeItem, optionId, scrollToActive } = listbox
 const emptyLabel = computed(() => props.emptyText ?? l10n.value.empty)
 const clearText = computed(() => props.clearLabel ?? l10n.value.clear)
 const toggleText = computed(() => props.toggleLabel ?? l10n.value.toggle)
-const hasErrors = computed(() => props.errorMessages?.length > 0)
-const describedById = computed(() => (hasErrors.value ? `${fieldId.value}-error-0` : undefined))
 const isLocked = computed(() => props.disabled || props.readonly)
 const selectedItem = computed(() => listbox.items.value.find(item => Object.is(item.value, model.value)) ?? null)
 const selectedLabel = computed(() => {
@@ -121,7 +122,7 @@ const fieldAria = computed(() => ({
   'aria-controls': isOpen.value ? listboxId.value : undefined,
   'aria-activedescendant': isOpen.value && currentItem.value ? optionId(currentItem.value) : undefined,
   'aria-invalid': hasErrors.value || undefined,
-  'aria-describedby': describedById.value
+  'aria-describedby': describedBy.value
 }))
 
 /** Methods */
@@ -419,19 +420,11 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
     </div>
 
     <!-- Feedback -->
-    <p
-      v-if="hasErrors"
-      :id="describedById"
-      class="invalid-feedback"
-    >
-      {{ errorMessages?.[0] }}
-    </p>
-    <p
-      v-else-if="optionalLabel"
-      class="caption text-muted mt-1"
-    >
-      {{ l10nCommon.optional }}
-    </p>
+    <FieldFeedback v-bind="feedback">
+      <template v-if="$slots.caption" #default>
+        <slot name="caption" />
+      </template>
+    </FieldFeedback>
 
     <span class="visually-hidden" aria-live="polite">{{ announcement }}</span>
 

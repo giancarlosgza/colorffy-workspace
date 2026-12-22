@@ -553,6 +553,7 @@ onMounted(() => {
               id="new-project-labels"
               v-model="draft.labels"
               label="Labels"
+              caption="Up to 5, to filter the project list."
               placeholder="Pick or create labels"
               :options="labelOptions"
               free-text

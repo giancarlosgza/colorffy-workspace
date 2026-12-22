@@ -2,20 +2,21 @@ import type { ClassValue } from '@/types/shared'
 
 export type ListClassName = ClassValue
 
-export type ListVariant = 'flush' | 'low-contrast'
+export type ListVariant = 'flush' | 'low-contrast' | 'pane'
 export type ListSize = 'sm' | 'md'
 
 /**
  * Interface props for the List group component.
  * Notes:
- * - Use `variant` to switch surface style ('flush' | 'low-contrast').
+ * - Use `variant` to switch surface style ('flush' | 'low-contrast' | 'pane').
  * - Use `size` for scalable sizing ('sm' | 'md').
  * - `isInteractive` enables hover/active styles provided by the design system.
  * - Prefer optional props over explicit null checks; `customClass` supports string, array, or object maps.
  */
 export interface IListGroupProps {
   /**
-   * Surface variant for the list group.
+   * Surface variant for the list group. 'pane' matches the surface of a pane
+   * card, for a list placed on the page background.
    * Accepts documented variants or a custom string. Can be null.
    */
   variant?: ListVariant | (string & {}) | null

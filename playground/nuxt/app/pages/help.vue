@@ -342,7 +342,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
           />
         </div>
         <div class="col-12 col-lg-8">
-          <UiAccordionGroup>
+          <UiAccordionGroup variant="pane">
             <UiAccordion
               v-for="faq in faqs"
               :id="faq.id"

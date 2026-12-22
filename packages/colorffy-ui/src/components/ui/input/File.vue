@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { IFileInputEmits, IFileInputProps } from '@/types/input'
 import { computed, ref, toRefs, watch } from 'vue'
-import { useLabels } from '@/composables/useColorffyConfig'
+import { useFieldFeedback } from '@/composables/useFieldFeedback'
 import UiIconMaterial from '../icon/Material.vue'
+import FieldFeedback from './FieldFeedback.vue'
 
 /** Props */
 const props = withDefaults(defineProps<IFileInputProps>(), {
@@ -16,6 +17,7 @@ const props = withDefaults(defineProps<IFileInputProps>(), {
   required: false,
   readonly: false,
   optionalLabel: false,
+  caption: null,
   variant: null,
   rounded: false,
   customClass: null,
@@ -29,17 +31,14 @@ const emit = defineEmits<IFileInputEmits>()
 /** Model */
 const model = defineModel<File | null>('modelValue', { default: null })
 
-/** Labels */
-const l10nCommon = useLabels('common')
-
 /** Data */
 const inputRef = ref<HTMLInputElement | null>(null)
 const { label, inputLabel } = toRefs(props)
-const inputId = computed(() => props.id ?? undefined)
+
+/** Composables */
+const { baseId, hasErrors, describedBy, feedback } = useFieldFeedback(props)
 
 /** Computed */
-const hasErrors = computed(() => props.errorMessages?.length > 0)
-const describedById = computed(() => (hasErrors.value && props.id ? `${props.id}-error-0` : undefined))
 const groupClasses = computed(() => [
   'input-file-group',
   { 'form-invalid': hasErrors.value }
@@ -84,7 +83,7 @@ watch(model, (file) => {
     <div :class="groupClasses">
       <!-- Label -->
       <label
-        :for="inputId"
+        :for="baseId"
         :class="labelClasses"
       >
         {{ label }}{{ props.required ? ' *' : '' }}
@@ -92,14 +91,14 @@ watch(model, (file) => {
       <div :class="dropboxClasses">
         <!-- Input -->
         <input
-          :id="inputId"
+          :id="baseId"
           ref="inputRef"
           :class="fileClasses"
           type="file"
           :disabled="disabled"
           :required="required"
           :aria-invalid="hasErrors || undefined"
-          :aria-describedby="describedById"
+          :aria-describedby="describedBy"
           @input="handleInput"
         >
 
@@ -121,19 +120,11 @@ watch(model, (file) => {
       </div>
 
       <!-- Feedback -->
-      <p
-        v-if="hasErrors"
-        :id="describedById"
-        class="invalid-feedback"
-      >
-        {{ errorMessages?.[0] }}
-      </p>
-      <p
-        v-else-if="optionalLabel"
-        class="caption text-muted mt-1"
-      >
-        {{ l10nCommon.optional }}
-      </p>
+      <FieldFeedback v-bind="feedback">
+        <template v-if="$slots.caption" #default>
+          <slot name="caption" />
+        </template>
+      </FieldFeedback>
     </div>
   </div>
 </template>

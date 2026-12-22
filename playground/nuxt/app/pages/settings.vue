@@ -927,6 +927,7 @@ onBeforeUnmount(() => {
               id="quiet-hours"
               v-model="quietHoursOn"
               variant="switch"
+              color="success"
               label="Pause notifications on weeknights"
               class="mb-4"
             />

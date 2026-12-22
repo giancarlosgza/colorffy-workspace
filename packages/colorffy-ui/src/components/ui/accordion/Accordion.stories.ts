@@ -120,6 +120,18 @@ export const TransparentGroup: Story = {
   })
 }
 
+export const PaneGroup: Story = {
+  render: () => ({
+    components: { UiAccordionGroup, UiAccordion },
+    template: `
+      <UiAccordionGroup variant="pane">
+        <UiAccordion title="Pane item 1" name="pane" text="Content on the surface of a pane card" />
+        <UiAccordion title="Pane item 2" name="pane" text="Content on the surface of a pane card" />
+      </UiAccordionGroup>
+    `
+  })
+}
+
 export const SmallSize: Story = {
   render: () => ({
     components: { UiAccordionGroup, UiAccordion },

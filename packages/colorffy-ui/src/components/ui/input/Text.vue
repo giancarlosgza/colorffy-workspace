@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { ITextInputEmits, ITextInputProps } from '@/types/input'
 import { computed, watch } from 'vue'
-import { useLabels } from '@/composables/useColorffyConfig'
+import { useFieldFeedback } from '@/composables/useFieldFeedback'
+import FieldFeedback from './FieldFeedback.vue'
 
 /** Props */
 const props = withDefaults(defineProps<ITextInputProps>(), {
@@ -17,6 +18,7 @@ const props = withDefaults(defineProps<ITextInputProps>(), {
   readonly: false,
   autofocus: false,
   optionalLabel: false,
+  caption: null,
   min: null,
   max: null,
   variant: null,
@@ -34,11 +36,8 @@ const emit = defineEmits<ITextInputEmits>()
 /** Model */
 const model = defineModel<string | number | null>('modelValue', { default: null })
 
-/** Labels */
-const l10nCommon = useLabels('common')
-
-/** Data */
-const inputId = computed(() => props.id ?? undefined)
+/** Composables */
+const { baseId, hasErrors, describedBy, feedback } = useFieldFeedback(props)
 
 /** Computed */
 const inputModel = computed<string | number | null>({
@@ -56,8 +55,6 @@ const inputModel = computed<string | number | null>({
     model.value = Number.isNaN(num) ? null : num
   }
 })
-const hasErrors = computed(() => props.errorMessages?.length > 0)
-const describedById = computed(() => (hasErrors.value && props.id ? `${props.id}-error-0` : undefined))
 const placeholderText = computed(() => props.placeholder ?? undefined)
 const minValue = computed(() => (props.type === 'number' ? props.min ?? undefined : undefined))
 const maxValue = computed(() => (props.type === 'number' ? props.max ?? undefined : undefined))
@@ -86,7 +83,7 @@ const inputClasses = computed(() => {
   return classes
 })
 const inputAttrs = computed(() => ({
-  'id': inputId.value,
+  'id': baseId.value,
   'class': inputClasses.value,
   'type': props.type,
   'maxlength': props.maxlength,
@@ -99,7 +96,7 @@ const inputAttrs = computed(() => ({
   'autofocus': props.autofocus,
   'autocomplete': props.autocomplete ?? undefined,
   'aria-invalid': hasErrors.value || undefined,
-  'aria-describedby': describedById.value
+  'aria-describedby': describedBy.value
 }))
 
 /** Watchers */
@@ -112,7 +109,7 @@ watch(model, (value) => {
   <div :class="groupClasses">
     <!-- Input -->
     <label
-      :for="inputId"
+      :for="baseId"
       :class="labelClasses"
     >
       {{ label }}{{ required ? ' *' : '' }}
@@ -146,18 +143,10 @@ watch(model, (value) => {
     >
 
     <!-- Feedback -->
-    <p
-      v-if="hasErrors"
-      :id="describedById"
-      class="invalid-feedback"
-    >
-      {{ errorMessages?.[0] }}
-    </p>
-    <p
-      v-else-if="optionalLabel"
-      class="caption text-muted mt-1"
-    >
-      {{ l10nCommon.optional }}
-    </p>
+    <FieldFeedback v-bind="feedback">
+      <template v-if="$slots.caption" #default>
+        <slot name="caption" />
+      </template>
+    </FieldFeedback>
   </div>
 </template>

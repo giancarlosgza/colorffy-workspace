@@ -20,9 +20,11 @@ import {
   withTimeInputValue
 } from '@/composables/useCalendarDates'
 import { formatLabel, useLabels } from '@/composables/useColorffyConfig'
+import { useFieldFeedback } from '@/composables/useFieldFeedback'
 import UiButton from '../button/Button.vue'
 import UiCalendar from '../calendar/Calendar.vue'
 import UiIconMaterial from '../icon/Material.vue'
+import FieldFeedback from './FieldFeedback.vue'
 
 /** Interfaces */
 type DateValue = Date | IDateRange | Date[] | null
@@ -45,6 +47,7 @@ const props = withDefaults(defineProps<IDateInputProps>(), {
   required: false,
   readonly: false,
   optionalLabel: false,
+  caption: null,
   variant: null,
   rounded: false,
   customClass: null,
@@ -76,7 +79,6 @@ const emit = defineEmits<IDateInputEmits>()
 const model = defineModel<DateValue>('modelValue', { default: null })
 
 /** Labels */
-const l10nCommon = useLabels('common')
 const l10nCalendar = useLabels('calendar', () => props.labels)
 const l10nDate = useLabels('dateInput', () => props.labels)
 const l10nPresets = useLabels('datePresets')
@@ -97,6 +99,7 @@ const labelId = computed(() => `${fieldId.value}-label`)
 const popupId = computed(() => `${fieldId.value}-popup`)
 
 /** Composables */
+const { hasErrors, describedBy, feedback } = useFieldFeedback(props, fieldId)
 const { isOpen, isAnchored, anchorName, open, close } = useAnchoredPopup(anchorRef, popupRef, { shouldPlace: () => !isSheet() })
 const resolvedLocale = useCalendarLocale(() => props.locale)
 
@@ -119,8 +122,6 @@ const monthCount = computed(() => props.months ?? (isRange.value ? 2 : 1))
 const useConfirm = computed(() => props.confirm ?? (hasTime.value || isMultiple.value || (isRange.value && props.presets.length > 0)))
 const showRangeFields = computed(() => isRange.value && (hasTime.value || !isField.value))
 const isLocked = computed(() => props.disabled || props.readonly)
-const hasErrors = computed(() => props.errorMessages?.length > 0)
-const describedById = computed(() => (hasErrors.value ? `${fieldId.value}-error-0` : undefined))
 const dialogName = computed(() => props.label || text.value.toggle)
 const timeParts = computed<Intl.DateTimeFormatOptions>(() => {
   if (!hasTime.value)
@@ -676,7 +677,7 @@ onBeforeUnmount(() => {
         :aria-expanded="isOpen"
         :aria-controls="isOpen ? popupId : undefined"
         :aria-invalid="hasErrors || undefined"
-        :aria-describedby="describedById"
+        :aria-describedby="describedBy"
         @input="onInput"
         @keydown="onFieldKeydown"
         @click="openPopup(false)"
@@ -741,7 +742,7 @@ onBeforeUnmount(() => {
         :aria-controls="isOpen ? popupId : undefined"
         :aria-label="label ? `${label}: ${buttonText}` : undefined"
         :aria-invalid="hasErrors || undefined"
-        :aria-describedby="describedById"
+        :aria-describedby="describedBy"
         @click="togglePopup"
       >
         <template #icon>
@@ -751,19 +752,11 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- Feedback -->
-    <p
-      v-if="hasErrors"
-      :id="describedById"
-      class="invalid-feedback"
-    >
-      {{ errorMessages?.[0] }}
-    </p>
-    <p
-      v-else-if="optionalLabel"
-      class="caption text-muted mt-1"
-    >
-      {{ l10nCommon.optional }}
-    </p>
+    <FieldFeedback v-bind="feedback">
+      <template v-if="$slots.caption" #default>
+        <slot name="caption" />
+      </template>
+    </FieldFeedback>
 
     <!-- Popup, after the feedback so the error stays under the field -->
     <div

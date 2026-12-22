@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { IColorPickerEmits, IColorPickerProps } from '@/types/input'
 import { computed } from 'vue'
-import { useLabels } from '@/composables/useColorffyConfig'
+import { useFieldFeedback } from '@/composables/useFieldFeedback'
+import FieldFeedback from './FieldFeedback.vue'
 
 /** Props */
 const props = withDefaults(defineProps<IColorPickerProps>(), {
@@ -15,6 +16,7 @@ const props = withDefaults(defineProps<IColorPickerProps>(), {
   required: false,
   readonly: false,
   optionalLabel: false,
+  caption: null,
   variant: null,
   rounded: false,
   customClass: null,
@@ -28,14 +30,11 @@ const emit = defineEmits<IColorPickerEmits>()
 /** Model */
 const model = defineModel<string | null>('modelValue', { default: null })
 
-/** Labels */
-const l10nCommon = useLabels('common')
+/** Composables */
+const { baseId, hasErrors, describedBy, feedback } = useFieldFeedback(props)
 
 /** Computed */
-const hasErrors = computed(() => props.errorMessages?.length > 0)
-const inputIdColor = computed(() => props.id ?? undefined)
-const inputIdText = computed(() => props.id ? `${props.id}-text` : undefined)
-const describedById = computed(() => (hasErrors.value && props.id ? `${props.id}-error-0` : undefined))
+const inputIdText = computed(() => `${baseId.value}-text`)
 const groupClasses = computed(() => [
   'form-group',
   { 'form-invalid': hasErrors.value }
@@ -77,7 +76,7 @@ function onPickerClick(event: MouseEvent): void {
   <div :class="groupClasses">
     <!-- Label -->
     <label
-      :for="inputIdColor"
+      :for="baseId"
       :class="labelClasses"
     >
       {{ label }}{{ required ? ' *' : '' }}
@@ -94,7 +93,7 @@ function onPickerClick(event: MouseEvent): void {
     <div :class="colorGroupClasses">
       <!-- Picker -->
       <input
-        :id="inputIdColor"
+        :id="baseId"
         v-model="model"
         type="color"
         :class="colorClasses"
@@ -102,7 +101,7 @@ function onPickerClick(event: MouseEvent): void {
         :required="required"
         :aria-readonly="readonly || undefined"
         :aria-invalid="hasErrors || undefined"
-        :aria-describedby="describedById"
+        :aria-describedby="describedBy"
         @click="onPickerClick"
         @change="emit('update', model)"
       >
@@ -117,24 +116,16 @@ function onPickerClick(event: MouseEvent): void {
         :disabled="disabled"
         :readonly="readonly"
         :aria-invalid="hasErrors || undefined"
-        :aria-describedby="describedById"
+        :aria-describedby="describedBy"
         @change="emit('update', model)"
       >
     </div>
 
     <!-- Feedback -->
-    <p
-      v-if="hasErrors"
-      :id="describedById"
-      class="invalid-feedback"
-    >
-      {{ errorMessages?.[0] }}
-    </p>
-    <p
-      v-else-if="optionalLabel"
-      class="caption text-muted mt-1"
-    >
-      {{ l10nCommon.optional }}
-    </p>
+    <FieldFeedback v-bind="feedback">
+      <template v-if="$slots.caption" #default>
+        <slot name="caption" />
+      </template>
+    </FieldFeedback>
   </div>
 </template>

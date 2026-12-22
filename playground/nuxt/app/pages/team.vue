@@ -554,6 +554,7 @@ watch(() => [...inviteForm.emails], () => {
                 label="Phone for SMS invite"
                 placeholder="415-555-0132"
                 :maxlength="16"
+                caption="US numbers only."
                 optional-label
               />
             </div>

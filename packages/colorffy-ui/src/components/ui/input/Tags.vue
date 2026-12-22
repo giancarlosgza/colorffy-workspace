@@ -2,7 +2,9 @@
 import type { ITagsInputEmits, ITagsInputProps } from '@/types/input'
 import { computed, ref, watch } from 'vue'
 import { formatLabel, useLabels } from '@/composables/useColorffyConfig'
+import { useFieldFeedback } from '@/composables/useFieldFeedback'
 import UiIconMaterial from '../icon/Material.vue'
+import FieldFeedback from './FieldFeedback.vue'
 
 /** Props */
 const props = withDefaults(defineProps<ITagsInputProps>(), {
@@ -14,6 +16,7 @@ const props = withDefaults(defineProps<ITagsInputProps>(), {
   required: false,
   readonly: false,
   optionalLabel: false,
+  caption: null,
   variant: null,
   rounded: false,
   customClass: null,
@@ -33,18 +36,17 @@ const model = defineModel<string[]>('modelValue', { default: () => [] })
 
 /** Labels */
 const l10n = useLabels('tags')
-const l10nCommon = useLabels('common')
 
 /** Data */
 const draft = ref('')
 const inputRef = ref<HTMLInputElement | null>(null)
 const announcement = ref('')
-const inputId = computed(() => props.id ?? undefined)
+
+/** Composables */
+const { baseId, hasErrors, describedBy, feedback } = useFieldFeedback(props)
 
 /** Computed */
 const removeText = computed(() => props.removeLabel ?? l10n.value.remove)
-const hasErrors = computed(() => props.errorMessages?.length > 0)
-const describedById = computed(() => (hasErrors.value && props.id ? `${props.id}-error-0` : undefined))
 const isFull = computed(() => props.max != null && model.value.length >= props.max)
 const isLocked = computed(() => props.disabled || props.readonly)
 const groupClasses = computed(() => ['form-group', { 'form-invalid': hasErrors.value }])
@@ -146,7 +148,7 @@ watch(draft, (value) => {
 <template>
   <div :class="groupClasses">
     <label
-      :for="inputId"
+      :for="baseId"
       :class="labelClasses"
     >
       {{ label }}{{ required ? ' *' : '' }}
@@ -175,7 +177,7 @@ watch(draft, (value) => {
       </span>
 
       <input
-        :id="inputId"
+        :id="baseId"
         ref="inputRef"
         v-model="draft"
         class="form-tags-input"
@@ -188,7 +190,7 @@ watch(draft, (value) => {
         :readonly="readonly || isFull"
         :required="required && !model.length"
         :aria-invalid="hasErrors || undefined"
-        :aria-describedby="describedById"
+        :aria-describedby="describedBy"
         @keydown="onKeydown"
         @paste="onPaste"
         @blur="commit"
@@ -196,19 +198,11 @@ watch(draft, (value) => {
     </div>
 
     <!-- Feedback -->
-    <p
-      v-if="hasErrors"
-      :id="describedById"
-      class="invalid-feedback"
-    >
-      {{ errorMessages?.[0] }}
-    </p>
-    <p
-      v-else-if="optionalLabel"
-      class="caption text-muted mt-1"
-    >
-      {{ l10nCommon.optional }}
-    </p>
+    <FieldFeedback v-bind="feedback">
+      <template v-if="$slots.caption" #default>
+        <slot name="caption" />
+      </template>
+    </FieldFeedback>
 
     <span class="visually-hidden" aria-live="polite">{{ announcement }}</span>
   </div>

@@ -49,6 +49,14 @@ export const Required: Story = {
   }
 }
 
+export const WithCaption: Story = {
+  args: {
+    label: 'Workspace URL',
+    placeholder: 'orbit-team',
+    caption: 'Lowercase letters, numbers and dashes.'
+  }
+}
+
 export const Disabled: Story = {
   args: {
     label: 'Disabled Input',

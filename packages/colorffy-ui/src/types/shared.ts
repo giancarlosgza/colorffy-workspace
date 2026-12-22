@@ -129,6 +129,12 @@ export interface IBaseInputProps {
   optionalLabel?: boolean
 
   /**
+   * Help text below the field, linked to it for screen readers. It stays visible
+   * next to an error message. Use the `#caption` slot for links or markup.
+   */
+  caption?: string | null
+
+  /**
    * Input visual variant.
    */
   variant?: InputVariant

@@ -3,7 +3,7 @@ import type { ClassValue, SizeLevel } from '@/types/shared'
 export type AccordionClassName = ClassValue
 
 export type AccordionSize = Extract<SizeLevel, 'sm' | 'md'>
-export type AccordionVariant = 'borderless' | 'border-block'
+export type AccordionVariant = 'borderless' | 'border-block' | 'pane'
 export type AccordionShape = 'rounded' | 'square'
 
 /**
@@ -79,7 +79,8 @@ export interface IAccordionGroupProps {
   /**
    * Surface variant for the group.
    * 'borderless' removes background and borders; 'border-block' renders a
-   * flush list separated by horizontal rules. Accepts a custom string.
+   * flush list separated by horizontal rules; 'pane' matches the surface of a
+   * pane card, for a group placed on the page background. Accepts a custom string.
    */
   variant?: AccordionVariant | (string & {}) | null
 

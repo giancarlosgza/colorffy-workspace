@@ -1,6 +1,6 @@
 import type { ICalendarLabels, IDatePreset, IDateRange } from '@/types/calendar'
 import type { LabelTemplate } from '@/types/config'
-import type { IBaseInputProps } from '@/types/shared'
+import type { IBaseInputProps, ThemeColor } from '@/types/shared'
 
 /**
  * Interface props for the TextInput component.
@@ -153,6 +153,11 @@ export interface IRadioInputProps extends IBaseInputProps {
   optionValue?: string | null
   modelValue?: string | number | null
   inline?: boolean
+
+  /**
+   * Color of the selected option. Without it, the primary color.
+   */
+  color?: ThemeColor | null
 }
 
 /**
@@ -253,6 +258,11 @@ export interface ICheckProps extends Omit<IBaseInputProps, 'variant'> {
    * Check visual variant. `'switch'` renders a toggle switch.
    */
   variant?: 'switch' | null
+
+  /**
+   * Color of the box or switch when it is on. Without it, the primary color.
+   */
+  color?: ThemeColor | null
 }
 
 /**

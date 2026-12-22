@@ -219,7 +219,7 @@ Wrapper that styles a stack of accordion items. One-open-at-a-time behavior come
 ```
 
 **Props:**
-- `variant` ('borderless' | 'border-block', optional) - 'borderless' removes surface and borders; 'border-block' renders a flush list separated by horizontal rules
+- `variant` ('borderless' | 'border-block' | 'pane', optional) - 'borderless' removes surface and borders; 'border-block' renders a flush list separated by horizontal rules; 'pane' matches a pane card, for a group on the page background
 - `size` ('sm' | 'md', default: md) - Scales item paddings, arrow, and title
 - `shape` ('rounded' | 'square', default: 'rounded') - Corner shape for items
 - `isTransparent` (boolean, default: false) - Transparent background with outline border
@@ -961,12 +961,13 @@ All inputs share the base props (`IBaseInputProps`) and bind with `v-model`.
 
 **Common props:**
 - `modelValue` - Bound value (`v-model`); type varies per input
-- `id` (string | null) - Rendered unchanged on the field, so `<label for="<id>">` works. Pass it on every field: it also links the label, and the error message gets `<id>-error-0` with the field's `aria-describedby` pointing at it
+- `id` (string | null) - Rendered unchanged on the field, so `<label for="<id>">` works; generated when omitted. The label links to it, and the error message (`<id>-error-0`) and caption (`<id>-caption`) are in the field's `aria-describedby`
 - `label` (string | null) - Field label (`required` appends ` *`)
 - `errorMessages` (string[], default: []) - Shows the first message below the field and marks it invalid (`aria-invalid`)
 - `placeholder` (string | null)
 - `disabled`, `required`, `readonly`, `rounded` (boolean, default: false)
-- `optionalLabel` (boolean, default: false) - Shows an "Optional" caption below the field (hidden while an error shows)
+- `caption` (string | null) - Help text below the field, still visible next to an error; `#caption` slot for links. Use it instead of a `<p class="caption">` after the input
+- `optionalLabel` (boolean, default: false) - Shows "Optional" below the field, before the caption (hidden while an error shows)
 - `variant` ('filled' | 'outline' | 'transparent' | null)
 - `size` ('sm' | 'lg' | null)
 - `hideLabel` (boolean, default: false) - Hides the label visually; it stays accessible
@@ -1155,11 +1156,12 @@ const presets = [datePresets.today(), datePresets.lastDays(7), datePresets.lastD
 - `label` (string, required) - Label text beside the box
 - `modelValue` (boolean | string | null, default: false)
 - `variant` ('switch' | null) - `'switch'` renders a toggle switch
+- `color` ('primary' | 'secondary' | 'accent' | 'neutral' | 'success' | 'warning' | 'danger' | 'info' | null) - Color of the box or switch when on
 - `type` (string, default: 'checkbox') - Native input type
 - `size` ('sm' | 'lg' | null)
 - `hideLabel` (boolean) - Hides the label text visually while keeping it accessible
-- `id` (string | null) - Pass it so clicking the label toggles the input
-- Also: `disabled`, `required`, `errorMessages`, `optionalLabel`, `customClass` (on the `<input>`)
+- `id` (string | null) - Generated when omitted
+- Also: `disabled`, `required`, `errorMessages`, `caption`, `optionalLabel`, `customClass` (on the `<input>`)
 
 **Events:** `update:modelValue`, `update` (fires with the same value)
 
@@ -1185,8 +1187,9 @@ const presets = [datePresets.today(), datePresets.lastDays(7), datePresets.lastD
 - `options` (array, default: []) - Primitive values render as-is; for objects set `optionLabel`/`optionValue`
 - `optionLabel` / `optionValue` (string | null) - Keys read for each option's text / value
 - `inline` (boolean, default: true) - Lays options out in a row; `false` stacks them
-- `id` (string | null) - Gives the options a shared `name` (`radio-<id>`) and ids `<id>-<index>` so their labels are clickable
-- Also: `disabled`, `required`, `errorMessages`, `size`, `hideLabel`, `customClass` (on each `<input>`)
+- `id` (string | null) - Gives the options a shared `name` (`radio-<id>`) and ids `<id>-<index>` so their labels are clickable; generated when omitted
+- `color` (same values as `UiInputCheck`) - Color of the selected option
+- Also: `disabled`, `required`, `errorMessages`, `caption`, `optionalLabel`, `size`, `hideLabel`, `customClass` (on each `<input>`)
 
 **Events:** `update:modelValue`, `update`
 
@@ -1393,7 +1396,7 @@ Container (`<ul class="list-group">`) for `UiListItem` entries.
 ```
 
 **Props:**
-- `variant` ('flush' | 'low-contrast' | null) - Surface style
+- `variant` ('flush' | 'low-contrast' | 'pane' | null) - Surface style; 'pane' matches a pane card, for a list on the page background (not inside a pane card)
 - `size` ('sm' | 'md' | null) - Item density
 - `isInteractive` (boolean, default: false) - Hover/active styles and a trailing arrow on items
 - `isUndecorated` (boolean, default: false) - Hides the interactive arrow

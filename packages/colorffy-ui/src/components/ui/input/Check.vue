@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { ICheckEmits, ICheckProps } from '@/types/input'
 import { computed, getCurrentInstance, ref, watch } from 'vue'
-import { useLabels } from '@/composables/useColorffyConfig'
+import { useFieldFeedback } from '@/composables/useFieldFeedback'
+import FieldFeedback from './FieldFeedback.vue'
 
 /** Props */
 const props = withDefaults(defineProps<ICheckProps>(), {
@@ -14,33 +15,33 @@ const props = withDefaults(defineProps<ICheckProps>(), {
   required: false,
   readonly: false,
   optionalLabel: false,
+  caption: null,
   rounded: false,
   customClass: null,
   size: null,
   hideLabel: false,
-  variant: null
+  variant: null,
+  color: null
 })
 
 /** Emits */
 const emit = defineEmits<ICheckEmits>()
 
-/** Labels */
-const l10nCommon = useLabels('common')
-
 /** Data */
 // A local copy keeps the box usable without v-model; a bound parent stays the source of truth, as with defineModel
 const model = ref<string | boolean | null>(props.modelValue)
 const instance = getCurrentInstance()
-const inputId = computed(() => props.id ?? undefined)
+
+/** Composables */
+const { baseId, hasErrors, describedBy, feedback } = useFieldFeedback(props)
 
 /** Computed */
-const hasError = computed(() => props.errorMessages?.length > 0)
-const describedById = computed(() => (hasError.value && props.id ? `${props.id}-error-0` : undefined))
 const groupClasses = computed(() => [
   'form-check',
-  { 'form-invalid': hasError.value },
+  { 'form-invalid': hasErrors.value },
   props.size ? `form-${props.size}` : '',
-  props.variant ? `form-check-${props.variant}` : ''
+  props.variant ? `form-check-${props.variant}` : '',
+  props.color ? `form-check-${props.color}` : ''
 ])
 const labelClasses = computed(() => [
   'form-check-label',
@@ -85,37 +86,29 @@ watch(model, (value) => {
   <div :class="groupClasses">
     <!-- Input -->
     <input
-      :id="inputId"
+      :id="baseId"
       v-model="checked"
       :class="checkClasses"
       :type="type"
       :disabled="disabled"
       :required="required"
-      :aria-invalid="hasError || undefined"
-      :aria-describedby="describedById"
+      :aria-invalid="hasErrors || undefined"
+      :aria-describedby="describedBy"
     >
     <div>
       <label
-        :for="inputId"
+        :for="baseId"
         :class="labelClasses"
       >
         {{ label }}{{ required ? ' *' : '' }}
       </label>
 
       <!-- Feedback -->
-      <p
-        v-if="hasError"
-        :id="describedById"
-        class="invalid-feedback"
-      >
-        {{ errorMessages?.[0] }}
-      </p>
-      <p
-        v-else-if="optionalLabel"
-        class="caption text-muted mt-1"
-      >
-        {{ l10nCommon.optional }}
-      </p>
+      <FieldFeedback v-bind="feedback">
+        <template v-if="$slots.caption" #default>
+          <slot name="caption" />
+        </template>
+      </FieldFeedback>
     </div>
   </div>
 </template>

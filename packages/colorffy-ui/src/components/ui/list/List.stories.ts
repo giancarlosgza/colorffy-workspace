@@ -9,7 +9,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: [null, 'flush', 'horizontal']
+      options: [null, 'flush', 'low-contrast', 'pane']
     },
     size: {
       control: 'select',

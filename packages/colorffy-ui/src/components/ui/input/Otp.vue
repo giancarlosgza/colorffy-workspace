@@ -3,6 +3,8 @@ import type { ComponentPublicInstance } from 'vue'
 import type { IInputOtpEmits, IInputOtpProps } from '@/types/input'
 import { computed, nextTick, onMounted, ref, useId, watch } from 'vue'
 import { formatLabel, useLabels } from '@/composables/useColorffyConfig'
+import { useFieldFeedback } from '@/composables/useFieldFeedback'
+import FieldFeedback from './FieldFeedback.vue'
 
 /** Props */
 const props = withDefaults(defineProps<IInputOtpProps>(), {
@@ -18,6 +20,7 @@ const props = withDefaults(defineProps<IInputOtpProps>(), {
   rounded: false,
   customClass: null,
   optionalLabel: false,
+  caption: null,
   variant: null,
   size: null,
   hideLabel: false,
@@ -33,16 +36,15 @@ const model = defineModel<string>('modelValue', { default: '' })
 
 /** Labels */
 const l10n = useLabels('otp')
-const l10nCommon = useLabels('common')
 
 /** Data */
 const boxRefs = ref<(HTMLInputElement | null)[]>([])
 const labelId = useId()
-const baseId = computed(() => props.id ?? undefined)
+
+/** Composables */
+const { baseId, hasErrors, describedBy, feedback } = useFieldFeedback(props)
 
 /** Computed */
-const hasErrors = computed(() => props.errorMessages?.length > 0)
-const describedById = computed(() => (hasErrors.value && baseId.value ? `${baseId.value}-error-0` : undefined))
 const boxes = computed(() => {
   const chars = (model.value ?? '').split('').slice(0, props.length)
   return Array.from({ length: props.length }, (_, index) => chars[index] ?? '')
@@ -77,7 +79,7 @@ function setBoxRef(el: Element | ComponentPublicInstance | null, index: number) 
   boxRefs.value[index] = (el as HTMLInputElement) ?? null
 }
 function boxId(index: number) {
-  return baseId.value ? `${baseId.value}-otp-${index}` : undefined
+  return `${baseId.value}-otp-${index}`
 }
 function boxLabel(index: number) {
   return formatLabel(l10n.value.digit, { label: props.label || l10n.value.ariaLabel, index: index + 1, length: props.length })
@@ -212,7 +214,7 @@ onMounted(() => {
       class="form-otp"
       role="group"
       :aria-labelledby="label ? labelId : undefined"
-      :aria-describedby="describedById"
+      :aria-describedby="describedBy"
     >
       <input
         v-for="(char, index) in boxes"
@@ -239,18 +241,10 @@ onMounted(() => {
     </div>
 
     <!-- Feedback -->
-    <p
-      v-if="hasErrors"
-      :id="describedById"
-      class="invalid-feedback"
-    >
-      {{ errorMessages?.[0] }}
-    </p>
-    <p
-      v-else-if="optionalLabel"
-      class="caption text-muted mt-1"
-    >
-      {{ l10nCommon.optional }}
-    </p>
+    <FieldFeedback v-bind="feedback">
+      <template v-if="$slots.caption" #default>
+        <slot name="caption" />
+      </template>
+    </FieldFeedback>
   </div>
 </template>
