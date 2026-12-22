@@ -94,7 +94,7 @@
       margin-bottom: 0;
       margin-inline: var(--cffy-space-6) 0;
 
-      span, a {
+      > :is(span, a):where(:not(.btn, .badge)) {
         font-size: var(--_navbar-brand-font-size);
         font-family: var(--cffy-font-secondary);
         font-weight: var(--_navbar-brand-font-weight);
@@ -421,7 +421,10 @@
           margin-inline-start: auto;
         }
 
-        & p {
+        > p,
+        > :not([class]) > p,
+        :is(.popover-menu-header-content, .popover-menu-user-content) > p,
+        .popover-menu-header-content > :not([class]) > p {
           max-width: 20ch;
           margin-bottom: 0;
 
@@ -545,7 +548,7 @@
             --_popover-menu-item-color: var(--cffy-popover-menu-item-active-color, var(--cffy-on-primary-container));
             --_popover-menu-item-bg-color: var(--cffy-popover-menu-item-active-bg-color, color-mix(in oklab, var(--cffy-primary-base), var(--cffy-surface-container-high) 85%));
 
-            :where(p) {
+            > :where(p) {
               font-weight: var(--cffy-fw-800);
             }
           }

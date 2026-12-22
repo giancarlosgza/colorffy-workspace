@@ -151,13 +151,18 @@
       color: var(--_alert-icon-color);
     }
 
-    p, a {
-      font-size: var(--_alert-font-size);
-      font-weight: var(--_alert-font-weight);
+    p:where(:not(.alert .card p, .alert .accordion p)),
+    a {
       color: var(--_alert-color);
-      line-height: 1.5;
       margin-bottom: 0;
       word-break: break-word;
+    }
+
+    p:where(:not([class*="subtitle-"], .alert .card p, .alert .accordion p)),
+    a {
+      font-size: var(--_alert-font-size);
+      font-weight: var(--_alert-font-weight);
+      line-height: 1.5;
     }
 
     &:has(i) {

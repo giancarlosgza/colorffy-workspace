@@ -113,7 +113,8 @@
           gap: var(--cffy-space-6);
           align-items: center;
 
-          i {
+          > i,
+          > :is(a, div, span):where(:not(.btn, .badge)) > i {
             font-variation-settings: var(--cffy-iw-semi-bold);
             color: var(--cffy-table-icon-color, var(--cffy-muted-a10));
             font-size: var(--cffy-table-icon-size, 1.25rem);
@@ -127,7 +128,7 @@
 
         &.td-actions {
           .btn {
-            &:not(:last-child) {
+            &:not(:last-child):where(:not(.btn-group .btn)) {
               margin-right: var(--cffy-space-6);
             }
           }

@@ -299,7 +299,8 @@
           width: 100%;
           padding-top: var(--cffy-space-12);
 
-          & i {
+          > i,
+          > div:where(:not(.btn)) > i {
             --cffy-angle: 45deg;
             --_gradient-stops: #{v.$gradient-ghost};
 

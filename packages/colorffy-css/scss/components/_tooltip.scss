@@ -26,7 +26,7 @@
         font-size: var(--cffy-tooltip-font-size, .6875rem);
         font-weight: var(--cffy-tooltip-font-weight, var(--cffy-fw-500));
 
-        :where(span, p, a) {
+        :where(a:not(.btn, .badge, .alert a)) {
           color: var(--_tooltip-color);
         }
 

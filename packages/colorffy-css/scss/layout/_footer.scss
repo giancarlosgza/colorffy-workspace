@@ -29,8 +29,6 @@
     overflow-x: clip;
 
     & p {
-      color: var(--_footer-color);
-
       &:is(.footer-title) {
         font-size: var(--_footer-title-font-size);
         font-weight: var(--_footer-title-font-weight);
@@ -83,7 +81,8 @@
       }
 
       // Title paragraph
-      & p {
+      > p,
+      > :not([class]) > p {
         color: var(--_footer-color);
         font-size: var(--cffy-fs-xs);
         font-weight: var(--cffy-fw-700);
@@ -135,7 +134,8 @@
       padding-block-start: var(--_footer-gap);
       border-block-start: var(--cffy-border-width-sm) solid var(--_footer-border-color);
 
-      & p {
+      > p,
+      > :not([class]) > p {
         color: var(--_footer-muted-color);
         font-size: var(--cffy-fs-2xs);
         font-family: var(--cffy-font-secondary);
