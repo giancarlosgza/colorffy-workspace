@@ -401,6 +401,7 @@ $z-index-navbar: 1000;       // Level 1: Static/Sticky top navbar
 $z-index-fab: 1010;          // Level 2: Floating Action Buttons & Snackbars
 $z-index-menu: 1020;         // Level 3: Dropdowns, Popovers, and contextual menus
 $z-index-fullscreen: 1030;   // Level 4: Full-page takeovers (e.g., search modal)
+$z-index-sheet: 1040;        // Level 5: Bottom sheets, above the mobile navbar and drawer
 $z-index-toast: 1100;
 
 // ==========================================================================

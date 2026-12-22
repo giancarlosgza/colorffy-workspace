@@ -232,7 +232,7 @@
         display: flex;
         align-items: flex-end;
         overscroll-behavior: contain;
-        z-index: v.$z-index-menu;
+        z-index: v.$z-index-sheet;
 
         & .v-popper__backdrop {
           display: block;
