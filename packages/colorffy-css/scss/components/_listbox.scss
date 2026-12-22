@@ -1,3 +1,4 @@
+@use "../abstracts/variables" as v;
 @use "../abstracts/functions" as f;
 
 @layer components.listbox {
@@ -224,6 +225,10 @@
       place-items: center;
       height: 100%;
       aspect-ratio: 1;
+
+      .btn-icon:not(.shape-sm, .shape-md, .btn-rounded, .btn-square) {
+        --_btn-radius: #{f.nested-shape(var(--_input-radius), f.shape(control, v.$button-border-radius))};
+      }
     }
 
     .multiselect-count {

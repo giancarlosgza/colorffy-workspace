@@ -232,7 +232,7 @@
         --_btn-height: calc(var(--_input-height) - 2 * var(--_input-padding-block) - 2 * var(--_input-border-width));
         --_btn-padding-block: 0;
         --_btn-padding-inline: var(--cffy-space-8);
-        --_btn-radius: max(2px, calc(var(--_input-radius) - var(--_input-border-width) - var(--_input-padding-block)));
+        --_btn-radius: min(var(--_input-radius), max(2px, calc(var(--_input-radius) - var(--_input-border-width) - var(--_input-padding-block))));
 
         font-size: inherit;
       }

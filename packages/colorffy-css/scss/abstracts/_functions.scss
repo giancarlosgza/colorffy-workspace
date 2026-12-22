@@ -45,3 +45,8 @@
 
   @return calc(-1 * #{$value});
 }
+
+// Round control nested in a rounded parent
+@function nested-shape($parent, $control: var(--cffy-shape-control)) {
+  @return max(calc(#{$parent} - var(--cffy-space-4)), min(var(--cffy-radius-full), calc(#{$parent} * 1000), calc(#{$control} * 1000)));
+}

@@ -357,7 +357,7 @@
           }
 
           & .chip-remove {
-            border-radius: min(var(--cffy-radius-full), calc(var(--cffy-shape-control) * 1000));
+            border-radius: f.nested-shape(var(--_btn-radius));
             padding: .1rem;
 
             & i {

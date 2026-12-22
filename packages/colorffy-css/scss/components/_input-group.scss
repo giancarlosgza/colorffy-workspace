@@ -41,6 +41,10 @@
         font-size: var(--cffy-input-group-icon-size, var(--cffy-fs-base));
         font-variation-settings: var(--cffy-iw-semi-bold);
       }
+
+      .btn-icon:not(.shape-sm, .shape-md, .btn-rounded, .btn-square) {
+        --_btn-radius: #{f.nested-shape(var(--_input-group-radius), f.shape(control, v.$button-border-radius))};
+      }
     }
 
     // Prefix and Suffix order and border-radius
