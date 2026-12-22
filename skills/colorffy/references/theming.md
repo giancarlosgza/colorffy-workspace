@@ -196,6 +196,14 @@ Components read these `:root` tokens, so they can be overridden at runtime witho
 
 In custom CSS alongside Colorffy, use these tokens (e.g. `border-radius: var(--cffy-radius-md)`) instead of hardcoded values. In custom SCSS, the value variables are deprecated: `v.$rounded-*` → `var(--cffy-radius-*)` (or a shape role), `v.$border-sm|md` → `var(--cffy-border-width-sm|md)`, `v.$fw-*` → `var(--cffy-fw-*)`, `map.get(v.$spacing-sizes, n)` → the `--cffy-space-*` token it holds; `$space-1…3`, `$primary`…`$muted` and `$font-*` were removed in 3.0 (→ `--cffy-space-16/32/48`, `--cffy-<color>-base`, `--cffy-font-*`). Sass math on them becomes `calc()`. `@forward … with (…)` configuration (`$shape-*`, `$button-border-radius`, …) is unaffected.
 
+### Border Colors
+Group tokens for surfaces without an outline variant; `transparent` removes the lines:
+- `--cffy-outline-overlay`: dialogs, popovers, popover menus, dropdowns, listboxes, date popup
+- `--cffy-outline-layout`: sidebar and footer; unset by default, falls back to `--cffy-outline-surface`
+- `--cffy-outline-surface`: cards, tables, dividers, lists; `--cffy-outline-button` / `--cffy-outline-text-field`: buttons and fields
+
+A component hook (`--cffy-popover-border-color`) wins over them.
+
 ### Component CSS Hooks
 Components expose public CSS variables named `--cffy-<component>-<property>`. Set them on `:root` or any wrapper; each feeds the component's private `--_<component>-<property>` variable, and variants (e.g. `nav-island`) keep their own values. Always set the hook, never the private variable: privates are internal, get renamed, and overriding one also overrides every variant. Interactive surfaces take their hover and pressed backgrounds from the state layer tokens above.
 
@@ -467,6 +475,8 @@ Apply with `<html data-theme="luxury">`; switch at runtime with `document.docume
   --cffy-shape-container: var(--cffy-radius-none);
   --cffy-shape-field: var(--cffy-radius-none);
   --cffy-shape-control: var(--cffy-radius-none);
+  --cffy-outline-overlay: var(--cffy-muted-a10);
+  --cffy-outline-layout: var(--cffy-muted-a10);
 }
 
 /* Playful: bright blue on pill-shaped controls */
@@ -476,6 +486,8 @@ Apply with `<html data-theme="luxury">`; switch at runtime with `document.docume
   --cffy-shape-container: var(--cffy-radius-xl);
   --cffy-shape-field: var(--cffy-radius-full);
   --cffy-shape-control: var(--cffy-radius-full);
+  --cffy-outline-overlay: transparent;
+  --cffy-outline-layout: transparent;
 }
 
 /* Enterprise: navy with balanced corners */
@@ -494,6 +506,8 @@ Apply with `<html data-theme="luxury">`; switch at runtime with `document.docume
   --cffy-shape-container: var(--cffy-radius-xl);
   --cffy-shape-field: var(--cffy-radius-lg);
   --cffy-shape-control: var(--cffy-radius-lg);
+  --cffy-outline-overlay: transparent;
+  --cffy-outline-layout: transparent;
 }
 
 /* Studio: violet with tight, subtle corners */
@@ -503,6 +517,8 @@ Apply with `<html data-theme="luxury">`; switch at runtime with `document.docume
   --cffy-shape-container: var(--cffy-radius-sm);
   --cffy-shape-field: var(--cffy-radius-md);
   --cffy-shape-control: var(--cffy-radius-sm);
+  --cffy-outline-overlay: var(--cffy-primary-a10);
+  --cffy-outline-layout: var(--cffy-primary-a10);
 }
 ```
 

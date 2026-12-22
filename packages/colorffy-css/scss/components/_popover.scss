@@ -9,7 +9,7 @@
   .popover {
     --_popover-bg-color: var(--cffy-popover-bg-color, var(--cffy-surface-overlay));
     --_popover-color: var(--cffy-popover-color, var(--cffy-on-background));
-    --_popover-border-color: var(--cffy-popover-border-color, var(--cffy-outline-surface));
+    --_popover-border-color: var(--cffy-popover-border-color, var(--cffy-outline-overlay));
     --_popover-shadow: var(--cffy-popover-shadow, var(--cffy-shadow-lg));
     --_popover-radius: var(--cffy-popover-radius, #{f.shape(container, v.$dialog-border-radius)});
     --_popover-max-width: var(--cffy-popover-max-width, var(--cffy-container-xs));

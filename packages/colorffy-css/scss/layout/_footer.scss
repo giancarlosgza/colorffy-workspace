@@ -9,7 +9,7 @@
     --_footer-bg-color: var(--cffy-footer-bg-color, var(--cffy-surface-body-pane));
     --_footer-color: var(--cffy-footer-color, var(--cffy-on-background));
     --_footer-muted-color: var(--cffy-footer-muted-color, var(--cffy-muted-a10));
-    --_footer-border-color: var(--cffy-footer-border-color, var(--cffy-outline-surface));
+    --_footer-border-color: var(--cffy-footer-border-color, var(--cffy-outline-layout, var(--cffy-outline-surface)));
     --_footer-padding-inline: var(--cffy-footer-padding-inline, 0);
     --_footer-padding-block: var(--cffy-footer-padding-block, calc(var(--cffy-space-32) + var(--cffy-space-8)));
     --_footer-margin-block-start: var(--cffy-footer-margin-block-start, var(--_footer-padding-block));

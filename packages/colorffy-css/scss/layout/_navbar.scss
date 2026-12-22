@@ -572,7 +572,7 @@
         align-items: center;
         gap: calc(var(--_popover-menu-spacing) / 2);
         padding: calc(var(--_popover-menu-spacing) * .75) calc(var(--_popover-menu-spacing) / 2);
-        border-top: var(--cffy-border-width-sm) solid var(--cffy-outline-surface);
+        border-top: var(--cffy-border-width-sm) solid var(--_popover-menu-border-color);
       }
     }
   }
