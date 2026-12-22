@@ -47,5 +47,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          wranglerVersion: '4.110.0'
+          wranglerVersion: '4.176.2'
           command: pages deploy docs/.output/public --project-name=colorffy-ui-docs --branch=main

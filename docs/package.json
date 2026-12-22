@@ -8,8 +8,8 @@
     "preview": "nuxt preview"
   },
   "dependencies": {
-    "docus": "^5.12.3",
+    "docus": "^5.15.1",
     "better-sqlite3": "^12.5.0",
-    "nuxt": "^4.5.2"
+    "nuxt": "^4.7.1"
   }
 }

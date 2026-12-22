@@ -25,8 +25,8 @@
   "packageManager": "pnpm@10.20.0",
   "devDependencies": {
     "@antfu/eslint-config": "9.1.0",
-    "eslint": "10.6.0",
+    "eslint": "10.17.0",
     "typescript": "6.0.3",
-    "wrangler": "4.110.0"
+    "wrangler": "4.176.2"
   }
 }

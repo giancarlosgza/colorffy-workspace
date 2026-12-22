@@ -71,6 +71,6 @@
     }
   },
   "devDependencies": {
-    "sass": "^1.104.1"
+    "sass": "^1.109.0"
   }
 }
