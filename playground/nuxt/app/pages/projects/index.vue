@@ -329,6 +329,18 @@ onMounted(() => {
             :title="hasFilters ? 'No projects match these filters' : 'No projects yet'"
             :subtitle="hasFilters ? 'Try another status, or search for a project key like WEB or MOB.' : 'Create a project to start planning work with your team.'"
           >
+            <template #image>
+              <div class="d-inline-flex gap-2" aria-hidden="true">
+                <span
+                  v-for="project in items.slice(0, 3)"
+                  :key="project.id"
+                  class="d-inline-flex p-2 rounded-md"
+                  :class="`bg-${project.color}-container text-on-${project.color}-container`"
+                >
+                  <UiIconMaterial :icon-code="project.icon" class="fs-2xl lh-1" />
+                </span>
+              </div>
+            </template>
             <template #action>
               <UiButton v-if="hasFilters" text="Clear filters" variant="outline" @click="clearFilters" />
               <UiButton v-else text="New project" variant="filled" color="primary" @click="openWizard" />

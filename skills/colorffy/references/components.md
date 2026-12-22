@@ -2050,7 +2050,7 @@ All three also take `role` (default: 'status'), `ariaLabel` and `ariaLive` ('off
 - `customClass` (string | string[] | null, optional) - Extra classes
 - `emptyStyles` (StyleValue, optional) - Inline styles on the root
 
-**Slots:** `action` - call-to-action content (usually a `UiButton`), centered in a button group below the title/subtitle
+**Slots:** `action` - call-to-action content (usually a `UiButton`), centered in a button group below the title/subtitle; `image` - an illustration that replaces the icon (decorative images take `alt=""`)
 
 ### UiBaseSkeleton, UiGridSkeleton, UiTableSkeleton
 

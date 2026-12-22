@@ -48,6 +48,26 @@ export const WithCustomIcon: Story = {
   }
 }
 
+export const WithImage: Story = {
+  args: {
+    title: 'No photos yet',
+    subtitle: 'Upload the first one to start the gallery'
+  },
+  render: args => ({
+    components: { StateEmpty },
+    setup() {
+      return { args }
+    },
+    template: `
+      <StateEmpty v-bind="args">
+        <template #image>
+          <img src="https://picsum.photos/id/1015/240/160" alt="" width="240" height="160" class="rounded-lg" />
+        </template>
+      </StateEmpty>
+    `
+  })
+}
+
 export const WithActionButton: Story = {
   args: {
     title: 'No results',

@@ -64,8 +64,13 @@ const ariaAttributes = computed(() => {
     :style="emptyStyles"
     v-bind="ariaAttributes"
   >
+    <!-- Image -->
+    <div v-if="$slots.image" class="mb-3">
+      <slot name="image" />
+    </div>
+
     <!-- Icon -->
-    <div v-if="!useCustomIcon" class="icon-state-wrapper">
+    <div v-else-if="!useCustomIcon" class="icon-state-wrapper">
       <div class="icon-empty-state" />
       <div class="icon-empty-state" />
       <div class="icon-empty-state" />
