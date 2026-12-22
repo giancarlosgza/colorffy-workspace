@@ -48,6 +48,7 @@ const profileSheet = ref<InstanceType<typeof UiModal> | null>(null)
 const profileId = ref<string | null>(null)
 
 /** Composables */
+const isMobile = useIsMobile()
 const route = useRoute()
 const router = useRouter()
 const { notify } = useNotify()
@@ -389,7 +390,7 @@ watch(() => [...inviteForm.emails], () => {
           </template>
 
           <template #actions-end>
-            <UiButtonMenu variant="text" custom-class="text-neutral" size="sm" icon placement="bottom-end" tooltip-text="More">
+            <UiButtonMenu :is-mobile="isMobile" variant="text" custom-class="text-neutral" size="sm" icon placement="bottom-end" tooltip-text="More">
               <template #icon>
                 <UiIconMaterial icon-code="&#xe5d4;" />
               </template>
@@ -595,6 +596,7 @@ watch(() => [...inviteForm.emails], () => {
           <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
             <UiButtonMenu
               id="invite-templates"
+              :is-mobile="isMobile"
               text="Use a template"
               variant="text"
               custom-class="text-neutral"

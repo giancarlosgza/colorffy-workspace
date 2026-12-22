@@ -66,6 +66,7 @@ const archiveTarget = ref<Project | null>(null)
 const archiving = ref(false)
 
 /** Composables */
+const isMobile = useIsMobile()
 const route = useRoute()
 const router = useRouter()
 const { notify } = useNotify()
@@ -474,6 +475,7 @@ onMounted(() => {
             <template #cell-actions="{ item }">
               <UiButtonMenu
                 :id="`project-actions-${item.id}`"
+                :is-mobile="isMobile"
                 variant="text"
                 size="sm"
                 icon
@@ -489,7 +491,7 @@ onMounted(() => {
                   <UiButtonMenuItem item-text="View" icon="&#xe8f4;" @click="navigateTo(`/projects/${item.id}`)" />
                   <UiButtonMenuItem item-text="Rename" icon="&#xe3c9;" shortcut="R" @click="openRename(item.project)" />
                   <UiButtonMenuItem item-text="Duplicate" icon="&#xe14d;" shortcut="⌘D" @click="duplicateProject(item.project)" />
-                  <UiButtonMenuSubmenu item-text="Move to" icon="&#xe2c8;" icon-trailing="&#xe5cc;" placement="left-start">
+                  <UiButtonMenuSubmenu :is-mobile="isMobile" item-text="Move to" icon="&#xe2c8;" icon-trailing="&#xe5cc;" placement="left-start">
                     <UiButtonMenuItem
                       v-for="portfolio in portfolios"
                       :key="portfolio"

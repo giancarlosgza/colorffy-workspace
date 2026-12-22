@@ -100,6 +100,7 @@ const today = new Date()
 const reviewSlots = { step: 30, start: '09:00', end: '17:00' }
 
 /** Composables */
+const isMobile = useIsMobile()
 const route = useRoute()
 const { notify } = useNotify()
 
@@ -339,7 +340,7 @@ watch(() => route.params.id, () => {
                 </template>
               </UiButtonTooltip>
               <UiButtonMenu
-                id="project-status" text="Status" variant="tonal" :color="statusMeta[status].color"
+                id="project-status" :is-mobile="isMobile" text="Status" variant="tonal" :color="statusMeta[status].color"
                 icon-trailing tooltip-text="Change the project status" placement="bottom-end"
               >
                 <template #icon>
