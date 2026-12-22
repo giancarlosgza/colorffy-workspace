@@ -103,6 +103,9 @@ const buttonClass = computed(() => {
   return classes
 })
 
+// 'Deleting...' only fits the default 'Delete' label
+const loadingText = computed(() => props.loadingLabel ?? (props.confirmLabel ? null : l10n.value.loading))
+
 /** Methods */
 function showDialog() {
   if (dialogRef.value) {
@@ -173,7 +176,8 @@ defineExpose({
         <UiButton
           variant="filled"
           :class="buttonClass"
-          :text="isLoading ? loadingLabel ?? l10n.loading : confirmLabel ?? l10n.confirm"
+          :text="confirmLabel ?? l10n.confirm"
+          :loading-text="loadingText"
           :loading="isLoading"
           :disabled="isLoading"
           @click="emit('confirm')"

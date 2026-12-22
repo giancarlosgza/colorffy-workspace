@@ -16,6 +16,7 @@ const props = withDefaults(defineProps<IButtonProps>(), {
   iconTrailing: false,
   disabled: false,
   loading: false,
+  loadingText: null,
   customClass: '',
   rounded: false,
   fluid: false,
@@ -29,6 +30,7 @@ const props = withDefaults(defineProps<IButtonProps>(), {
 const emit = defineEmits<IButtonEmits>()
 
 /** Computed */
+const visibleLoadingText = computed(() => (props.loading && !props.icon ? props.loadingText : null))
 const buttonClasses = computed(() => {
   const classes = []
 
@@ -68,6 +70,9 @@ const buttonClasses = computed(() => {
 
   if (props?.loading)
     classes.push('loading')
+
+  if (visibleLoadingText.value)
+    classes.push('loading-labeled')
 
   if (props?.rounded)
     classes.push('btn-rounded')
@@ -139,8 +144,10 @@ function onLinkClick(event: MouseEvent) {
     :aria-busy="loading || undefined"
     @click="emit('click', $event)"
   >
-    <slot name="icon" />
-    <span v-if="text">{{ text }}</span>
+    <template v-if="!visibleLoadingText">
+      <slot name="icon" />
+      <span v-if="text">{{ text }}</span>
+    </template>
 
     <!-- Loading -->
     <span
@@ -153,6 +160,7 @@ function onLinkClick(event: MouseEvent) {
         class="icon-spinner"
       />
     </span>
+    <span v-if="visibleLoadingText">{{ visibleLoadingText }}</span>
   </button>
 
   <!-- Link mode -->
@@ -164,8 +172,10 @@ function onLinkClick(event: MouseEvent) {
     :class="linkClasses"
     @click="onLinkClick"
   >
-    <slot name="icon" />
-    <span v-if="text">{{ text }}</span>
+    <template v-if="!visibleLoadingText">
+      <slot name="icon" />
+      <span v-if="text">{{ text }}</span>
+    </template>
 
     <!-- Loading -->
     <span
@@ -178,5 +188,6 @@ function onLinkClick(event: MouseEvent) {
         class="icon-spinner"
       />
     </span>
+    <span v-if="visibleLoadingText">{{ visibleLoadingText }}</span>
   </component>
 </template>

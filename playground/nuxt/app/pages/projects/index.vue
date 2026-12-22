@@ -767,6 +767,7 @@ onMounted(() => {
       message="Its tasks and files become read-only and it leaves every list. You can restore it from Settings for 30 days."
       confirm-label="Archive"
       cancel-label="Keep project"
+      loading-label="Archiving…"
       :is-loading="archiving"
       @confirm="archiveProject"
     />

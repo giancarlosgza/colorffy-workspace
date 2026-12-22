@@ -369,6 +369,7 @@ Primary button component with extensive customization.
 - `iconVariant` ('shape-sm' | 'shape-md' | 'compact-sm' | 'compact') - Icon-button shape; used with `icon`
 - `iconTrailing` (boolean, default: false) - Places the `icon` slot after the label
 - `loading` (boolean, default: false) - Shows a spinner, sets `aria-busy` and blocks clicks
+- `loadingText` (string | null) - Text beside the spinner while loading ("Saving…"); without it the spinner covers the button
 - `disabled` (boolean, default: false) - Disable interaction
 - `rounded` (boolean, default: false) - Fully rounded shape
 - `fluid` (boolean, default: false) - Full width (`btn-block`)
@@ -831,7 +832,7 @@ async function handleConfirm() {
 - `confirmLabel` (string | null, default: 'Delete')
 - `cancelLabel` (string, default: 'Cancel')
 - `isLoading` (boolean, default: false) - Confirm button shows `loadingLabel` with a spinner and is disabled
-- `loadingLabel` (string, default: 'Deleting...')
+- `loadingLabel` (string, default: 'Deleting...') - Set it whenever you set `confirmLabel`; without it a custom confirm button shows only the spinner
 - `size` ('sm' | 'lg') - Other sizes have no effect here
 - `closeOnClickOutside` (boolean, default: true) - Clicking outside the content closes the dialog
 - `mode` ('modal' | 'side-sheet' | 'headless'), `showAsModal` (boolean, default: true), `customClass`

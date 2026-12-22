@@ -103,7 +103,8 @@ export interface IConfirmModalProps extends IDialogProps {
   isLoading?: boolean
 
   /**
-   * Text to display when loading.
+   * Text beside the spinner of the confirm button while loading. With a custom
+   * `confirmLabel` and no `loadingLabel`, only the spinner shows.
    * @default 'Deleting...', from the configured labels
    */
   loadingLabel?: string

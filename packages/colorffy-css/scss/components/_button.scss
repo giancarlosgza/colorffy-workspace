@@ -528,9 +528,6 @@
       }
 
       &:is(.loading) {
-        --_btn-columns: 1fr;
-
-        grid-template-areas: 'stack';
         cursor: progress;
 
         & .icon-spinner-stack {
@@ -541,6 +538,16 @@
           }
         }
 
+        &:is(:focus, :active) {
+          scale: none;
+        }
+      }
+
+      &:is(.loading):not(.loading-labeled) {
+        --_btn-columns: 1fr;
+
+        grid-template-areas: 'stack';
+
         & span:not(.icon-spinner-stack),
         & i:not(.icon-spinner),
         & svg {
@@ -548,9 +555,14 @@
           visibility: hidden;
           transition: grid-areas var(--cffy-duration-300) ease-in-out;
         }
+      }
 
-        &:is(:focus, :active) {
-          scale: none;
+      &:is(.loading-labeled) {
+        --_btn-columns: auto auto;
+        --_btn-gap: var(--cffy-space-6);
+
+        & .icon-spinner-stack {
+          grid-area: auto;
         }
       }
     }

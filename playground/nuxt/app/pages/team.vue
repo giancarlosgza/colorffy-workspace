@@ -797,6 +797,7 @@ watch(() => [...inviteForm.emails], () => {
       message="They lose access to every project right away. Their tasks stay assigned to them until you reassign them."
       confirm-label="Remove member"
       cancel-label="Keep member"
+      loading-label="Removing…"
       :is-loading="isRemoving"
       @confirm="removeMember"
     />

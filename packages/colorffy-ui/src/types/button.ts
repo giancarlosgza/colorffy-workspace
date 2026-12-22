@@ -104,6 +104,13 @@ export interface IButtonProps extends IBaseButtonProps {
   type?: 'button' | 'submit' | 'reset'
 
   /**
+   * Text shown beside the spinner while `loading`, in place of `text` and the
+   * icon. Without it, the spinner covers the button and its width stays the
+   * same. Ignored on an icon-only button.
+   */
+  loadingText?: string | null
+
+  /**
    * Navigation destination. Setting `to` (or `href`) switches Button into link mode,
    * rendering an `<a>` (or the tag/component passed via `as`) instead of a `<button>`.
    * Accepts a string path or a router location object.

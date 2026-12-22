@@ -583,6 +583,7 @@ onMounted(() => {
       :message="`Orbit moves to Free on ${NEXT_INVOICE_DATE}. Automations stop, guests lose access and projects over the limit become read-only.`"
       :confirm-label="`Cancel ${currentPlan.name}`"
       :cancel-label="`Keep ${currentPlan.name}`"
+      loading-label="Canceling…"
       :is-loading="isCanceling"
       @confirm="cancelPlan"
     />

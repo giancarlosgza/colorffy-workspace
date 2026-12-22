@@ -105,6 +105,15 @@ export const Loading: Story = {
   }
 }
 
+export const LoadingText: Story = {
+  args: {
+    variant: 'filled',
+    text: 'Save',
+    loading: true,
+    loadingText: 'Saving…'
+  }
+}
+
 export const Disabled: Story = {
   args: {
     variant: 'filled',
