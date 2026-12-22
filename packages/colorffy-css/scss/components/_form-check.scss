@@ -59,6 +59,7 @@
 
     & .form-check-input {
       position: relative;
+      flex-shrink: 0;
       width: var(--_input-check-size);
       height: var(--_input-check-size);
       margin-top: 0;
@@ -125,9 +126,9 @@
       border-radius: map.get(v.$border-radius, 50);
 
       &:is(:checked) {
-        --_input-check-checked-icon: var(--cffy-form-radio-icon);
-
-        background-image: var(--_input-check-checked-icon);
+        --_input-check-bg-color: var(--cffy-on-background-inverse);
+        --_input-check-border-width: calc(var(--cffy-input-check-border-width, var(--cffy-border-width-md)) + var(--cffy-border-width-sm));
+        --_input-check-checked-icon: var(--cffy-form-radio-icon, none);
       }
     }
 
@@ -141,7 +142,7 @@
         --_input-switch-thumb-color: var(--cffy-input-switch-thumb-color, var(--cffy-muted-base));
         --_input-switch-checked-bg-color: var(--_input-check-checked-color);
         --_input-switch-checked-border-color: var(--_input-check-checked-color);
-        --_input-switch-checked-thumb-color: var(--cffy-input-switch-checked-thumb-color, var(--cffy-surface-container-highest));
+        --_input-switch-checked-thumb-color: var(--cffy-input-switch-checked-thumb-color, var(--cffy-surface-body-pane));
 
         position: relative;
         width: calc(var(--_input-check-size) * 2);
