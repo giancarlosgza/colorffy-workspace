@@ -1,3 +1,5 @@
+import type { ThemeColor } from '@/types/shared'
+
 // Shared icon contracts used across the UiIcon components.
 
 /**
@@ -14,6 +16,9 @@ export type IconSet
  * Used for scalable icon sizing.
  */
 export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+
+export type IconTileVariant = 'tonal' | 'filled' | 'outline'
+export type IconTileSize = '2xs' | 'xs' | 'sm' | 'md' | 'lg'
 
 /**
  * Base props shared by all icon families.
@@ -144,6 +149,54 @@ export interface IShapeIconProps extends IIconBaseProps {
    * Can be a string or null.
    */
   title?: string | null
+}
+
+/**
+ * Interface props for the IconTile component.
+ * Notes:
+ * - Pass `iconCode` for a Material Symbol, or any other icon in the default slot.
+ */
+export interface IIconTileProps {
+  /**
+   * The Material Symbols entity code (e.g. `'&#xe87c;'`). Ignored when the
+   * default slot is used.
+   */
+  iconCode?: string | null
+
+  /**
+   * Look of the tile: a tinted container, a solid fill or a border.
+   * @default 'tonal'
+   */
+  variant?: IconTileVariant
+
+  /**
+   * Color of the `tonal` and `filled` variants.
+   * @default 'primary'
+   */
+  color?: ThemeColor
+
+  /**
+   * Tile size: `2xs` / `xs` / `sm` / `md` / `lg` = 24 / 32 / 40 / 48 / 64px. The symbol scales with it.
+   * @default 'md'
+   */
+  size?: IconTileSize
+
+  /**
+   * When true, the tile is a circle.
+   */
+  rounded?: boolean
+
+  /**
+   * Hides the symbol from screen readers. Set it to `false` with an `ariaLabel`
+   * when the icon carries meaning.
+   * @default true
+   */
+  decorative?: boolean
+
+  /**
+   * Accessible name of the symbol when `decorative` is false.
+   */
+  ariaLabel?: string | null
 }
 
 /**

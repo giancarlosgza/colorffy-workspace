@@ -897,6 +897,22 @@ Decorative multi-color shapes with fixed gradients (`color` has no effect).
 - `size` ('xs' | 'sm' | 'md' | 'lg' | 'xl' | number, default: 'md') - Tokens map to 24/32/45/64/80px; a number is px
 - `title` (string | null) - Fallback accessible name when `decorative` is `false` and no `ariaLabel` is set
 
+### UiIconTile
+Puts an icon in a square, colored tile (KPI chips, list media, empty states). Use it instead of `icon-wrap` classes.
+
+```vue
+<UiIconTile icon-code="&#xe86c;" color="success" size="xs" />
+<UiIconTile color="neutral" size="sm"><UiIconSvg :content="logo.svg" :size="20" /></UiIconTile>
+```
+
+**Props:**
+- `iconCode` (string | null) - Material Symbols entity; ignored when the default slot is used
+- `variant` ('tonal' | 'filled' | 'outline', default: 'tonal') - Tinted container, solid fill or border
+- `color` ('primary' | 'secondary' | 'accent' | 'neutral' | 'success' | 'warning' | 'danger' | 'info', default: 'primary') - Applies to `tonal` and `filled`
+- `size` ('2xs' | 'xs' | 'sm' | 'md' | 'lg', default: 'md') - 24/32/40/48/64px; the symbol scales with it, an SVG in the slot keeps its own `size`
+- `rounded` (boolean, default: false) - Circle
+- `decorative` (boolean, default: true) / `ariaLabel` (string | null) - As in `UiIconMaterial`
+
 ### UiIconSvg
 Wraps any inline SVG: paste it into the default slot, or pass raw markup via `content` for data-driven icons kept in a local registry.
 

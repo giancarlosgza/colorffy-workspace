@@ -67,6 +67,7 @@ export { default as UiDivider } from './components/ui/divider/Divider.vue'
 export { default as UiIconMaterial } from './components/ui/icon/Material.vue'
 export { default as UiIconShapes } from './components/ui/icon/Shapes.vue'
 export { default as UiIconSvg } from './components/ui/icon/Svg.vue'
+export { default as UiIconTile } from './components/ui/icon/Tile.vue'
 
 // Components - Image
 export { default as UiAvatar } from './components/ui/image/Avatar.vue'

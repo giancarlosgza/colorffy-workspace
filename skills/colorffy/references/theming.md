@@ -246,7 +246,8 @@ Components expose public CSS variables named `--cffy-<component>-<property>`. Se
 - **Header / hero / subheading** (`.header-container`, `.hero-content`, `.subheading-content`): `--cffy-header-margin-block-end`, `-gap`, `-title-font-size`, `-title-line-height`, `-description-font-size`, `-description-color`, `-description-max-width`; `--cffy-hero-gap`, `-margin-block-end`, `-max-width`, `-description-font-size`, `-description-line-height`, `-description-color`, `-actions-offset`, `-actions-gap`; `--cffy-subheading-gap`, `-actions-gap`
 - **Navigation bar** (`.navigation-bar`, `UiNavigationBar`): `--cffy-navigation-bar-bg-color`, `-shadow`, `-item-color`, `-item-active-color`, `-item-hover-color`, `-font-size`, `-icon-size`, `-indicator-color`, `-indicator-radius`, `-easing`, `-duration`
 - **Links, code, kbd** (base `a`, `.anchor-link`, `code`, `kbd`): `--cffy-link-color`, `-hover-color`, `-active-color`, `-underline-color`, `-easing`, `-duration`; `--cffy-code-color`, `-font-size`; `--cffy-kbd-bg-color`, `-color`, `-font-size`, `-radius`, `-shadow`
-- **Icon wrap** (`.icon-wrap`): `--cffy-icon-wrap-padding`, `-radius`, `-bg-color`, `-color`, `-tint-alpha`
+- **Icon tile** (`.icon-tile`, `UiIconTile`): `--cffy-icon-tile-size`, `-icon-size`, `-radius`, `-bg-color`, `-color`
+- **Icon wrap** (`.icon-wrap`): `--cffy-icon-wrap-padding`, `-radius`, `-bg-color`, `-color`, `-tint-alpha`; its color classes (`icon-wrap-success`, …) are deprecated, use `UiIconTile`
 
 ### Font Sizes (CSS Custom Properties)
 Font sizes are fluid `clamp()` values on `:root`, named on a t-shirt scale anchored at `--cffy-fs-base` (16px max), since v2.5:

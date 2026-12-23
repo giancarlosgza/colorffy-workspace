@@ -374,6 +374,7 @@ export default defineNuxtConfig({
 - `UiIconMaterial` - Material Symbols (icon font glyph via `iconCode`)
 - `UiIconShapes` - Decorative geometric shapes
 - `UiIconSvg` - Wrapper for any inline SVG (paste into the slot, or pass `content`)
+- `UiIconTile` - Puts an icon in a colored square
 
 #### Images
 - `UiAvatar` - Avatar component

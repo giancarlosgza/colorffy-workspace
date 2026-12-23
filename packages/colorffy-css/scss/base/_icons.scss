@@ -52,7 +52,7 @@
     border: var(--_icon-wrap-border-size) solid;
     height: 100%;
 
-    // Semantic
+    // Semantic, deprecated: use the container classes or .icon-tile. Removed in 4.0
     &.icon-wrap-primary {
       --_icon-wrap-bg-color: color-mix(in var(--_icon-wrap-space), var(--cffy-primary-base-fixed) var(--_icon-wrap-tint-alpha), transparent);
       --_icon-wrap-color: var(--cffy-primary-a10);

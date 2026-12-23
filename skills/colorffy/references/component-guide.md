@@ -258,6 +258,7 @@ All three place *and* animate their indicator with pure CSS anchor positioning â
 - Use `UiIconMaterial` for Material Symbols (icon font glyph via `iconCode`)
 - Use `UiIconShapes` for decorative geometric shapes
 - Use `UiIconSvg` for any inline SVG (logos, brand marks) â€” paste into the slot, or pass `content` for data-driven icons from a local registry
+- Use `UiIconTile` to put an icon in a colored square (`color`, `variant`, `size`), not `icon-wrap` classes
 - All support `size`; `UiIconMaterial` and `UiIconSvg` also take `color` (it recolors monochrome SVGs), while `UiIconShapes` keeps its fixed gradients
 
 ## Decision Trees

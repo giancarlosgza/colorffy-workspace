@@ -1,0 +1,99 @@
+$colors: secondary, accent, success, warning, danger, info;
+
+@layer components.icon-tile {
+  // ==========================================================================
+  // ICON TILE COMPONENT
+  // ==========================================================================
+  .icon-tile {
+    --_icon-tile-size: var(--cffy-icon-tile-size, var(--cffy-space-48));
+    --_icon-tile-icon-size: var(--cffy-icon-tile-icon-size, 1.5rem);
+    --_icon-tile-radius: var(--cffy-icon-tile-radius, min(var(--cffy-radius-lg), var(--cffy-shape-container)));
+    --_icon-tile-bg-color: var(--cffy-icon-tile-bg-color, var(--cffy-primary-container));
+    --_icon-tile-color: var(--cffy-icon-tile-color, var(--cffy-on-primary-container));
+    --_icon-tile-border-color: transparent;
+
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    inline-size: var(--_icon-tile-size);
+    block-size: var(--_icon-tile-size);
+    border: var(--cffy-border-width-sm) solid var(--_icon-tile-border-color);
+    border-radius: var(--_icon-tile-radius);
+    background-color: var(--_icon-tile-bg-color);
+    color: var(--_icon-tile-color);
+    font-size: var(--_icon-tile-icon-size);
+    line-height: 1;
+    vertical-align: middle;
+
+    // The icon font sets its own size
+    & > i {
+      font-size: inherit;
+    }
+
+    // Colors
+    @each $color in $colors {
+      &.icon-tile-#{$color} {
+        --_icon-tile-bg-color: var(--cffy-#{$color}-container);
+        --_icon-tile-color: var(--cffy-on-#{$color}-container);
+      }
+    }
+
+    &.icon-tile-neutral {
+      --_icon-tile-bg-color: var(--cffy-muted-container);
+      --_icon-tile-color: var(--cffy-on-muted-container);
+    }
+
+    // Filled
+    &.icon-tile-filled {
+      --_icon-tile-bg-color: var(--cffy-primary-a10);
+      --_icon-tile-color: var(--cffy-on-primary);
+
+      @each $color in $colors {
+        &.icon-tile-#{$color} {
+          --_icon-tile-bg-color: var(--cffy-#{$color}-a10);
+          --_icon-tile-color: var(--cffy-on-#{$color});
+        }
+      }
+
+      &.icon-tile-neutral {
+        --_icon-tile-bg-color: var(--cffy-surface-a90);
+        --_icon-tile-color: var(--cffy-on-background-inverse);
+      }
+    }
+
+    // Outline
+    &.icon-tile-outline {
+      --_icon-tile-bg-color: transparent;
+      --_icon-tile-color: var(--cffy-on-background);
+      --_icon-tile-border-color: var(--cffy-outline-surface);
+    }
+
+    // Sizes
+    &.icon-tile-2xs {
+      --_icon-tile-size: var(--cffy-space-24);
+      --_icon-tile-icon-size: .875rem;
+      --_icon-tile-radius: min(var(--cffy-radius-sm), var(--cffy-shape-container));
+    }
+
+    &.icon-tile-xs {
+      --_icon-tile-size: var(--cffy-space-32);
+      --_icon-tile-icon-size: 1rem;
+      --_icon-tile-radius: min(var(--cffy-radius-md), var(--cffy-shape-container));
+    }
+
+    &.icon-tile-sm {
+      --_icon-tile-size: var(--cffy-space-40);
+      --_icon-tile-icon-size: 1.25rem;
+    }
+
+    &.icon-tile-lg {
+      --_icon-tile-size: 4rem;
+      --_icon-tile-icon-size: 2rem;
+    }
+
+    // Rounded
+    &.icon-tile-rounded {
+      --_icon-tile-radius: var(--cffy-radius-full);
+    }
+  }
+}
