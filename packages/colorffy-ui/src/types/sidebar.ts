@@ -129,7 +129,8 @@ export interface ISidebarDropdownProps {
 
   /**
    * Dropdown menu placement position.
-   * Only applies when interactive is true.
+   * Only applies when interactive is true. A `left` or `right` placement
+   * opens below or above the trigger on phones.
    * @default 'bottom'
    */
   placement?: FloatingPlacement

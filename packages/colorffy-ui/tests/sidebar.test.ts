@@ -135,3 +135,35 @@ it.each([375, 1000])('covers a sticky navbar with the drawer and its backdrop: %
   await expect.poll(() => at(100)?.closest('.navigation-drawer')).toBeTruthy()
   expect(at(width - 20)?.className).toContain('drawer-overlay')
 })
+
+it.each([
+  [375, 'right-start', false],
+  [375, 'right-end', true],
+  [1200, 'right-start', false]
+] as const)('keeps the dropdown menu on screen at %ipx: %s', async (width, placement, atBottom) => {
+  await page.viewport(width, 700)
+  const dropdown = () => h(UiSidebarDropdown, { title: 'Acme', placement }, () => h('li', { style: 'inline-size: 200px' }, 'Switch workspace'))
+  const root = await mount({
+    render: () => h(UiSidebar, { open: true }, {
+      header: () => atBottom || dropdown(),
+      body: () => 'Links',
+      footer: () => atBottom && dropdown()
+    })
+  })
+  const trigger = get(root, '[aria-haspopup="menu"]')
+  trigger.click()
+  await expect.poll(() => document.querySelector('.v-popper__popper--shown')).toBeTruthy()
+  const popper = get(document.body, '.v-popper__popper--shown')
+  await Promise.all(popper.getAnimations().map(animation => animation.finished))
+  const menu = popper.getBoundingClientRect()
+  const button = trigger.getBoundingClientRect()
+  expect(menu.left).toBeGreaterThanOrEqual(0)
+  expect(menu.right).toBeLessThanOrEqual(width)
+  expect(menu.bottom).toBeLessThanOrEqual(700)
+  if (width > 576)
+    expect(menu.left).toBeGreaterThanOrEqual(button.right)
+  else if (atBottom)
+    expect(menu.bottom).toBeLessThanOrEqual(button.top)
+  else
+    expect(menu.top).toBeGreaterThanOrEqual(button.bottom)
+})

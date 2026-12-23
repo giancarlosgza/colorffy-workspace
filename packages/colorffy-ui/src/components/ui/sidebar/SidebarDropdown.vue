@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ISidebarDropdownProps } from '@/types/sidebar'
+import { breakpointsBootstrapV5, useBreakpoints } from '@vueuse/core'
 import { Dropdown as VDropdown } from 'floating-vue'
 import { computed, ref } from 'vue'
 import { useFloatingContainer } from '@/composables/useFloatingContainer'
@@ -27,8 +28,13 @@ const isShown = ref(false)
 
 /** Composables */
 const floatingProps = useFloatingContainer()
+const isPhone = useBreakpoints(breakpointsBootstrapV5).smaller('sm')
 
 /** Computed */
+// A phone has no room beside the open sidebar
+const menuPlacement = computed(() => isPhone.value && /^(?:left|right)/.test(props.placement)
+  ? 'bottom-start'
+  : props.placement)
 const contentClasses = computed(() => [
   'drawer-dropdown-content',
   {
@@ -45,7 +51,7 @@ function toggleDropdown() {
 
 <template>
   <!-- With dropdown -->
-  <VDropdown v-if="interactive" v-model:shown="isShown" class="d-flex flex-grow-1" v-bind="floatingProps" :placement="placement">
+  <VDropdown v-if="interactive" v-model:shown="isShown" class="d-flex flex-grow-1" v-bind="floatingProps" :placement="menuPlacement">
     <!-- Trigger content -->
     <div
       :class="contentClasses"
