@@ -232,7 +232,7 @@ export const WithBadges: Story = {
               <UiBadge text="ADMIN" variant="outline" icon-code="&#xef3d;" icon-class="text-gradient gradient-violet" />
             </UiNavbarItem>
             <UiNavbarItem>
-              <UiBadge text="3" variant="danger" pill />
+              <UiBadge text="3" color="danger" pill />
             </UiNavbarItem>
           </template>
         </UiNavbarCollapse>

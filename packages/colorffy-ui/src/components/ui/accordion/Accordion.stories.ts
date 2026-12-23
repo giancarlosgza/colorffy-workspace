@@ -107,7 +107,7 @@ export const TransparentGroup: Story = {
   render: () => ({
     components: { UiAccordionGroup, UiAccordion },
     template: `
-      <UiAccordionGroup is-transparent>
+      <UiAccordionGroup variant="transparent">
         <UiAccordion title="Transparent Item 1" name="transparent">
           <template #content>
             <p>Content with transparent background</p>

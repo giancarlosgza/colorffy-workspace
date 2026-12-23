@@ -199,7 +199,7 @@ All three place *and* animate their indicator with pure CSS anchor positioning â
 - Use `dot` for a label-less indicator (unread, presence, activity)
 - Use `max` to cap a numeric `text` (e.g. `text="120"` with `:max="99"` renders "99+")
 - Use `attached` to overlay a badge on a `.position-relative` parent's corner (avatars, icon buttons, tabs)
-- Variants: intent colors (`primary`/`success`/`danger`/...), `outline`, `gradient`, `tonal tonal-<intent>`
+- `variant` (`filled`, `tonal`, `outline`, `gradient`) sets the look, `color` the intent
 - Use `UiBadgeGroup` for two or more badges, never a `d-flex` div
 - Badges are static (not clickable) â€” for interactive filters/tags/inputs use `UiChip` / `UiChipGroup` instead
 

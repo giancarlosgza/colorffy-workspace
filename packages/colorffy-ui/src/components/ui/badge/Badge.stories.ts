@@ -9,14 +9,23 @@ const meta = {
     variant: {
       control: 'select',
       options: [
-        'default',
+        'filled',
+        'tonal',
+        'outline',
+        'gradient'
+      ]
+    },
+    color: {
+      control: 'select',
+      options: [
         'primary',
         'secondary',
         'accent',
+        'neutral',
         'success',
         'warning',
         'danger',
-        'outline'
+        'info'
       ]
     },
     text: { control: 'text' },
@@ -43,35 +52,35 @@ export const Default: Story = {
 
 export const Primary: Story = {
   args: {
-    variant: 'primary',
+    color: 'primary',
     text: 'Primary'
   }
 }
 
 export const Secondary: Story = {
   args: {
-    variant: 'secondary',
+    color: 'secondary',
     text: 'Secondary'
   }
 }
 
 export const Success: Story = {
   args: {
-    variant: 'success',
+    color: 'success',
     text: 'Success'
   }
 }
 
 export const Warning: Story = {
   args: {
-    variant: 'warning',
+    color: 'warning',
     text: 'Warning'
   }
 }
 
 export const Danger: Story = {
   args: {
-    variant: 'danger',
+    color: 'danger',
     text: 'Danger'
   }
 }
@@ -85,14 +94,14 @@ export const Outline: Story = {
 
 export const Dot: Story = {
   args: {
-    variant: 'danger',
+    color: 'danger',
     dot: true
   }
 }
 
 export const MaxCount: Story = {
   args: {
-    variant: 'danger',
+    color: 'danger',
     pill: true,
     text: '120',
     max: 99
@@ -101,7 +110,7 @@ export const MaxCount: Story = {
 
 export const Attached: Story = {
   args: {
-    variant: 'danger',
+    color: 'danger',
     pill: true,
     text: '3',
     max: 9,
@@ -135,12 +144,12 @@ export const AllVariants: Story = {
     template: `
       <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
         <UiBadge text="Default" />
-        <UiBadge variant="primary" text="Primary" />
-        <UiBadge variant="secondary" text="Secondary" />
-        <UiBadge variant="accent" text="Accent" />
-        <UiBadge variant="success" text="Success" />
-        <UiBadge variant="warning" text="Warning" />
-        <UiBadge variant="danger" text="Danger" />
+        <UiBadge color="primary" text="Primary" />
+        <UiBadge color="secondary" text="Secondary" />
+        <UiBadge color="accent" text="Accent" />
+        <UiBadge color="success" text="Success" />
+        <UiBadge color="warning" text="Warning" />
+        <UiBadge color="danger" text="Danger" />
         <UiBadge variant="outline" text="Outline" />
       </div>
     `

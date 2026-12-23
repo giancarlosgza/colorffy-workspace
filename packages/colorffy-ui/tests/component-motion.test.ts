@@ -105,7 +105,7 @@ it('moves a segmented control like pill tabs', async () => {
   ]
   const host = await mount({
     render: () => h('div', [
-      h(UiTabs, { tabs, pillTabs: true }),
+      h(UiTabs, { tabs, variant: 'pills' }),
       h(UiSegmentedControls, { tabs })
     ])
   })

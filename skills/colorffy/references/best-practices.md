@@ -501,8 +501,8 @@ Use the group components, not a flex wrapper:
 </UiHeaderContent>
 
 <UiBadgeGroup>
-  <UiBadge text="On track" variant="tonal tonal-success" />
-  <UiBadge text="High priority" variant="tonal tonal-warning" />
+  <UiBadge text="On track" variant="tonal" color="success" />
+  <UiBadge text="High priority" variant="tonal" color="warning" />
 </UiBadgeGroup>
 ```
 

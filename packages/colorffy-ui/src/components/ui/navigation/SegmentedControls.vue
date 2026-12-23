@@ -133,6 +133,7 @@ watch(() => props.activeTab, (newVal) => {
             v-if="tab.badge"
             size="sm"
             :variant="tab.badge.variant"
+            :color="tab.badge.color"
             :text="tab.badge.text"
             :icon-code="tab.badge.iconCode"
             :icon-class="tab.badge.iconClass"

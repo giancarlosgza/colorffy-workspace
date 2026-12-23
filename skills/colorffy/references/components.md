@@ -219,10 +219,10 @@ Wrapper that styles a stack of accordion items. One-open-at-a-time behavior come
 ```
 
 **Props:**
-- `variant` ('borderless' | 'border-block' | 'pane', optional) - 'borderless' removes surface and borders; 'border-block' renders a flush list separated by horizontal rules; 'pane' matches a pane card, for a group on the page background
+- `variant` ('transparent' | 'borderless' | 'border-block' | 'pane', optional) - 'transparent' removes the background and keeps an outline; 'borderless' removes surface and borders; 'border-block' renders a flush list separated by horizontal rules; 'pane' matches a pane card, for a group on the page background
 - `size` ('sm' | 'md', default: md) - Scales item paddings, arrow, and title
 - `shape` ('rounded' | 'square', default: 'rounded') - Corner shape for items
-- `isTransparent` (boolean, default: false) - Transparent background with outline border
+- `isTransparent` (boolean) - Deprecated: use `variant="transparent"`
 - `customClass` (string | string[] | object | null)
 
 ## Alerts & Notifications
@@ -306,15 +306,16 @@ function onSave() {
 Badge/tag for static labels, counts, and status indicators. Renders a `<span>` (safe inside text and buttons); not clickable — for interactive filters/tags use `UiChip`.
 
 ```vue
-<UiBadge text="New" variant="primary" />
-<UiBadge text="9" variant="danger" pill />
-<UiBadge variant="danger" dot />
-<UiBadge variant="danger" pill text="120" :max="99" />
+<UiBadge text="New" color="primary" />
+<UiBadge text="9" color="danger" pill />
+<UiBadge color="danger" dot />
+<UiBadge color="danger" pill text="120" :max="99" />
 ```
 
 **Props:**
 - `text` (string | null) - Badge label
-- `variant` ('primary' | 'secondary' | 'accent' | 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'gradient' | 'default' | 'outline' | `'tonal tonal-<intent>'` (any intent except neutral), default: 'primary') - Color / style preset
+- `variant` ('filled' | 'tonal' | 'outline' | 'gradient', default: 'filled') - Look of the badge
+- `color` ('primary' | 'secondary' | 'accent' | 'neutral' | 'success' | 'warning' | 'danger' | 'info' | null) - Color of `filled` and `tonal`; a `filled` badge without one is primary. Colors in `variant` (`"success"`, `"tonal tonal-success"`) still work but are deprecated
 - `size` ('sm') - Only `sm` is supported
 - `pill` (boolean, default: false) - Fully rounded capsule; numbers/initials only, not full-word labels
 - `dot` (boolean, default: false) - Label-less notification dot; `text`/`iconCode` are ignored while `dot` is set
@@ -1503,17 +1504,18 @@ Horizontal tab navigation.
 
 **Props:**
 - `activeTab` (string) - Id of the active tab
-- `tabs` (array) - Tab items: `{ id, label, disabled?, panelId?, badge?, icon? }`; `badge` accepts `Partial<IBadgeProps>` (`text`, `variant`, `pill`, `iconCode`, ...) rendered after the label; `icon` is a Material Symbols entity code rendered before the label
-- `pillTabs` / `contrastTabs` (boolean) - Styling variants
+- `tabs` (array) - Tab items: `{ id, label, disabled?, panelId?, badge?, icon? }`; `badge` accepts `Partial<IBadgeProps>` (`text`, `variant`, `color`, `pill`, `iconCode`, ...) rendered after the label; `icon` is a Material Symbols entity code rendered before the label
+- `variant` ('underline' | 'pills', default: 'underline') - A line under the active tab, or a raised pill behind it
+- `pillTabs` / `contrastTabs` (boolean) - Deprecated: use `variant="pills"`, and `--cffy-tabs-pills-bg-color` for a stronger bar
 - `fluid` (boolean, default: false) - Stretches every tab to fill the available width equally
 - `fit` (boolean, default: false) - The tab bar is only as wide as its tabs instead of spanning the container; ignored when `fluid` is set
-- `rounded` (boolean, default: false) - Fully rounded pill tabs and indicator; only with `pillTabs`
+- `rounded` (boolean, default: false) - Fully rounded pill tabs and indicator; only with `variant="pills"`
 - `iconOnly` (boolean, default: false) - Tabs with an `icon` render as square icon buttons; the label stays as visually hidden text (accessible name) and a native `title` tooltip; tabs without an icon keep their label
 - `size` ('sm' | 'md' | null, default: null) - `'sm'` uses the default button height and font size
 - `mode` ('tabs' | 'radio', default: 'tabs') - `'radio'` renders a `radiogroup` of `radio` buttons (`aria-checked`) for a single choice with no panels (view switch, color mode picker); `panelId` is ignored. Name it with an `aria-label` attribute
 - `idPrefix` (string, default: 'tab') - Button ids are `<idPrefix>-<tab id>`; panels use that id in `aria-labelledby`. Set a unique prefix when two tab bars on a page share tab ids
 
-The active indicator (underline, or the raised pill with `pillTabs`) is placed and animated with pure CSS anchor positioning; where anchor positioning is unsupported the active tab falls back to its own border/background.
+The active indicator (underline, or the raised pill with `variant="pills"`) is placed and animated with pure CSS anchor positioning; where anchor positioning is unsupported the active tab falls back to its own border/background.
 
 **Emits:**
 - `update:activeTab` (tabId: string) - Fired when a tab is selected; use `v-model:active-tab`
@@ -1700,7 +1702,7 @@ On desktop the drawer is always visible. Below 1024px it slides in while `open`,
     <UiSidebarLink :as="NuxtLink" to="/" text="Home" icon="&#xe88a;" tooltip-text="Home" />
     <UiSidebarLink :as="NuxtLink" to="/inbox" text="Inbox" icon="&#xe156;" tooltip-text="Inbox">
       <template #badge>
-        <UiBadge text="4" variant="primary" size="sm" pill />
+        <UiBadge text="4" color="primary" size="sm" pill />
       </template>
     </UiSidebarLink>
 

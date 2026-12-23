@@ -96,6 +96,7 @@ function handleClick(event: MouseEvent) {
           v-if="badge"
           size="sm"
           :variant="badge.variant"
+          :color="badge.color"
           :text="badge.text"
           :icon-code="badge.iconCode"
           :icon-class="badge.iconClass"

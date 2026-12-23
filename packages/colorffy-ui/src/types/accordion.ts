@@ -3,7 +3,7 @@ import type { ClassValue, SizeLevel } from '@/types/shared'
 export type AccordionClassName = ClassValue
 
 export type AccordionSize = Extract<SizeLevel, 'sm' | 'md'>
-export type AccordionVariant = 'borderless' | 'border-block' | 'pane'
+export type AccordionVariant = 'transparent' | 'borderless' | 'border-block' | 'pane'
 export type AccordionShape = 'rounded' | 'square'
 
 /**
@@ -67,17 +67,19 @@ export interface IAccordionItemProps {
 /**
  * Interface props for the Accordion group component.
  * Notes:
- * - Wrap multiple accordion items. Set `isTransparent` for a surface-less container.
+ * - Wrap multiple accordion items. Set `variant="transparent"` for a surface-less container.
  * - Use `customClass` to pass classes to the wrapper element.
  */
 export interface IAccordionGroupProps {
   /**
    * Renders the group with a transparent background.
+   * @deprecated Use `variant="transparent"`. Removed in 4.0.
    */
   isTransparent?: boolean
 
   /**
    * Surface variant for the group.
+   * 'transparent' removes the background and keeps an outline;
    * 'borderless' removes background and borders; 'border-block' renders a
    * flush list separated by horizontal rules; 'pane' matches the surface of a
    * pane card, for a group placed on the page background. Accepts a custom string.

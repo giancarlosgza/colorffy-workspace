@@ -3,6 +3,7 @@ import type { IBaseLinkProps, SizeLevel } from '@/types/shared'
 
 export type TabsSize = Extract<SizeLevel, 'sm' | 'md'>
 export type TabsMode = 'tabs' | 'radio'
+export type TabsVariant = 'underline' | 'pills'
 
 /**
  * Shared interface for navigation and menu items.
@@ -161,12 +162,20 @@ export interface ITabsProps {
   tabs: ITabItem[]
 
   /**
+   * Look of the tab bar: a line under the active tab, or a raised pill behind it.
+   * @default 'underline'
+   */
+  variant?: TabsVariant
+
+  /**
    * When true, renders tabs with pill styling.
+   * @deprecated Use `variant="pills"`. Removed in 4.0.
    */
   pillTabs?: boolean
 
   /**
    * When true, applies contrast styling to tabs.
+   * @deprecated Set `--cffy-tabs-pills-bg-color`, or a background class on the tab bar. Removed in 4.0.
    */
   contrastTabs?: boolean
 
@@ -188,7 +197,7 @@ export interface ITabsProps {
 
   /**
    * When true, pill tabs and their indicator are fully rounded.
-   * Only applies together with `pillTabs`.
+   * Only applies with `variant="pills"`.
    */
   rounded?: boolean
 

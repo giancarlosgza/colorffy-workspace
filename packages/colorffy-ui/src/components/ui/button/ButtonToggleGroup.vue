@@ -155,6 +155,7 @@ function getIconClass(option: IButtonToggleOption): string {
         <div v-if="option.badge && option.badge.text">
           <UiBadge
             :variant="option.badge.variant"
+            :color="option.badge.color"
             :text="option.badge.text"
           />
         </div>

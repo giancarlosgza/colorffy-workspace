@@ -160,7 +160,7 @@ spotlight: true
 ```vue
 <template>
   <UiButton variant="filled" color="primary" text="Get started" />
-  <UiBadge text="New" variant="accent" pill />
+  <UiBadge text="New" color="accent" pill />
 </template>
 ```
 :::

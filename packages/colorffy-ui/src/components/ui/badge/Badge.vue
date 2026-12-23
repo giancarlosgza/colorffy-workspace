@@ -6,7 +6,8 @@ import UiIconMaterial from '../icon/Material.vue'
 /** Props */
 const props = withDefaults(defineProps<IBadgeProps>(), {
   text: undefined,
-  variant: 'primary',
+  variant: 'filled',
+  color: null,
   iconCode: null,
   size: undefined,
   pill: false,
@@ -19,11 +20,27 @@ const props = withDefaults(defineProps<IBadgeProps>(), {
 })
 
 /** Computed */
+const variantClass = computed(() => {
+  const { variant, color } = props
+  if (!color || variant === 'outline' || variant === 'gradient') {
+    return variant && `badge-${variant === 'filled'
+      ? 'primary'
+      : variant}`
+  }
+
+  if (variant?.startsWith('tonal')) {
+    return `badge-tonal tonal-${color === 'neutral'
+      ? 'default'
+      : color}`
+  }
+
+  return `badge-${color}`
+})
 const badgeClasses = computed(() => {
   const classes = []
 
-  if (props.variant)
-    classes.push(`badge-${props.variant}`)
+  if (variantClass.value)
+    classes.push(variantClass.value)
 
   if (props.size === 'sm')
     classes.push('badge-sm')

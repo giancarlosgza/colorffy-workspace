@@ -261,6 +261,7 @@ export interface IButtonToggleOption {
    */
   badge?: {
     variant?: IBadgeProps['variant']
+    color?: IBadgeProps['color']
     text?: string
   }
 

@@ -7,6 +7,7 @@ import UiIconMaterial from '../icon/Material.vue'
 
 /** Props */
 const props = withDefaults(defineProps<ITabsProps>(), {
+  variant: undefined,
   pillTabs: false,
   contrastTabs: false,
   activeTab: undefined,
@@ -34,12 +35,15 @@ const focusableId = computed(() => {
   const active = tabs.value.find(tab => tab.id === activeTabName.value && !tab.disabled)
   return active?.id ?? tabs.value.find(tab => !tab.disabled)?.id ?? ''
 })
+const isPills = computed(() => props.variant
+  ? props.variant === 'pills'
+  : props.pillTabs)
 const tabsClasses = computed(() => ({
-  'tabs-pills': props.pillTabs,
+  'tabs-pills': isPills.value,
   'tabs-contrast': props.contrastTabs,
   'tabs-fluid': props.fluid,
   'tabs-fit': props.fit && !props.fluid,
-  'tabs-rounded': props.rounded && props.pillTabs,
+  'tabs-rounded': props.rounded && isPills.value,
   'tabs-sm': props.size === 'sm',
   'tabs-icon-only': props.iconOnly
 }))
@@ -154,6 +158,7 @@ watch(() => props.activeTab, (newVal) => {
           v-if="tab.badge"
           size="sm"
           :variant="tab.badge.variant"
+          :color="tab.badge.color"
           :text="tab.badge.text"
           :icon-code="tab.badge.iconCode"
           :icon-class="tab.badge.iconClass"

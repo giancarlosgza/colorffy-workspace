@@ -188,7 +188,7 @@ export const CustomItemSlot: Story = {
       <UiTimeline :items="items">
         <template #item-release="{ item }">
           <p class="subtitle-1 mb-1">{{ item.title }}</p>
-          <UiBadge text="Production" variant="tonal tonal-success" size="sm" />
+          <UiBadge text="Production" variant="tonal" color="success" size="sm" />
         </template>
         <template #item-incident="{ item }">
           <p class="subtitle-1 mb-1">{{ item.title }}</p>

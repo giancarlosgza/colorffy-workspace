@@ -1,13 +1,13 @@
 import type { ClassValue, ThemeColor } from '@/types/shared'
 
 export type BadgeClassName = ClassValue
-export type BadgeVariant = ThemeColor | 'gradient' | 'default' | 'outline' | `tonal tonal-${Exclude<ThemeColor, 'neutral'>}` | 'tonal tonal-default' | (string & {})
+export type BadgeVariant = 'filled' | 'tonal' | 'outline' | 'gradient' | (string & {})
 export type BadgeSize = 'sm'
 
 /**
  * Interface props for the Badge component.
  * Notes:
- * - Prefer intent-like variants; legacy strings stay supported.
+ * - `variant` picks the look and `color` the intent, as in Button and Avatar.
  * - Use `size` for scalable sizing ('sm').
  * - Use `pill` to enable fully rounded capsule style.
  */
@@ -18,11 +18,17 @@ export interface IBadgeProps {
   text?: string | null
 
   /**
-   * Variant/style preset.
-   * Prefer intent names (primary/secondary/accent/neutral/success/warning/danger)
-   * or documented tonal forms. Legacy strings still supported.
+   * Look of the badge. Colors in this prop (`'success'`, `'tonal tonal-success'`)
+   * still work but are deprecated: use `color`.
+   * @default 'filled'
    */
   variant?: BadgeVariant
+
+  /**
+   * Color of the `filled` and `tonal` variants. A `filled` badge without one is
+   * primary.
+   */
+  color?: ThemeColor | null
 
   /**
    * Optional icon of the badge. Can be a string or null.

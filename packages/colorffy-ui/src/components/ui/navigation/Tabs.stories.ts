@@ -7,8 +7,10 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     tabs: { control: 'object' },
-    pillTabs: { control: 'boolean' },
-    contrastTabs: { control: 'boolean' },
+    variant: {
+      control: 'select',
+      options: ['underline', 'pills']
+    },
     fluid: { control: 'boolean' }
   }
 } satisfies Meta<typeof UiTabs>
@@ -39,7 +41,7 @@ export const Default: Story = {
 export const PillTabs: Story = {
   args: {
     tabs: defaultTabs,
-    pillTabs: true
+    variant: 'pills'
   }
 }
 
@@ -53,7 +55,7 @@ export const ContrastTabs: Story = {
 export const PillWithContrast: Story = {
   args: {
     tabs: defaultTabs,
-    pillTabs: true,
+    variant: 'pills',
     contrastTabs: true
   }
 }
@@ -67,7 +69,7 @@ export const ManyTabs: Story = {
 export const ManyPillTabs: Story = {
   args: {
     tabs: manyTabs,
-    pillTabs: true
+    variant: 'pills'
   }
 }
 
@@ -89,7 +91,7 @@ export const TwoTabs: Story = {
       { id: 'login', label: 'Login' },
       { id: 'signup', label: 'Sign Up' }
     ],
-    pillTabs: true
+    variant: 'pills'
   }
 }
 
@@ -126,7 +128,7 @@ export const WithIcons: Story = {
 // Square icon buttons; the label stays the accessible name and a hover tooltip
 export const IconOnly: Story = {
   args: {
-    pillTabs: true,
+    variant: 'pills',
     rounded: true,
     iconOnly: true,
     tabs: [
@@ -176,7 +178,7 @@ export const RadioMode: Story = {
   args: {
     mode: 'radio',
     idPrefix: 'color-mode',
-    pillTabs: true,
+    variant: 'pills',
     rounded: true,
     fit: true,
     size: 'sm',
