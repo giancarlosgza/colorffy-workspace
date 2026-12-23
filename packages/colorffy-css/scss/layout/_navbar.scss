@@ -144,7 +144,7 @@
         color: var(--_navbar-brand-hover-color);
       }
 
-      &:is(:active, :focus) {
+      &:is(:active, :focus-visible) {
         color: var(--cffy-primary-a30);
       }
     }

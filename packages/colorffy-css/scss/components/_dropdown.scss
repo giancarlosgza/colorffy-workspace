@@ -105,7 +105,7 @@
                   font-weight: var(--cffy-fw-700);
                   font-family: var(--cffy-font-primary);
 
-                  &:is(:hover, :focus, :active) {
+                  &:is(:hover, :focus-visible, :active) {
                     background-color: inherit;
                     color: inherit;
                     cursor: default;

@@ -193,7 +193,7 @@
     }
   }
 
-  &:is(:focus, :active) {
+  &:is(:focus-visible, :active) {
     --_btn-shadow: var(--cffy-shadow-lg);
   }
 
@@ -212,7 +212,7 @@
     --_btn-bg-color: color-mix(in oklab, #{$bg}, #{$tone} 15%);
   }
 
-  &:is(:focus, :active) {
+  &:is(:focus-visible, :active) {
     --_btn-bg-color: color-mix(in oklab, #{$bg}, #{$tone} 30%);
   }
 }

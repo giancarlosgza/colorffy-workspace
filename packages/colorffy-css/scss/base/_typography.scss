@@ -199,7 +199,7 @@
       }
     }
 
-    &:is(:active, :focus) {
+    &:is(:active, :focus-visible) {
       color: var(--cffy-link-active-color, var(--cffy-primary-a30));
       text-decoration: none;
     }

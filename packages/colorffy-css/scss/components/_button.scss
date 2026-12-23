@@ -44,7 +44,7 @@
           --_btn-bg-color: var(--cffy-primary-a20);
         }
 
-        &:is(:focus, :active) {
+        &:is(:focus-visible, :active) {
           --_btn-bg-color: var(--cffy-primary-a30);
         }
 
@@ -57,7 +57,7 @@
             --_btn-bg-color: var(--cffy-secondary-a20);
           }
 
-          &:is(:focus, :active) {
+          &:is(:focus-visible, :active) {
             --_btn-bg-color: var(--cffy-secondary-a30);
           }
         }
@@ -70,7 +70,7 @@
             --_btn-bg-color: var(--cffy-accent-a20);
           }
 
-          &:is(:focus, :active) {
+          &:is(:focus-visible, :active) {
             --_btn-bg-color: var(--cffy-accent-a30);
           }
         }
@@ -84,7 +84,7 @@
             --_btn-bg-color: var(--cffy-success-a20);
           }
 
-          &:is(:focus, :active) {
+          &:is(:focus-visible, :active) {
             --_btn-bg-color: var(--cffy-success-a30);
           }
         }
@@ -97,7 +97,7 @@
             --_btn-bg-color: var(--cffy-warning-a20);
           }
 
-          &:is(:focus, :active) {
+          &:is(:focus-visible, :active) {
             --_btn-bg-color: var(--cffy-warning-a30);
           }
         }
@@ -110,7 +110,7 @@
             --_btn-bg-color: var(--cffy-danger-a20);
           }
 
-          &:is(:focus, :active) {
+          &:is(:focus-visible, :active) {
             --_btn-bg-color: var(--cffy-danger-a30);
           }
         }
@@ -123,7 +123,7 @@
             --_btn-bg-color: var(--cffy-info-a20);
           }
 
-          &:is(:focus, :active) {
+          &:is(:focus-visible, :active) {
             --_btn-bg-color: var(--cffy-info-a30);
           }
         }
@@ -137,7 +137,7 @@
             --_btn-bg-color: color-mix(in oklab, var(--cffy-color-brand-white-500) 92%, var(--cffy-color-brand-black-500));
           }
 
-          &:is(:focus, :active) {
+          &:is(:focus-visible, :active) {
             --_btn-bg-color: color-mix(in oklab, var(--cffy-color-brand-white-500) 84%, var(--cffy-color-brand-black-500));
           }
         }
@@ -150,7 +150,7 @@
             --_btn-bg-color: color-mix(in oklab, var(--cffy-color-brand-black-500) 78%, var(--cffy-color-brand-white-500));
           }
 
-          &:is(:focus, :active) {
+          &:is(:focus-visible, :active) {
             --_btn-bg-color: color-mix(in oklab, var(--cffy-color-brand-black-500) 68%, var(--cffy-color-brand-white-500));
           }
         }
@@ -206,7 +206,7 @@
           --_btn-shadow: var(--cffy-shadow-xs);
         }
 
-        &:is(:focus, :active) {
+        &:is(:focus-visible, :active) {
           --_btn-bg-color: var(--cffy-surface-container-low);
           --_btn-shadow: var(--cffy-shadow-xs);
         }
@@ -246,7 +246,7 @@
           @include m.btn-tonal(var(--cffy-primary-container), var(--cffy-primary-a10), var(--cffy-on-primary-container));
         }
 
-        &:is(:focus, :active) {
+        &:is(:focus-visible, :active) {
           --_btn-shadow: none;
           @include m.btn-tonal(f.tonal(var(--cffy-primary-a20)), var(--cffy-primary-a20), var(--cffy-on-primary-container));
         }
@@ -307,7 +307,7 @@
           --_btn-border-color: transparent;
           --_btn-shadow: var(--cffy-shadow-md);
 
-          &:is(:hover, :focus, :active) {
+          &:is(:hover, :focus-visible, :active) {
             --_btn-shadow: var(--cffy-shadow-md);
           }
         }
@@ -387,7 +387,7 @@
           --cffy-gradient-angle: 180deg;
         }
 
-        &:is(:focus, :active) {
+        &:is(:focus-visible, :active) {
           --cffy-gradient-angle: 360deg;
         }
 
@@ -513,7 +513,7 @@
         cursor: not-allowed;
         opacity: 0.75;
 
-        &:is(:hover, :focus, :active) {
+        &:is(:hover, :focus-visible, :active) {
           --_btn-bg-color: var(--cffy-surface-disabled);
           --_btn-shadow: none;
 
@@ -538,7 +538,7 @@
           }
         }
 
-        &:is(:focus, :active) {
+        &:is(:focus-visible, :active) {
           scale: none;
         }
       }
