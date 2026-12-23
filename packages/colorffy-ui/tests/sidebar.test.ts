@@ -167,3 +167,31 @@ it.each([
   else
     expect(menu.top).toBeGreaterThanOrEqual(button.bottom)
 })
+
+it.each(['compact', 'comfortable', 'spacious'])('lines the toggle up with the links: %s', async (density) => {
+  await page.viewport(1200, 700)
+  const root = await mount({
+    render: () => [false, true].map(rail => h('div', { 'data-density': density }, [
+      h(UiSidebar, { open: true, rail }, {
+        header: () => [
+          h('b', 'Acme'),
+          h(UiSidebarToggle)
+        ],
+        body: () => h(UiSidebarGroup, () => h(UiSidebarLink, {
+          text: 'Home',
+          href: '#',
+          icon: '&#xe88a;'
+        }))
+      })
+    ]))
+  })
+  const [open, rail] = [
+    ...root.querySelectorAll('.navigation-drawer')
+  ]
+  const box = (sidebar: Element | undefined, selector: string) => get(sidebar!, selector).getBoundingClientRect()
+  const center = (rect: DOMRect) => rect.left + rect.width / 2
+  const header = box(open, '.drawer-header')
+  expect(box(open, '.drawer-toggle .btn').right).toBeCloseTo(header.right, 0)
+  expect(box(open, '.drawer-toggle .btn').top + 18).toBeCloseTo(header.top + header.height / 2, 0)
+  expect(center(box(rail, '.drawer-toggle .btn'))).toBeCloseTo(center(box(rail, '.drawer-item')), 0)
+})

@@ -124,6 +124,10 @@
             inline-size: var(--_sidebar-toggle-size);
             block-size: var(--_sidebar-toggle-size);
             transition: inset var(--_sidebar-duration) var(--_sidebar-easing);
+
+            .btn {
+              --_btn-height: var(--_sidebar-toggle-size);
+            }
           }
         }
       }
