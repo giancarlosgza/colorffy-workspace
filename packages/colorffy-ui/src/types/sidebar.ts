@@ -1,3 +1,4 @@
+import type { INavbarToggleEmits, INavbarToggleProps } from '@/types/navbar'
 import type { ClassValue, FloatingPlacement, IBaseLinkProps } from '@/types/shared'
 
 export type SidebarClassName = ClassValue
@@ -138,6 +139,23 @@ export interface ISidebarDropdownProps {
    */
   customClass?: string | null
 }
+
+/**
+ * Interface props for the SidebarToggle component.
+ * A `UiNavbarToggle` for the sidebar's `header` slot, hidden below 1024px.
+ */
+export interface ISidebarToggleProps extends Omit<INavbarToggleProps, 'id' | 'showToggleButton' | 'mobileOnly'> {
+  /**
+   * Optional id for the toggle button.
+   * @default 'sidebar-toggle'
+   */
+  id?: string
+}
+
+/**
+ * Interface for the SidebarToggle component emits.
+ */
+export type ISidebarToggleEmits = INavbarToggleEmits
 
 /**
  * Interface props for the SidebarText component.

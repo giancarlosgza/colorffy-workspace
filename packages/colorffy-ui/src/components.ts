@@ -133,6 +133,7 @@ export { default as UiSidebarDropdown } from './components/ui/sidebar/SidebarDro
 export { default as UiSidebarGroup } from './components/ui/sidebar/SidebarGroup.vue'
 export { default as UiSidebarLink } from './components/ui/sidebar/SidebarLink.vue'
 export { default as UiSidebarText } from './components/ui/sidebar/SidebarText.vue'
+export { default as UiSidebarToggle } from './components/ui/sidebar/SidebarToggle.vue'
 
 // Components - Stepper
 export { default as UiStepper } from './components/ui/stepper/Stepper.vue'

@@ -1,7 +1,13 @@
 import { expect, it } from 'vitest'
-import { h } from 'vue'
+import { page } from 'vitest/browser'
+import { h, reactive } from 'vue'
+import UiNavbar from '@/components/ui/navbar/Navbar.vue'
+import UiNavbarToggle from '@/components/ui/navbar/NavbarToggle.vue'
+import UiSidebar from '@/components/ui/sidebar/Sidebar.vue'
+import UiSidebarDropdown from '@/components/ui/sidebar/SidebarDropdown.vue'
 import UiSidebarGroup from '@/components/ui/sidebar/SidebarGroup.vue'
 import UiSidebarLink from '@/components/ui/sidebar/SidebarLink.vue'
+import UiSidebarToggle from '@/components/ui/sidebar/SidebarToggle.vue'
 import { get, mount } from './mount'
 
 it('puts the id on the link', async () => {
@@ -59,4 +65,60 @@ it('keeps the rail dividers visible without a layout border', async () => {
   })
   expect(getComputedStyle(get(host, 'nav')).borderRightColor).toBe('rgba(0, 0, 0, 0)')
   expect(getComputedStyle(get(host, '.drawer-text'), '::after').borderTopColor).not.toBe('rgba(0, 0, 0, 0)')
+})
+
+it.each([true, false])('moves the toggle under the logo in the rail, bordered: %s', async (bordered) => {
+  await page.viewport(1200, 700)
+  const props = reactive({ bordered, rail: false })
+  const onToggle = () => {
+    props.rail = !props.rail
+  }
+  const root = await mount({
+    render: () => h('div', { style: '--cffy-sidebar-duration: 0ms' }, h(UiSidebar, props, {
+      header: () => [
+        h(UiSidebarDropdown, { title: 'Acme', subtitle: 'Workspace' }, {
+          leading: () => h('span', { class: 'logo', style: 'inline-size: 2.5rem; block-size: 2.5rem' })
+        }),
+        h(UiSidebarToggle, { collapsed: props.rail, onToggle })
+      ],
+      body: () => h(UiSidebarLink, { text: 'Home', icon: '&#xe88a;', href: '#' })
+    }))
+  })
+  const box = (selector: string) => get(root, selector).getBoundingClientRect()
+  const center = (selector: string) => box(selector).left + box(selector).width / 2
+  const button = get(root, '.drawer-toggle button')
+
+  expect(box('.drawer-toggle').left).toBeGreaterThanOrEqual(box('.drawer-dropdown-content').right)
+  expect(button.getAttribute('aria-expanded')).toBe('true')
+
+  button.focus()
+  button.click()
+  await expect.poll(() => box('.navigation-drawer').width).toBeLessThan(80)
+  expect(Math.abs(center('.drawer-toggle') - center('.logo'))).toBeLessThan(1)
+  expect(box('.drawer-toggle').top).toBeGreaterThanOrEqual(box('.logo').bottom)
+  expect(box('.drawer-toggle').bottom).toBeLessThanOrEqual(box('.drawer-item').top)
+  expect(getComputedStyle(button).visibility).toBe('visible')
+  expect(button.getAttribute('aria-expanded')).toBe('false')
+  expect(document.activeElement).toBe(button)
+})
+
+it.each([
+  [1200, true],
+  [800, false]
+] as const)('shows one toggle at %ipx', async (width, inSidebar) => {
+  await page.viewport(width, 700)
+  const root = await mount({
+    render: () => [
+      h(UiSidebar, { open: true }, {
+        header: () => [
+          h('b', 'Acme'),
+          h(UiSidebarToggle)
+        ]
+      }),
+      h(UiNavbar, null, () => h(UiNavbarToggle, { mobileOnly: true }))
+    ]
+  })
+  const isShown = (selector: string) => get(root, selector).getClientRects().length > 0
+  expect(isShown('#sidebar-toggle')).toBe(inSidebar)
+  expect(isShown('#sidebar-collapse')).toBe(!inSidebar)
 })

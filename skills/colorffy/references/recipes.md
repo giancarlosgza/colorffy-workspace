@@ -28,15 +28,18 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 
 ## App shell
 **Use for:** the Nuxt layout wrapping every signed-in page.
-**Regions:** grid → `grid-main-content`, nav → UiSidebar (UiSidebarDropdown switcher, UiSidebarLink, UiSidebarText, UiSidebarGroup), top bar → UiNavbar sticky (UiNavbarToggle, UiNavbarTitle, UiInputSearch, UiButtonMenu "New", bell + UiPopover, UiNavbarAvatar), account → UiPopoverMenu (UiPopoverMenuUser, groups, color mode UiTabs), phones → UiNavigationBar, feedback → one UiAlertToast
+**Regions:** grid → `grid-main-content`, nav → UiSidebar (UiSidebarDropdown switcher, UiSidebarToggle, UiSidebarLink, UiSidebarText, UiSidebarGroup), top bar → UiNavbar sticky (UiNavbarToggle `mobile-only`, UiNavbarTitle, UiInputSearch, UiButtonMenu "New", bell + UiPopover, UiNavbarAvatar), account → UiPopoverMenu (UiPopoverMenuUser, groups, color mode UiTabs), phones → UiNavigationBar, feedback → one UiAlertToast
 
 ```vue
 <div class="grid-main-content">
   <UiSidebar bordered :rail="collapsed" :open="collapsed" @update:open="collapsed = $event">
-    <template #header><UiSidebarDropdown title="Orbit" subtitle="Product team" placement="right-start">
-      <template #leading><img src="/logo.svg" alt=""></template>
-      <UiButtonMenuItem item-text="Personal" icon="&#xe7fd;" />
-    </UiSidebarDropdown></template>
+    <template #header>
+      <UiSidebarDropdown title="Orbit" subtitle="Product team" placement="right-start">
+        <template #leading><img src="/logo.svg" alt=""></template>
+        <UiButtonMenuItem item-text="Personal" icon="&#xe7fd;" />
+      </UiSidebarDropdown>
+      <UiSidebarToggle :collapsed="collapsed" @toggle="collapsed = !collapsed" />
+    </template>
     <template #body>
       <UiSidebarLink :as="NuxtLink" to="/" text="Home" icon="&#xe88a;" tooltip-text="Home" />
       <UiSidebarText text="Favorites" />
@@ -51,7 +54,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
   </UiSidebar>
   <main>
     <UiNavbar v-on-click-outside="closeMenu" sticky fluid>
-      <UiNavbarToggle show-toggle-button :collapsed="collapsed" @toggle="collapsed = !collapsed" />
+      <UiNavbarToggle mobile-only :collapsed="collapsed" @toggle="collapsed = !collapsed" />
       <UiNavbarTitle :title="(route.meta.pageTitle as string) || 'Home'" />
       <UiNavbarCollapse>
         <UiNavbarNav position="start"><UiNavbarItem>

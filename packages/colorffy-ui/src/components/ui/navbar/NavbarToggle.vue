@@ -10,7 +10,8 @@ const props = withDefaults(defineProps<INavbarToggleProps>(), {
   id: 'sidebar-collapse',
   collapsed: false,
   customClass: null,
-  showToggleButton: false
+  showToggleButton: false,
+  mobileOnly: false
 })
 
 /** Emits */
@@ -27,7 +28,8 @@ const iconCode = computed(() => props.collapsed ? '&#xf7e4;' : '&#xe9e2;')
 const toggleClasses = computed(() => [
   'sidebar-collapse-button',
   {
-    'sidebar-collapse-visible-mobile': props.showToggleButton
+    'sidebar-collapse-visible-mobile': props.showToggleButton || props.mobileOnly,
+    'sidebar-collapse-mobile-only': props.mobileOnly
   },
   props.customClass
 ])

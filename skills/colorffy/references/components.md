@@ -1614,6 +1614,7 @@ const menuOpen = ref(false)
   - `controls` - An element id, set as `aria-controls`
   - `id` (default 'sidebar-collapse'), `customClass`
   - `showToggleButton` (boolean, default: false) - The button is hidden below 1024px unless this is set
+  - `mobileOnly` (boolean, default: false) - Shown only below 1024px; pair it with a `UiSidebarToggle`
   - **Emits:** `toggle`. See UiSidebar for the wiring
 - `UiNavbarCollapse` - Desktop region, hidden below 992px. Put `UiNavbarNav` groups in the default slot, or use the `#start` / `#end` slots, which render the `ul.navbar-nav` groups for you (ignored when the default slot is used). `customClass`
 - `UiNavbarNav` - `ul.navbar-nav` group. `position` ('start' | 'end', default 'start'): `start` sits next to the brand, `end` is pushed to the far edge. `customClass`. Its styles only apply inside `UiNavbarCollapse`
@@ -1730,9 +1731,10 @@ On desktop the drawer is always visible. Below 1024px it slides in while `open`,
 - `UiSidebarText` - Section label: `text`, `customClass`
 - `UiSidebarGroup` - `text`, `icon` (shown only when `collapsible`), `collapsible` (default false), `defaultOpen` (default true), `tooltipText` / `tooltipPlacement` (default `'right'`, collapsible header only), `customClass`; default slot holds the links
 - `UiSidebarLink` - `as` (default `'a'`), `to` / `href`, `text`, `icon`, `child` (indented), `active`, `disabled`, `tooltipText`, `tooltipPlacement` (default `'right'`), `ariaLabelledby`, `customClass`; `#badge` slot after the text
+- `UiSidebarToggle` - Collapse button for the `#header` slot, as a direct child after the logo or `UiSidebarDropdown`. Hidden below 1024px; sits under the logo in the rail. `collapsed`, `controls`, `collapseText`, `expandText`, `id` (default 'sidebar-toggle'), `customClass`. **Emits:** `toggle`
 - `UiSidebarDropdown` - `title`, `subtitle`, `interactive` (default true; `false` renders static text), `placement` (default `'bottom'`), `customClass`; the default slot is the dropdown menu (e.g. `UiButtonMenuItem`s), rendered only when `interactive`. `#leading` slot: logo or avatar before the title, up to `--cffy-sidebar-brand-size` wide
 
-**Rail behavior:** the logo and item icons keep their position; labels, badges and arrows fade out, section labels become a divider, child indent collapses. Every link and group needs an `icon` and `tooltip-text`. In `#header` only the first element stays visible. A `UiSidebarDropdown` shows only its `#leading` slot (still opens the menu) and is hidden without one. Add `drawer-rail-hidden` to cards, badges and other content that doesn't fit. `--cffy-sidebar-padding` must be a single length.
+**Rail behavior:** the logo and item icons keep their position; labels, badges and arrows fade out, section labels become a divider, child indent collapses. Every link and group needs an `icon` and `tooltip-text`. In `#header` only the first element and a `UiSidebarToggle` stay visible. A `UiSidebarDropdown` shows only its `#leading` slot (still opens the menu) and is hidden without one. Add `drawer-rail-hidden` to cards, badges and other content that doesn't fit. `--cffy-sidebar-padding` must be a single length.
 
 Toggle it from the navbar with `UiNavbarToggle`. The toggle is hidden below 1024px unless `show-toggle-button` is set. Its `collapsed` prop follows the rail: `aria-expanded` is `!collapsed`, and the tooltip switches to `expandText` when true. The usual app shell drives both states from one boolean:
 
@@ -1740,6 +1742,8 @@ Toggle it from the navbar with `UiNavbarToggle`. The toggle is hidden below 1024
 <UiSidebar :rail="collapsed" v-model:open="collapsed">…</UiSidebar>
 <UiNavbarToggle show-toggle-button :collapsed="collapsed" @toggle="collapsed = !collapsed" />
 ```
+
+To keep the button in the sidebar on desktop (best with a breadcrumb in the navbar), put `<UiSidebarToggle :collapsed="collapsed" @toggle="collapsed = !collapsed" />` in `#header` and use `<UiNavbarToggle mobile-only … />` in the navbar.
 
 ### UiPopoverMenu
 Dropdown panel (account menus, overflow menus) with `header` / `body` / `footer` slots. Fill `#body` with `UiPopoverMenuGroup` blocks of `UiPopoverMenuItem` rows, separated by `UiDivider`.

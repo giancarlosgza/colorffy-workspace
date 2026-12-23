@@ -113,6 +113,7 @@ onMounted(() => {
           <UiButtonMenuDivider />
           <UiButtonMenuItem item-text="Create workspace" icon="&#xe145;" />
         </UiSidebarDropdown>
+        <UiSidebarToggle :collapsed="sidebarCollapse" @toggle="sidebarCollapse = !sidebarCollapse" />
       </template>
 
       <template #body>
@@ -170,7 +171,7 @@ onMounted(() => {
     <main>
       <UiNavbar v-on-click-outside="closeMenu" sticky fluid bordered>
         <UiNavbarToggle
-          :show-toggle-button="true"
+          mobile-only
           :collapsed="sidebarCollapse"
           @toggle="sidebarCollapse = !sidebarCollapse"
         />

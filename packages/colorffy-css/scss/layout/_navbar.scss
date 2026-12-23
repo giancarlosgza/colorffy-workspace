@@ -705,6 +705,12 @@
     }
   }
 
+  @media (width >= 1024px) {
+    .sidebar-collapse-button.sidebar-collapse-mobile-only {
+      display: none;
+    }
+  }
+
   @include m.media-query(992) {
     .nav-sticky {
       z-index: v.$z-index-fullscreen;

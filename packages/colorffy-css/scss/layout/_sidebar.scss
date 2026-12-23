@@ -22,6 +22,7 @@
     --_sidebar-brand-size: var(--cffy-sidebar-brand-size, 2.5rem);
     --_sidebar-border-width: 0px;
     --_sidebar-rail-width: var(--cffy-sidebar-rail-width, calc(var(--_sidebar-padding) * 2 + var(--_sidebar-brand-size) + var(--_sidebar-border-width)));
+    --_sidebar-toggle-size: 2.25rem;
     --_sidebar-item-color: var(--cffy-sidebar-item-color, color-mix(in oklab, var(--cffy-muted-a10) 37%, var(--_sidebar-color) 43%));
     --_sidebar-item-bg-color: transparent;
     --_sidebar-item-shadow: none;
@@ -82,7 +83,7 @@
         word-break: break-all;
         align-items: center;
 
-        > :first-child ~ * {
+        > :first-child ~ :not(.drawer-toggle) {
           transition: opacity var(--cffy-duration-150) ease-in-out,
             visibility var(--cffy-duration-150);
         }
@@ -104,6 +105,26 @@
           border-radius: min(var(--cffy-radius-md), var(--cffy-shape-control));
           padding: .25rem;
           background-color: color-mix(in oklab, var(--cffy-primary-a10) 35%, transparent);
+        }
+
+        // Sidebar toggle
+        @media (width >= map.get(v.$breakpoints, 1024)) {
+          &:has(> .drawer-toggle) {
+            position: relative;
+            padding-inline-end: calc(var(--_sidebar-toggle-size) + var(--_sidebar-spacing) / 2);
+            transition: padding var(--_sidebar-duration) var(--_sidebar-easing);
+          }
+
+          > .drawer-toggle {
+            position: absolute;
+            inset-block-start: calc((100% - var(--_sidebar-toggle-size)) / 2);
+            inset-inline-end: 0;
+            display: grid;
+            place-items: center;
+            inline-size: var(--_sidebar-toggle-size);
+            block-size: var(--_sidebar-toggle-size);
+            transition: inset var(--_sidebar-duration) var(--_sidebar-easing);
+          }
         }
       }
 
@@ -362,9 +383,19 @@
               min-width: 0;
             }
 
-            > :first-child ~ * {
+            > :first-child ~ :not(.drawer-toggle) {
               opacity: 0;
               visibility: hidden;
+            }
+
+            &:has(> .drawer-toggle) {
+              padding-inline-end: 0;
+              padding-block-end: calc(var(--_sidebar-toggle-size) + var(--_sidebar-spacing));
+            }
+
+            > .drawer-toggle {
+              inset-block-start: calc(100% - var(--_sidebar-toggle-size));
+              inset-inline-end: calc((var(--_sidebar-brand-size) - var(--_sidebar-toggle-size)) / 2);
             }
           }
 

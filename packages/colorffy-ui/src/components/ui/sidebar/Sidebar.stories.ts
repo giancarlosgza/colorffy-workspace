@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref } from 'vue'
 import UiBadge from '../badge/Badge.vue'
 import UiButtonMenuItem from '../button/ButtonMenuItem.vue'
 import UiButtonMenuText from '../button/ButtonMenuText.vue'
@@ -8,6 +9,7 @@ import UiSidebarDropdown from './SidebarDropdown.vue'
 import UiSidebarGroup from './SidebarGroup.vue'
 import UiSidebarLink from './SidebarLink.vue'
 import UiSidebarText from './SidebarText.vue'
+import UiSidebarToggle from './SidebarToggle.vue'
 
 const meta = {
   title: 'Components/Sidebar',
@@ -306,6 +308,42 @@ export const CustomWidth: Story = {
         </template>
 
         <template #footer />
+      </UiSidebar>
+    `
+  })
+}
+
+export const WithToggle: Story = {
+  render: () => ({
+    components: {
+      UiSidebar,
+      UiSidebarDropdown,
+      UiSidebarLink,
+      UiSidebarToggle,
+      UiIconMaterial,
+      UiButtonMenuItem
+    },
+    setup() {
+      return {
+        collapsed: ref(false)
+      }
+    },
+    template: `
+      <UiSidebar bordered :rail="collapsed">
+        <template #header>
+          <UiSidebarDropdown title="Acme" subtitle="Workspace" placement="right-start">
+            <template #leading>
+              <UiIconMaterial icon-code="&#xe88a;" class="drawer-brand-icon" />
+            </template>
+            <UiButtonMenuItem item-text="Switch workspace" />
+          </UiSidebarDropdown>
+          <UiSidebarToggle :collapsed="collapsed" @toggle="collapsed = !collapsed" />
+        </template>
+
+        <template #body>
+          <UiSidebarLink icon="&#xe88a;" text="Dashboard" active tooltip-text="Dashboard" />
+          <UiSidebarLink icon="&#xe873;" text="Documentation" tooltip-text="Documentation" />
+        </template>
       </UiSidebar>
     `
   })

@@ -111,6 +111,13 @@ export interface INavbarToggleProps {
    * @default false
    */
   showToggleButton?: boolean
+
+  /**
+   * Show the toggle button only on mobile, for a sidebar with its own
+   * `UiSidebarToggle`.
+   * @default false
+   */
+  mobileOnly?: boolean
 }
 
 /**
