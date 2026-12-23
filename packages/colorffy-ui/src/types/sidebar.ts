@@ -186,6 +186,7 @@ export interface ISidebarGroupProps {
   /**
    * Optional Material icon code for the group header.
    * Only displayed when collapsible is true.
+   * Without one, the arrow takes its place in the rail.
    * @default null
    */
   icon?: string | null

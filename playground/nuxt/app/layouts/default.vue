@@ -140,6 +140,19 @@ onMounted(() => {
           />
         </UiSidebarGroup>
 
+        <UiSidebarGroup text="Recent" tooltip-text="Recent projects" collapsible :default-open="false">
+          <UiSidebarLink
+            v-for="project in projects.slice(3, 6)"
+            :key="project.id"
+            :as="NuxtLink"
+            :to="`/projects/${project.id}`"
+            :text="project.name"
+            :icon="project.icon"
+            :tooltip-text="project.name"
+            child
+          />
+        </UiSidebarGroup>
+
         <UiSidebarGroup text="Workspace" icon="&#xe8b8;" tooltip-text="Workspace" collapsible :default-open="true">
           <UiSidebarLink :as="NuxtLink" to="/billing" text="Billing" icon="&#xe870;" tooltip-text="Billing" child />
           <UiSidebarLink :as="NuxtLink" to="/settings" text="Settings" icon="&#xe8b8;" tooltip-text="Settings" child />

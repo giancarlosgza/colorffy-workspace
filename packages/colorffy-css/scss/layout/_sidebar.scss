@@ -200,7 +200,8 @@
           transition: background-color var(--cffy-duration-200) var(--_sidebar-easing),
             margin-left var(--_sidebar-duration) var(--_sidebar-easing),
             padding-left var(--_sidebar-duration) var(--_sidebar-easing),
-            border-color var(--_sidebar-duration) var(--_sidebar-easing);
+            border-color var(--_sidebar-duration) var(--_sidebar-easing),
+            gap var(--_sidebar-duration) var(--_sidebar-easing);
 
           &:is(a) {
             @extend .undecorated;
@@ -222,6 +223,13 @@
             &:first-child ~ * {
               transition: opacity var(--cffy-duration-150) ease-in-out;
             }
+          }
+
+          // Collapsible header without an icon
+          > span:first-child:has(+ i) {
+            min-width: 0;
+            overflow-x: clip;
+            transition: opacity var(--cffy-duration-150) ease-in-out;
           }
 
           &:hover {
@@ -409,8 +417,14 @@
             .drawer-item {
               overflow: clip;
 
-              > i:first-child ~ * {
+              > i:first-child ~ *,
+              > span:first-child:has(+ i) {
                 opacity: 0;
+              }
+
+              // The arrow takes the icon column
+              &:has(> span:first-child + i) {
+                gap: 0;
               }
 
               &.drawer-item-child {

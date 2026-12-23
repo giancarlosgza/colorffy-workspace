@@ -195,3 +195,30 @@ it.each(['compact', 'comfortable', 'spacious'])('lines the toggle up with the li
   expect(box(open, '.drawer-toggle .btn').top + 18).toBeCloseTo(header.top + header.height / 2, 0)
   expect(center(box(rail, '.drawer-toggle .btn'))).toBeCloseTo(center(box(rail, '.drawer-item')), 0)
 })
+
+it('shows the arrow of a group without an icon in the rail', async () => {
+  await page.viewport(1200, 700)
+  const props = reactive({ rail: false })
+  const root = await mount({
+    render: () => h('div', { style: '--cffy-sidebar-duration: 0ms' }, h(UiSidebar, props, {
+      body: () => h(UiSidebarGroup, { text: 'Workspace', collapsible: true }, () => h(UiSidebarLink, {
+        text: 'Billing',
+        icon: '&#xe870;',
+        href: '#'
+      }))
+    }))
+  })
+  const header = get(root, '.drawer-item[role="button"]')
+  const arrow = get(header, 'i')
+  const label = get(header, 'span')
+  expect(getComputedStyle(label).opacity).toBe('1')
+  expect(arrow.getBoundingClientRect().left).toBeGreaterThan(label.getBoundingClientRect().right)
+  props.rail = true
+  await expect.poll(() => getComputedStyle(label).opacity).toBe('0')
+  const box = header.getBoundingClientRect()
+  const arrowBox = arrow.getBoundingClientRect()
+  expect(box.right - arrowBox.right).toBeCloseTo(12, 0)
+  expect(arrowBox.left).toBeGreaterThan(box.left)
+  arrow.click()
+  await expect.poll(() => root.querySelector('.drawer-group-content')).toBeNull()
+})

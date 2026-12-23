@@ -1746,7 +1746,7 @@ On desktop the drawer is always visible. Below 1024px it slides in while `open`,
 
 **Sub-components:**
 - `UiSidebarText` - Section label: `text`, `customClass`
-- `UiSidebarGroup` - `text`, `icon` (shown only when `collapsible`), `collapsible` (default false), `defaultOpen` (default true), `tooltipText` / `tooltipPlacement` (default `'right'`, collapsible header only), `customClass`; default slot holds the links
+- `UiSidebarGroup` - `text`, `icon` (shown only when `collapsible`; without one, the arrow stands in for it in the rail), `collapsible` (default false), `defaultOpen` (default true), `tooltipText` / `tooltipPlacement` (default `'right'`, collapsible header only), `customClass`; default slot holds the links
 - `UiSidebarLink` - `as` (default `'a'`), `to` / `href`, `text`, `icon`, `child` (indented), `active`, `disabled`, `tooltipText`, `tooltipPlacement` (default `'right'`), `ariaLabelledby`, `customClass`; `#badge` slot after the text
 - `UiSidebarToggle` - Collapse button for the `#header` slot, as a direct child after the logo or `UiSidebarDropdown`. Hidden below 1024px; sits under the logo in the rail. `collapsed`, `controls`, `collapseText`, `expandText`, `id` (default 'sidebar-toggle'), `customClass`. **Emits:** `toggle`
 - `UiSidebarDropdown` - `title`, `subtitle`, `interactive` (default true; `false` renders static text), `placement` (default `'bottom'`; `left`/`right` open below or above on phones), `customClass`; the default slot is the dropdown menu (e.g. `UiButtonMenuItem`s), rendered only when `interactive`. `#leading` slot: logo or avatar before the title, up to `--cffy-sidebar-brand-size` wide
