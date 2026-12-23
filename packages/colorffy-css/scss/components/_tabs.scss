@@ -258,8 +258,8 @@ $indicator-max-items: 16;
       --_segmented-control-item-hover-bg-color: var(--cffy-segmented-control-item-hover-bg-color, color-mix(in oklab, var(--cffy-primary-base-fixed) 35%, transparent));
       --_segmented-control-item-active-color: var(--cffy-segmented-control-item-active-color, var(--cffy-on-background-inverse));
       --_segmented-control-indicator-bg-color: var(--cffy-segmented-control-indicator-bg-color, var(--cffy-surface-a90));
-      --_segmented-control-easing: var(--cffy-segmented-control-easing, var(--cffy-ease-emphasized));
-      --_segmented-control-duration: var(--cffy-segmented-control-duration, var(--cffy-duration-600));
+      --_segmented-control-easing: var(--cffy-segmented-control-easing, var(--cffy-ease-decelerate));
+      --_segmented-control-duration: var(--cffy-segmented-control-duration, var(--cffy-duration-300));
       --_segmented-control-count: 2;
       --_segmented-control-anchor: --cffy-segmented-item-1;
 
@@ -359,8 +359,8 @@ $indicator-max-items: 16;
           text-align: center;
           @extend .subtitle-1;
 
-          transition: background var(--_segmented-control-duration) var(--_segmented-control-easing),
-          color var(--_segmented-control-duration) var(--_segmented-control-easing);
+          transition: background-color var(--cffy-duration-200) var(--cffy-ease-decelerate),
+          color var(--cffy-duration-200) var(--cffy-ease-decelerate);
 
           & > i {
             font-size: 1.25em;
@@ -373,6 +373,10 @@ $indicator-max-items: 16;
           &:is(.active) {
             font-weight: var(--cffy-fw-600);
             color: var(--_segmented-control-item-active-color);
+
+            @supports (anchor-name: --foo) {
+              background-color: transparent;
+            }
           }
 
           &:is(:disabled, .disabled) {

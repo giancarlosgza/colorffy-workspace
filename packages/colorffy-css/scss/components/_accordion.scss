@@ -28,8 +28,8 @@
       --_accordion-icon-color: var(--cffy-accordion-icon-color, var(--cffy-muted-a10));
       --_accordion-hover-color: var(--cffy-accordion-hover-color, var(--cffy-primary-a10));
       --_accordion-content-gap: var(--cffy-space-16);
-      --_accordion-easing: var(--cffy-accordion-easing, var(--cffy-ease-overshoot-soft));
-      --_accordion-duration: var(--cffy-accordion-duration, var(--cffy-duration-600));
+      --_accordion-easing: var(--cffy-accordion-easing, var(--cffy-ease-decelerate));
+      --_accordion-duration: var(--cffy-accordion-duration, var(--cffy-duration-300));
 
       display: flex;
       flex-direction: column;
@@ -128,7 +128,7 @@
         min-height: 0;
         overflow-y: clip;
         transition: content-visibility var(--_accordion-duration) allow-discrete,
-        opacity, height, min-height;
+        opacity, height, min-height, margin-bottom;
         transition-duration: var(--_accordion-duration);
         transition-timing-function: var(--_accordion-easing);
       }
