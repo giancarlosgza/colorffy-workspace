@@ -266,7 +266,7 @@ export const projects: Project[] = [
     id: 'billing-migration',
     name: 'Billing migration',
     key: 'BIL',
-    description: 'Move subscriptions to the new payments provider without downtime.',
+    description: 'Move subscriptions to the new payments provider without downtime. Existing customers keep their plan, price and renewal date, and nobody has to enter a card again.',
     status: 'off-track',
     priority: 'urgent',
     progress: 25,

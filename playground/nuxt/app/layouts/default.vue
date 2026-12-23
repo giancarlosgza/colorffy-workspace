@@ -125,6 +125,7 @@ onMounted(() => {
             </template>
           </UiSidebarLink>
           <UiSidebarLink :as="NuxtLink" to="/projects" text="Projects" icon="&#xe2c7;" tooltip-text="Projects" />
+          <UiSidebarLink :as="NuxtLink" to="/feedback" text="Feedback" icon="&#xe0b9;" tooltip-text="Feedback" />
           <UiSidebarLink :as="NuxtLink" to="/team" text="Team" icon="&#xe7ef;" tooltip-text="Team" />
         </UiSidebarGroup>
 

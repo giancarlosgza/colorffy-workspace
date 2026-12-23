@@ -29,7 +29,7 @@ const PROJECT_OPTIONS = projects
   .filter(project => project.status !== 'completed')
   .map(project => ({ id: project.id, name: project.name, status: statusMeta[project.status].label }))
 const columns: IDatatableColumn[] = [
-  { key: 'name', label: 'Member' },
+  { key: 'name', label: 'Member', pinned: 'start' },
   { key: 'title', label: 'Title' },
   { key: 'role', label: 'Role' },
   { key: 'skills', label: 'Skills', sortable: false },
@@ -416,15 +416,20 @@ watch(() => [...inviteForm.emails], () => {
           v-model:sort-key="sortKey"
           v-model:sort-order="sortOrder"
           data-density="compact"
+          variant="transparent"
           :columns="columns"
           :items="visibleRows"
           column-manager
           :toolbar-button="{ variant: 'text', customClass: 'text-neutral' }"
-          :empty-state-title="emptyState.title"
-          :empty-state-subtitle="emptyState.subtitle"
-          empty-state-use-custom-icon
-          empty-state-icon-code="&#xe7ef;"
         >
+          <template #empty>
+            <UiEmpty :title="emptyState.title" :subtitle="emptyState.subtitle" icon-code="&#xe7ef;">
+              <template v-if="skillFilter.length && tabRows.length" #action>
+                <UiButton text="Clear skills" variant="outline" size="sm" @click="skillFilter = []" />
+              </template>
+            </UiEmpty>
+          </template>
+
           <template #controls>
             <div class="d-flex flex-wrap align-items-center gap-3">
               <UiTabs

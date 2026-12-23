@@ -203,6 +203,15 @@ async function retryPayment(): Promise<void> {
 function updateCard(): void {
   notify('Check your inbox', `We sent a secure Stripe link to ${currentUser.email} to update your card.`, 'info')
 }
+function invoiceDetails(invoice: Invoice) {
+  const seats = Number(invoice.plan.match(/(\d+) seats/)?.[1] ?? 1)
+  return [
+    { label: 'Issued', value: invoice.date },
+    { label: 'Period', value: invoice.period },
+    { label: 'Seats', value: `${seats} × ${formatCurrency(invoice.amount / seats)}` },
+    { label: 'Billed to', value: `${workspace.name} · ${workspace.team}` }
+  ]
+}
 function downloadInvoice(id: string): void {
   notify('Download started', `${id}.pdf is saving to your downloads.`, 'info')
 }
@@ -517,110 +526,117 @@ onMounted(() => {
     <!-- Invoices -->
     <UiCard title="Invoices" variant="pane" class="shadow-sm">
       <template #body>
-        <Transition name="fade" mode="out-in">
-          <div v-if="invoicesLoading" class="table-responsive">
-            <table class="table table-hover">
-              <thead>
-                <tr>
-                  <th v-for="column in visibleInvoiceColumns" :key="column.key" scope="col">
-                    {{ column.label }}
-                  </th>
-                </tr>
-              </thead>
-              <UiTableSkeleton :skeleton-rows="4" :skeleton-cols="visibleInvoiceColumns.length" aria-label="Loading invoices" />
-            </table>
-          </div>
-
-          <UiDatatable
-            v-else
-            v-model:selected="selectedInvoices"
-            data-density="compact"
-            :columns="visibleInvoiceColumns"
-            :items="filteredInvoices"
-            row-key="id"
-            selectable
-            select-on-row-click
-            default-sort-key="id"
-            default-sort-order="desc"
-            :pagination="{ pageSize: 8, ariaLabel: 'Invoice pages' }"
-            caption="Amounts in USD. Taxes are included where they apply."
-          >
-            <template #controls>
-              <div class="d-flex flex-wrap align-items-center gap-3">
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                  <UiInputDate
-                    id="invoice-period"
-                    v-model="invoicePeriod"
-                    mode="range"
-                    trigger="button"
-                    label="Invoice date"
-                    hide-label
-                    placeholder="All dates"
-                    size="sm"
-                    :presets="periodPresets"
-                    :max="new Date()"
-                    class="mb-0"
-                  />
-                  <UiButton
-                    v-if="invoicePeriod"
-                    variant="text"
-                    size="sm"
-                    icon
-                    aria-label="Show invoices from every date"
-                    @click="invoicePeriod = null"
-                  >
+        <UiDatatable
+          v-model:selected="selectedInvoices"
+          data-density="compact"
+          :columns="visibleInvoiceColumns"
+          :items="filteredInvoices"
+          :is-loading="invoicesLoading"
+          :skeleton-rows="4"
+          row-key="id"
+          selectable
+          select-on-row-click
+          default-sort-key="id"
+          default-sort-order="desc"
+          :pagination="{ pageSize: 8, ariaLabel: 'Invoice pages' }"
+          caption="Amounts in USD. Taxes are included where they apply."
+        >
+          <template #controls>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <UiInputDate
+                  id="invoice-period"
+                  v-model="invoicePeriod"
+                  mode="range"
+                  trigger="button"
+                  label="Invoice date"
+                  hide-label
+                  placeholder="All dates"
+                  size="sm"
+                  :presets="periodPresets"
+                  :max="new Date()"
+                  class="mb-0"
+                />
+                <UiButton
+                  v-if="invoicePeriod"
+                  variant="text"
+                  size="sm"
+                  icon
+                  aria-label="Show invoices from every date"
+                  @click="invoicePeriod = null"
+                >
+                  <template #icon>
+                    <UiIconMaterial icon-code="&#xe5cd;" />
+                  </template>
+                </UiButton>
+              </div>
+              <Transition name="fade" mode="out-in">
+                <div v-if="selectedInvoices.length" class="d-flex align-items-center gap-2">
+                  <span class="caption fw-600">{{ selectedInvoices.length }} selected</span>
+                  <UiButton text="Download" variant="tonal" color="primary" size="sm" @click="downloadSelected">
                     <template #icon>
-                      <UiIconMaterial icon-code="&#xe5cd;" />
+                      <UiIconMaterial icon-code="&#xe2c4;" />
                     </template>
                   </UiButton>
+                  <UiButton text="Clear" variant="text" size="sm" @click="selectedInvoices = []" />
                 </div>
-                <Transition name="fade" mode="out-in">
-                  <div v-if="selectedInvoices.length" class="d-flex align-items-center gap-2">
-                    <span class="caption fw-600">{{ selectedInvoices.length }} selected</span>
-                    <UiButton text="Download" variant="tonal" color="primary" size="sm" @click="downloadSelected">
-                      <template #icon>
-                        <UiIconMaterial icon-code="&#xe2c4;" />
-                      </template>
-                    </UiButton>
-                    <UiButton text="Clear" variant="text" size="sm" @click="selectedInvoices = []" />
-                  </div>
-                  <span v-else class="caption text-muted">Select invoices to download several at once.</span>
-                </Transition>
-              </div>
-            </template>
+                <span v-else class="caption text-muted">Select invoices to download several at once.</span>
+              </Transition>
+            </div>
+          </template>
 
-            <template #cell-id="{ item }">
-              <span class="fw-600 text-nowrap">{{ item.id }}</span>
-            </template>
+          <template #cell-id="{ item }">
+            <span class="fw-600 text-nowrap">{{ item.id }}</span>
+          </template>
 
-            <template #cell-amount="{ item }">
-              <span class="tabular-numbers">{{ formatCurrency(item.amount) }}</span>
-            </template>
+          <template #cell-amount="{ item }">
+            <span class="tabular-numbers">{{ formatCurrency(item.amount) }}</span>
+          </template>
 
-            <template #cell-status="{ item }">
-              <UiBadge
-                :text="invoiceStatusMeta[item.status as Invoice['status']].label"
-                variant="tonal" :color="themeColor(invoiceStatusMeta[item.status as Invoice['status']].color)"
-                size="sm"
-              />
-            </template>
+          <template #footer-id>
+            Total
+          </template>
 
-            <template #cell-actions="{ item }">
-              <UiButtonTooltip
-                variant="text"
-                custom-class="text-neutral"
-                size="sm"
-                icon
-                :tooltip-text="`Download ${item.id}`"
-                @click="downloadInvoice(item.id)"
-              >
-                <template #icon>
-                  <UiIconMaterial icon-code="&#xe2c4;" />
-                </template>
-              </UiButtonTooltip>
-            </template>
-          </UiDatatable>
-        </Transition>
+          <template #footer-amount="{ items: rows }">
+            <span class="tabular-numbers">{{ formatCurrency(rows.reduce((sum, row) => sum + row.amount, 0)) }}</span>
+          </template>
+
+          <template #expanded="{ item }">
+            <dl class="invoice-details caption mb-2">
+              <template v-for="line in invoiceDetails(item as Invoice)" :key="line.label">
+                <dt class="text-muted">
+                  {{ line.label }}
+                </dt>
+                <dd class="mb-0 fw-600">
+                  {{ line.value }}
+                </dd>
+              </template>
+            </dl>
+          </template>
+
+          <template #cell-status="{ item }">
+            <UiBadge
+              :text="invoiceStatusMeta[item.status as Invoice['status']].label"
+              variant="tonal" :color="themeColor(invoiceStatusMeta[item.status as Invoice['status']].color)"
+              size="sm"
+            />
+          </template>
+
+          <template #cell-actions="{ item }">
+            <UiButtonTooltip
+              variant="text"
+              custom-class="text-neutral"
+              size="sm"
+              icon
+              :tooltip-text="`Download ${item.id}`"
+              @click="downloadInvoice(item.id)"
+            >
+              <template #icon>
+                <UiIconMaterial icon-code="&#xe2c4;" />
+              </template>
+            </UiButtonTooltip>
+          </template>
+        </UiDatatable>
       </template>
     </UiCard>
 
@@ -638,3 +654,11 @@ onMounted(() => {
     />
   </div>
 </template>
+
+<style scoped>
+.invoice-details {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: var(--cffy-space-4) var(--cffy-space-16);
+}
+</style>

@@ -45,6 +45,12 @@ const sortOptions = [
 ]
 const columns: IDatatableColumn[] = [
   { key: 'name', label: 'Name' },
+  {
+    key: 'description',
+    label: 'Description',
+    sortable: false,
+    lines: 2
+  },
   { key: 'owner', label: 'Owner' },
   { key: 'status', label: 'Status' },
   { key: 'priority', label: 'Priority' },
@@ -54,7 +60,11 @@ const columns: IDatatableColumn[] = [
   {
     key: 'actions',
     label: 'Actions',
+    hideLabel: true,
+    hideable: false,
+    fit: true,
     sortable: false,
+    pinned: 'end',
     align: 'end'
   }
 ]
@@ -142,6 +152,7 @@ const filteredProjects = computed(() => {
 const tableRows = computed(() => filteredProjects.value.map(project => ({
   id: project.id,
   name: project.name,
+  description: project.description,
   owner: memberById(project.ownerId).name,
   status: STATUS_ORDER.indexOf(project.status),
   priority: PRIORITY_ORDER.indexOf(project.priority),
@@ -444,7 +455,7 @@ onMounted(() => {
               {{ project.name }}
               <span class="caption text-muted fw-500 ms-1">{{ project.key }}</span>
             </p>
-            <p class="subtitle-2 text-muted mb-3">
+            <p class="subtitle-2 text-muted line-clamp-2 mb-3">
               {{ project.description }}
             </p>
             <div class="d-flex justify-content-between subtitle-2 mb-1">
