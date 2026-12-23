@@ -17,20 +17,27 @@
     --_stepper-easing: var(--cffy-stepper-easing, var(--cffy-ease-decelerate));
     --_stepper-duration: var(--cffy-stepper-duration, var(--cffy-duration-200));
 
+    // Room for the focus ring, which the scroll area would cut
+    --_stepper-focus-space: var(--cffy-space-4);
+
+    position: relative;
     display: flex;
     flex-direction: row;
     align-items: flex-start;
     list-style: none;
-    width: 100%;
-    padding: 0;
-    margin: 0;
+    width: calc(100% + 2 * var(--_stepper-focus-space));
+    padding: var(--_stepper-focus-space);
+    margin: calc(-1 * var(--_stepper-focus-space));
+    overflow-x: auto;
+    scrollbar-width: none;
 
     // ==========================================================================
     // STEP ITEM
     // ==========================================================================
     .step-item {
       position: relative;
-      flex: 1 1 0%;
+      flex: 1 0 var(--cffy-stepper-step-min-width, 5.25rem);
+      min-width: 0;
       display: flex;
 
       // Connector line drawn between this step's indicator and the next
@@ -114,7 +121,10 @@
         display: flex;
         flex-direction: column;
         gap: .15rem;
-        max-width: var(--cffy-stepper-label-max-width, 12rem);
+        max-width: min(100%, var(--cffy-stepper-label-max-width, 12rem));
+        padding-inline: var(--cffy-space-4);
+        overflow-wrap: anywhere;
+        hyphens: auto;
       }
 
       .step-label {
@@ -159,8 +169,13 @@
     &.stepper-vertical {
       flex-direction: column;
       align-items: stretch;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      overflow-x: visible;
 
       .step-item {
+        flex: none;
         flex-direction: row;
         align-items: flex-start;
         padding-bottom: var(--_stepper-gap);
@@ -186,8 +201,10 @@
         }
 
         .step-text {
+          min-width: 0;
           max-width: none;
           padding-top: var(--cffy-space-4);
+          padding-inline: 0;
         }
       }
     }

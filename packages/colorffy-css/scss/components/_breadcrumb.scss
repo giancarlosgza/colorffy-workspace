@@ -32,11 +32,11 @@
 
   .breadcrumb-item {
     display: inline-flex;
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     align-items: center;
     gap: var(--_breadcrumb-gap);
     min-width: 0;
-    
+
     & span, 
     & a {
       font-size: var(--cffy-breadcrumb-font-size, var(--cffy-fs-xs));
@@ -48,6 +48,7 @@
       display: inline-flex;
       align-items: center;
       gap: var(--cffy-space-6);
+      min-width: 0;
       color: var(--_breadcrumb-color);
       text-decoration: none;
       border-radius: min(var(--cffy-radius-sm), var(--cffy-shape-control));
@@ -78,8 +79,15 @@
       text-overflow: ellipsis;
     }
 
+    // Keeps the first level readable for longer
+    &:first-child {
+      flex-shrink: .2;
+    }
+
+    // Shrinks to this width before the links do
     &:has(.breadcrumb-current) {
-      flex: 1 1 auto;
+      flex: 1 1000 auto;
+      min-inline-size: 5rem;
     }
 
     &.active .breadcrumb-link {
@@ -89,6 +97,7 @@
 
   .breadcrumb-separator {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     color: var(--_breadcrumb-separator-color);
     user-select: none;

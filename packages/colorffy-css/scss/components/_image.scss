@@ -126,12 +126,17 @@
   // AVATAR GROUP COMPONENT
   // ==========================================================================
   .avatar-group {
-    --_avatar-group-overlap: var(--cffy-avatar-group-overlap, 0.625rem);
+    --_avatar-group-overlap: var(--cffy-avatar-group-overlap, var(--_avatar-group-default-overlap, 0.625rem));
     --_avatar-group-ring-width: var(--cffy-avatar-group-ring-width, 2px);
     --_avatar-group-ring-color: var(--cffy-avatar-group-ring-color, var(--cffy-surface-a0));
 
     display: inline-flex;
     align-items: center;
+
+    // Leaves room for two letters
+    &:has(> .initials-avatar.avatar-sm) {
+      --_avatar-group-default-overlap: .125rem;
+    }
 
     > .img-avatar {
       outline: var(--_avatar-group-ring-width) solid var(--_avatar-group-ring-color);

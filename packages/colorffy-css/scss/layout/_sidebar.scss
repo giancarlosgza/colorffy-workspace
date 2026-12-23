@@ -225,6 +225,16 @@
             }
           }
 
+          > span:not(.badge) {
+            min-inline-size: 0;
+            overflow-wrap: anywhere;
+          }
+
+          > .badge {
+            flex-shrink: 0;
+            margin-inline-start: auto;
+          }
+
           // Collapsible header without an icon
           > span:first-child:has(+ i) {
             min-width: 0;
@@ -299,6 +309,10 @@
         gap: calc(var(--_sidebar-spacing) / 2);
       }
 
+      .v-popper:has(> .drawer-dropdown-content) {
+        min-inline-size: 0;
+      }
+
       // Dropdown / Static content
       .drawer-dropdown-content {
         display: flex;
@@ -349,6 +363,7 @@
           flex-direction: column;
           flex-wrap: nowrap;
           gap: 0;
+          min-inline-size: 0;
 
           & .drawer-dropdown-title {
             font-family: var(--cffy-font-primary);
@@ -364,7 +379,7 @@
 
           & p {
             margin-bottom: 0;
-            max-width: 20ch;
+            max-width: 100%;
             @extend .text-truncate;
           }
         }
@@ -420,6 +435,18 @@
               > i:first-child ~ *,
               > span:first-child:has(+ i) {
                 opacity: 0;
+              }
+
+              // A link without an icon shows its first letter
+              > span:first-child:not(:has(+ i)) {
+                inline-size: 1rem;
+                font-size: 0;
+                letter-spacing: 0;
+                text-align: center;
+
+                &::first-letter {
+                  font-size: var(--_sidebar-item-font-size);
+                }
               }
 
               // The arrow takes the icon column

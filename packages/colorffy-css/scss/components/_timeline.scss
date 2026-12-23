@@ -21,7 +21,7 @@
     --_timeline-text-font-size: var(--cffy-timeline-text-font-size, var(--cffy-fs-3xs));
 
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     column-gap: var(--_timeline-gap);
     width: 100%;
     padding: 0;
@@ -90,6 +90,7 @@
     & > .timeline-item > .timeline-item-content {
       grid-column: 2;
       padding-bottom: var(--_timeline-item-spacing);
+      overflow-wrap: anywhere;
 
       & > p {
         margin-block: 0;

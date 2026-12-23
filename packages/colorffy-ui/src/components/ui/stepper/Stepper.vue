@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
 import type { IStepItem, IStepperEmits, IStepperProps } from '@/types/stepper'
-import { computed, ref, toRef, watch } from 'vue'
+import { computed, onMounted, ref, toRef, watch } from 'vue'
 import UiIconMaterial from '../icon/Material.vue'
 
 /** Props */
@@ -19,6 +19,7 @@ const emit = defineEmits<IStepperEmits>()
 const steps = toRef(props, 'steps')
 const activeStepId = ref<string>(props.activeStep ?? steps.value?.[0]?.id ?? '')
 const stepButtons = ref<(HTMLButtonElement | null)[]>([])
+const listRef = ref<HTMLOListElement | null>(null)
 
 /** Computed */
 const currentIndex = computed(() => {
@@ -31,6 +32,12 @@ const currentIndex = computed(() => {
 /** Methods */
 function setStepButton(el: Element | ComponentPublicInstance | null, index: number) {
   stepButtons.value[index] = (el as HTMLButtonElement) ?? null
+}
+function showCurrentStep() {
+  const list = listRef.value
+  const item = stepButtons.value[currentIndex.value]?.parentElement
+  if (list && item && list.scrollWidth > list.clientWidth)
+    list.scrollLeft = item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2
 }
 function stepStatus(index: number): 'completed' | 'current' | 'upcoming' {
   if (index < currentIndex.value)
@@ -101,10 +108,15 @@ function onStepKeydown(event: KeyboardEvent, index: number) {
 watch(() => props.activeStep, (newVal) => {
   activeStepId.value = newVal ?? (steps.value?.[0]?.id ?? '')
 })
+watch(activeStepId, showCurrentStep, { flush: 'post' })
+
+/** Lifecycle */
+onMounted(showCurrentStep)
 </script>
 
 <template>
   <ol
+    ref="listRef"
     class="stepper"
     :class="[{ 'stepper-vertical': vertical }, customClass]"
   >

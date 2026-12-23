@@ -293,6 +293,16 @@
       width: clamp(var(--cffy-container-2xl), 95vw, var(--cffy-container-4xl));
     }
 
+    // The body scrolls once the content is taller than the dialog
+    &:is(.dialog-sm, .dialog-confirm)[open] {
+      display: flex;
+      flex-direction: column;
+
+      > .dialog-content {
+        min-height: 0;
+      }
+    }
+
     &.dialog-fullscreen {
       width: calc(100vw - 3rem);
       height: calc(100dvh - 3rem);

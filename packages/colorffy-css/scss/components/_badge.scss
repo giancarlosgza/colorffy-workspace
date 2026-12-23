@@ -18,6 +18,7 @@
     --_badge-icon-size: var(--cffy-badge-icon-size, 1rem);
 
     display: inline-flex;
+    max-inline-size: 100%;
     padding-block: var(--_badge-padding-block);
     padding-inline: var(--_badge-padding-inline);
     margin-inline: .15rem;
@@ -36,6 +37,12 @@
     color: var(--_badge-color);
     background-color: var(--_badge-bg-color);
     border: var(--cffy-border-width-sm) solid var(--_badge-border-color);
+
+    > span {
+      min-inline-size: 0;
+      overflow-x: clip;
+      text-overflow: ellipsis;
+    }
 
     // ==========================================================================
     // BADGE STYLING VARIANTS (PRIMARY, OUTLINE, SEMANTIC, TONAL, PILL, GRADIENT)
@@ -138,8 +145,10 @@
       --_badge-padding-block: var(--cffy-space-4);
       --_badge-padding-inline: var(--cffy-space-6);
       --_badge-font-weight: var(--cffy-fw-700);
+
+      justify-content: center;
+      min-inline-size: calc(1em + 2 * var(--_badge-padding-block) + 2 * var(--cffy-border-width-sm));
       margin-inline: 0;
-      aspect-ratio: 1;
     }
 
     &.badge-gradient {

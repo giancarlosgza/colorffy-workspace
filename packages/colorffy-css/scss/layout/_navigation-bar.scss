@@ -48,7 +48,8 @@ $indicator-max-items: 8;
     }
 
     & .navigation-bar-item {
-      width: 25%;
+      flex: 1 1 0;
+      min-inline-size: 0;
       transition: var(--cffy-ease-decelerate);
 
       & .navigation-bar-link {
@@ -65,6 +66,10 @@ $indicator-max-items: 8;
           font-family: var(--cffy-font-primary);
           margin-bottom: 0;
           font-weight: var(--cffy-fw-500);
+          padding-inline: var(--cffy-space-4);
+          overflow-x: clip;
+          text-overflow: ellipsis;
+          white-space: nowrap;
           z-index: 11;
         }
 

@@ -289,6 +289,12 @@
 
         @include m.btn-size('sm');
 
+        --_btn-padding-block: var(--cffy-space-4);
+
+        max-inline-size: 100%;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+
         &:is(:hover) {
           --_chip-state: var(--cffy-state-hover-opacity);
           --_btn-shadow: var(--cffy-shadow-xs);
@@ -347,6 +353,7 @@
             align-items: center;
             gap: var(--_btn-gap, var(--cffy-space-6));
             padding: 0;
+            text-align: start;
             background: transparent;
             border: none;
             color: inherit;
@@ -358,7 +365,12 @@
             }
           }
 
+          & .chip-content {
+            min-inline-size: 0;
+          }
+
           & .chip-remove {
+            flex-shrink: 0;
             border-radius: f.nested-shape(var(--_btn-radius));
             padding: .1rem;
 

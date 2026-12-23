@@ -518,7 +518,7 @@
         > :not([class]) > p,
         :is(.popover-menu-header-content, .popover-menu-user-content) > p,
         .popover-menu-header-content > :not([class]) > p {
-          max-width: 20ch;
+          max-width: 100%;
           margin-bottom: 0;
 
           &.subtitle-1 {
@@ -550,6 +550,7 @@
           display: flex;
           align-items: center;
           gap: calc(var(--_popover-menu-spacing) / 4);
+          flex-shrink: 0;
           margin-inline-start: auto;
         }
       }
@@ -616,6 +617,7 @@
             display: flex;
             align-items: center;
             gap: calc(var(--_popover-menu-spacing) / 4);
+            flex-shrink: 0;
             margin-inline-start: auto;
           }
 
@@ -626,6 +628,7 @@
             background-color: var(--cffy-surface-container-high);
             border-radius: var(--cffy-radius-full);
             padding: var(--cffy-space-4) var(--cffy-space-6);
+            white-space: nowrap;
           }
 
           &:is(:hover) {

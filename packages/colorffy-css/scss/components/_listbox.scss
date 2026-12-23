@@ -170,6 +170,11 @@
   }
 
   .combobox {
+    > input,
+    .form-control {
+      text-overflow: ellipsis;
+    }
+
     // Select-only field
     .combobox-select {
       display: flex;
