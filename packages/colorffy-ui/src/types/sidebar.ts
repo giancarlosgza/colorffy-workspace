@@ -34,7 +34,7 @@ export interface ISidebarProps {
 
   /**
    * Custom width of the sidebar.
-   * Sets the `--cffy-sidebar-width` hook (default `--cffy-container-2xs`, 18rem).
+   * Sets the `--cffy-sidebar-width` hook (default 16.25rem).
    * When null/undefined, uses the default CSS variable value.
    * @default null
    */

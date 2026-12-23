@@ -10,7 +10,7 @@
   // SIDEBAR NAVIGATION DRAWER LAYOUT
   // ==========================================================================
   .navigation-drawer {
-    --_sidebar-width: var(--cffy-sidebar-width, var(--cffy-container-2xs));
+    --_sidebar-width: var(--cffy-sidebar-width, 16.25rem);
     --_sidebar-bg-color: var(--cffy-sidebar-bg-color, var(--cffy-background));
     --_sidebar-color: var(--cffy-sidebar-color, var(--cffy-on-background));
     --_sidebar-border-color: var(--cffy-sidebar-border-color, var(--cffy-outline-layout, var(--cffy-outline-surface)));

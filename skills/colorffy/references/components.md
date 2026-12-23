@@ -1738,7 +1738,7 @@ On desktop the drawer is always visible. Below 1024px it slides in while `open`,
 - `rail` (boolean, default: false) - Compact icons-only mode (`.drawer-rail`, `--cffy-sidebar-rail-width`, default brand size + padding = 4.5rem); desktop only, ignored below 1024px; one-way, no `update:rail` emit
 - `open` (boolean, default: false) - Mobile drawer below 1024px (`.drawer-open` / `.drawer-closed`); use `v-model:open`
 - `bordered` (boolean, default: false) - Right border instead of shadow
-- `width` (string) - Sets `--cffy-sidebar-width` (default `--cffy-container-2xs`, 18rem)
+- `width` (string) - Sets `--cffy-sidebar-width` (default 16.25rem)
 - `ariaLabel` (string, default `'Main navigation'`) - `<nav>` landmark name
 - `customClass` (ClassValue) - Classes on the `<nav>`. The component has two root nodes (overlay + nav), so plain `class`/`id` attributes are not forwarded
 - `headerClass` / `bodyClass` / `footerClass` (ClassValue) - Extra classes for the region wrappers
