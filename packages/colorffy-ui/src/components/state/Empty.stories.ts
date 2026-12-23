@@ -16,7 +16,6 @@ const meta: Meta<typeof StateEmpty> = {
       control: 'select',
       options: ['off', 'polite', 'assertive']
     },
-    useCustomIcon: { control: 'boolean' },
     iconCode: { control: 'text' }
   }
 }
@@ -34,8 +33,7 @@ export const Default: Story = {
 export const WithDefaultIcon: Story = {
   args: {
     title: 'Empty state',
-    subtitle: 'Nothing to show here',
-    useCustomIcon: false
+    subtitle: 'Nothing to show here'
   }
 }
 
@@ -43,7 +41,6 @@ export const WithCustomIcon: Story = {
   args: {
     title: 'No items found',
     subtitle: 'Try adjusting your filters',
-    useCustomIcon: true,
     iconCode: '&#xe8b6;'
   }
 }
@@ -105,7 +102,6 @@ export const CustomStyles: Story = {
     title: 'Empty folder',
     subtitle: 'This folder is empty',
     customClass: 'p-5 bg-surface rounded',
-    useCustomIcon: true,
     iconCode: '&#xe2c7;'
   }
 }

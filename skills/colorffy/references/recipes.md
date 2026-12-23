@@ -246,7 +246,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
     </template>
     <UiCard v-else variant="pane" class="mt-5">
       <template #body>
-        <UiEmpty title="Project not found" use-custom-icon icon-code="&#xe2c7;">
+        <UiEmpty title="Project not found" icon-code="&#xe2c7;">
           <template #action><UiButton :as="NuxtLink" to="/projects" text="Back to projects" variant="filled" color="primary" /></template>
         </UiEmpty>
       </template>

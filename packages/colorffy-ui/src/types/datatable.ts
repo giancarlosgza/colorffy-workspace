@@ -300,7 +300,7 @@ export interface IDatatableProps {
    * Material icon code for the empty state icon.
    * @default '&#xeb83;'
    */
-  emptyStateIconCode?: string
+  emptyStateIconCode?: string | null
 }
 
 /**

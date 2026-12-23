@@ -305,7 +305,6 @@ function enableDesktopNotifications() {
               key="empty"
               :title="currentFilter.empty"
               :subtitle="currentFilter.hint"
-              use-custom-icon
               :icon-code="currentFilter.icon"
               custom-class="py-5"
             />
@@ -529,7 +528,6 @@ function enableDesktopNotifications() {
               <UiEmpty
                 :title="emptyDetail.title"
                 :subtitle="emptyDetail.subtitle"
-                use-custom-icon
                 icon-code="&#xe877;"
               >
                 <template #action>

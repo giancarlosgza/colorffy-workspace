@@ -28,7 +28,7 @@ const props = withDefaults(defineProps<IDatatableProps>(), {
   columnManager: false,
   toolbarButton: null,
   emptyStateUseCustomIcon: false,
-  emptyStateIconCode: '&#xeb83;'
+  emptyStateIconCode: null
 })
 
 /** Emits */

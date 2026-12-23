@@ -793,7 +793,7 @@ watch(() => route.params.id, () => {
       <template #body>
         <UiEmpty
           title="Project not found" subtitle="It may have been archived, or the link is missing a character."
-          use-custom-icon icon-code="&#xe2c7;"
+          icon-code="&#xe2c7;"
         >
           <template #action>
             <UiButton :as="NuxtLink" to="/projects" text="Back to projects" variant="filled" color="primary">

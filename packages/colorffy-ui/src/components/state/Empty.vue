@@ -14,8 +14,9 @@ interface IEmptyProps {
   role?: string
   ariaLabel?: string
   ariaLive?: 'off' | 'polite' | 'assertive'
+  /** @deprecated Set `iconCode` alone. Removed in 4.0. */
   useCustomIcon?: boolean
-  iconCode?: string
+  iconCode?: string | null
 }
 
 /** Props */
@@ -27,7 +28,7 @@ const props = withDefaults(defineProps<IEmptyProps>(), {
   role: 'status',
   ariaLive: 'polite',
   useCustomIcon: false,
-  iconCode: '&#xeb83;'
+  iconCode: null
 })
 
 /** Labels */
@@ -70,7 +71,7 @@ const ariaAttributes = computed(() => {
     </div>
 
     <!-- Icon -->
-    <div v-else-if="!useCustomIcon" class="icon-state-wrapper">
+    <div v-else-if="!useCustomIcon && !iconCode" class="icon-state-wrapper">
       <div class="icon-empty-state" />
       <div class="icon-empty-state" />
       <div class="icon-empty-state" />
@@ -79,7 +80,7 @@ const ariaAttributes = computed(() => {
     <!-- Custom icon -->
     <UiIconMaterial
       v-else
-      :icon-code="iconCode"
+      :icon-code="iconCode ?? '&#xeb83;'"
       class="fs-4xl lh-1 text-muted mb-3"
     />
 

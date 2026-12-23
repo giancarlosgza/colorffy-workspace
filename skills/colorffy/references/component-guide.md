@@ -190,7 +190,7 @@ All three place *and* animate their indicator with pure CSS anchor positioning â
 
 **Empty states**
 - Use `UiEmpty` when no data to display
-- Provide helpful `title`, `subtitle`, and (with `use-custom-icon`) `icon-code`
+- Provide helpful `title`, `subtitle`, and `icon-code`
 - Add a call-to-action via the `#action` slot â€” empty states almost always need one (e.g. "Clear filters" or "New item")
 
 **Badges & counts**

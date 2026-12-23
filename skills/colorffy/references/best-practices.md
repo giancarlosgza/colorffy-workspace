@@ -288,7 +288,6 @@ const hasData = computed(() => data.value.length > 0)
       v-else
       title="No data found"
       subtitle="Try adjusting your filters or create a new item"
-      use-custom-icon
       icon-code="&#xe8b6;"
     >
       <template #action>
