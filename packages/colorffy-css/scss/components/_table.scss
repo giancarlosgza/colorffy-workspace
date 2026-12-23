@@ -16,12 +16,69 @@
     width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+
+    // The edge with more columns fades. Browsers without scroll timelines keep the scrollbar
+    @supports (animation-timeline: scroll()) {
+      --_table-scroll-fade-size: var(--cffy-table-scroll-fade-size, 2rem);
+      --_table-fade-direction: right;
+      --_table-fade-start-position: 0;
+      --_table-fade-end-position: 100%;
+
+      scrollbar-width: none;
+      scroll-padding-inline: var(--_table-scroll-fade-size);
+      scroll-timeline: --table-inline inline;
+      mask: linear-gradient(#000, #000) no-clip subtract,
+        linear-gradient(to var(--_table-fade-direction), #000, transparent) var(--_table-fade-start-position) 0 / var(--_table-fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--_table-fade-direction), transparent, #000) var(--_table-fade-end-position) 0 / var(--_table-fade-end) 100% no-repeat no-clip;
+      animation: table-fade-start linear both, table-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--_table-scroll-fade-size), calc(100% - var(--_table-scroll-fade-size)) 100%;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      &:dir(rtl) {
+        --_table-fade-direction: left;
+        --_table-fade-start-position: 100%;
+        --_table-fade-end-position: 0;
+      }
+
+      // A pinned column stays readable
+      &:has(.table-col-pinned-start) {
+        animation-name: none, table-fade-end;
+      }
+
+      &:has(.table-col-pinned-end) {
+        animation-name: table-fade-start, none;
+      }
+
+      &:has(.table-col-pinned-start):has(.table-col-pinned-end) {
+        animation-name: none;
+      }
+    }
   }
 
-  .table-responsive::-webkit-scrollbar {
-    display: none;
+  @keyframes table-fade-start {
+    to {
+      --_table-fade-start: var(--_table-scroll-fade-size);
+    }
+  }
+
+  @keyframes table-fade-end {
+    from {
+      --_table-fade-end: var(--_table-scroll-fade-size);
+    }
+  }
+
+  @keyframes table-pinned-edge {
+    to {
+      opacity: 1;
+    }
+  }
+
+  .table-controls {
+    max-width: 100%;
   }
 
   .table .form-select {
@@ -33,6 +90,11 @@
     color: var(--cffy-muted-a10);
     font-size: var(--cffy-table-font-size, .75rem);
     text-align: center;
+  }
+
+  // Lets the row details fit the visible width instead of the whole table
+  .table-responsive:has(.table-expand-col) {
+    container-type: inline-size;
   }
 
   .table-responsive.table-responsive-sticky {
@@ -50,34 +112,39 @@
     --_table-color: var(--cffy-table-color, currentColor);
     --_table-border-color: var(--cffy-table-border-color, var(--cffy-outline-surface));
     --_table-border-width: var(--cffy-table-border-width, var(--cffy-border-width-sm));
-    --_table-cell-padding-inline: var(--cffy-table-cell-padding-inline, var(--cffy-space-8));
+    --_table-row-border-color: var(--cffy-table-row-border-color, var(--cffy-table-border-color, color-mix(in oklab, var(--cffy-outline-surface) 55%, transparent)));
+    --_table-cell-padding-inline: var(--cffy-table-cell-padding-inline, var(--cffy-space-12));
     --_table-cell-padding-block: var(--cffy-table-cell-padding-block, var(--cffy-space-8));
-    --_table-font-size: var(--cffy-table-font-size, .75rem);
+    --_table-header-padding-block: var(--cffy-table-header-padding-block, var(--_table-cell-padding-block));
+    --_table-font-size: var(--cffy-table-font-size, .8125rem);
     --_table-radius: var(--cffy-table-radius, var(--cffy-radius-none));
     --_table-header-bg-color: var(--cffy-table-header-bg-color, var(--cffy-surface-a10));
     --_table-easing: var(--cffy-table-easing, ease-in-out);
-    --_table-duration: var(--cffy-table-duration, var(--cffy-duration-100));
+    --_table-duration: var(--cffy-table-duration, var(--cffy-duration-200));
 
     display: table;
     width: 100%;
     border-collapse: collapse;
-    border-spacing: 0;
     font-size: var(--_table-font-size);
     background-color: var(--_table-bg-color);
     color: var(--_table-color);
+
+    @include m.media-query(600) {
+      --_table-cell-padding-inline: var(--cffy-table-cell-padding-inline, var(--cffy-space-6));
+    }
 
     thead {
       background-color: var(--_table-header-bg-color);
 
       tr {
         th {
-          font-size: var(--cffy-table-header-font-size, var(--cffy-fs-4xs));
-          font-weight: var(--cffy-table-header-font-weight, var(--cffy-fw-600));
+          font-size: var(--cffy-table-header-font-size, var(--cffy-fs-3xs));
+          font-weight: var(--cffy-table-header-font-weight, var(--cffy-fw-500));
           font-family: var(--cffy-font-primary);
           color: var(--cffy-table-header-color, var(--cffy-muted-a10));
-          letter-spacing: 0.0727em;
           text-align: start;
-          padding: calc(var(--_table-cell-padding-block) * 1.5) var(--_table-cell-padding-inline);
+          white-space: nowrap;
+          padding: var(--_table-header-padding-block) var(--_table-cell-padding-inline);
           vertical-align: middle;
           border-top: var(--_table-border-width) solid var(--_table-border-color);
 
@@ -88,6 +155,53 @@
           &:last-child {
             border-top-right-radius: var(--_table-radius);
           }
+
+          // Sortable
+          &.sortable {
+            --_table-header-state: 0%;
+
+            background-color: f.state-layer(var(--_table-header-state), transparent);
+            cursor: pointer;
+            transition: background-color var(--_table-duration) var(--_table-easing);
+
+            &:hover {
+              --_table-header-state: var(--cffy-state-hover-opacity);
+            }
+
+            &:is(:active, :has(:focus-visible)) {
+              --_table-header-state: var(--cffy-state-pressed-opacity);
+            }
+          }
+
+          &.sorted {
+            color: var(--cffy-table-header-active-color, var(--cffy-table-header-color, inherit));
+          }
+
+          // The title lines up with the values below it
+          &.text-end .table-sort {
+            flex-direction: row-reverse;
+          }
+
+          .table-sort {
+            display: inline-flex;
+            align-items: center;
+            padding: 0;
+            border: none;
+            border-radius: min(var(--cffy-radius-sm), var(--cffy-shape-control));
+            background: none;
+            color: inherit;
+            font: inherit;
+            letter-spacing: inherit;
+            text-align: inherit;
+            vertical-align: middle;
+            cursor: inherit;
+
+            // An auto outline bends around the glyphs in Chrome
+            &:focus-visible {
+              outline: 2px solid var(--cffy-focus-ring-color);
+              outline-offset: 3px;
+            }
+          }
         }
       }
     }
@@ -97,7 +211,7 @@
         font-size: var(--_table-font-size);
         line-height: 1.5;
 
-        border-top: var(--_table-border-width) solid var(--_table-border-color);
+        border-top: var(--_table-border-width) solid var(--_table-row-border-color);
         padding-inline: var(--_table-cell-padding-inline);
         padding-block: var(--_table-cell-padding-block);
         vertical-align: middle;
@@ -136,10 +250,15 @@
       }
 
       tr {
-        --_table-row-bg-color: transparent;
+        --_table-row-bg-color: initial;
         --_table-row-state: 0%;
 
-        background-color: f.state-layer(var(--_table-row-state), var(--_table-row-bg-color));
+        background-color: f.state-layer(var(--_table-row-state), var(--_table-row-bg-color, transparent));
+      }
+
+      // The line below the header
+      tr:first-child {
+        --_table-row-border-color: var(--_table-border-color);
       }
 
       tr.is-selected {
@@ -149,6 +268,34 @@
       tr.is-clickable {
         cursor: pointer;
       }
+
+      // Expanded details
+      tr.table-detail > td {
+        border-top: none;
+      }
+
+      .table-detail-content {
+        // Clear of the faded edges
+        --_table-detail-inset: max(var(--_table-cell-padding-inline), var(--_table-scroll-fade-size, 0px));
+
+        position: sticky;
+        inset-inline-start: var(--_table-detail-inset);
+        width: fit-content;
+        max-width: calc(100cqi - 2 * var(--_table-detail-inset));
+        transition: opacity var(--_table-duration) var(--_table-easing);
+
+        @starting-style {
+          opacity: 0;
+        }
+      }
+    }
+
+    tfoot td {
+      padding: var(--_table-cell-padding-block) var(--_table-cell-padding-inline);
+      border-top: var(--_table-border-width) solid var(--_table-border-color);
+      font-weight: var(--cffy-fw-600);
+      line-height: 1.5;
+      vertical-align: middle;
     }
 
     // Selection column
@@ -164,6 +311,64 @@
       }
     }
 
+    // Details column
+    th.table-expand-col,
+    td.table-expand-col {
+      width: 2.5rem;
+      text-align: center;
+    }
+
+    .table-expand {
+      --_table-expand-state: 0%;
+
+      display: inline-grid;
+      place-items: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      padding: 0;
+      border: none;
+      border-radius: min(var(--cffy-radius-sm), var(--cffy-shape-control));
+      background-color: f.state-layer(var(--_table-expand-state), transparent);
+      color: inherit;
+      vertical-align: middle;
+      cursor: pointer;
+      transition: background-color var(--_table-duration) var(--_table-easing);
+
+      &:hover {
+        --_table-expand-state: var(--cffy-state-hover-opacity);
+      }
+
+      &:is(:active, :focus-visible) {
+        --_table-expand-state: var(--cffy-state-pressed-opacity);
+      }
+
+      > i {
+        font-size: 1.125rem;
+        transition: rotate var(--_table-duration) var(--_table-easing);
+      }
+
+      &[aria-expanded='true'] > i {
+        rotate: 180deg;
+      }
+    }
+
+    // Long text: the column asks for up to this width, and the text fills what it gets
+    .table-text {
+      width: max-content;
+      min-width: 100%;
+      max-width: var(--cffy-table-text-width, var(--cffy-container-3xs));
+      overflow-wrap: break-word;
+
+      @include m.line-clamp(var(--cffy-table-text-lines, 2));
+
+      // Fills the line instead of stopping at the last hyphen or space
+      &.table-text-line {
+        --cffy-table-text-lines: 1;
+
+        word-break: break-all;
+      }
+    }
+
     // Fit-content column
     th.table-col-fit,
     td.table-col-fit {
@@ -172,11 +377,67 @@
     }
 
     // Sticky header
-    &.table-sticky-header thead th {
+    &.table-sticky-header thead tr th {
       position: sticky;
       top: 0;
       z-index: 2;
-      background-color: var(--_table-header-bg-color);
+      background-color: f.state-layer(var(--_table-header-state, 0%), var(--_table-header-bg-color));
+    }
+
+    // Pinned columns, one on each side
+    .table-col-pinned-start,
+    .table-col-pinned-end {
+      --_table-pinned-bg-color: var(--cffy-table-sticky-column-bg-color, var(--cffy-surface-body-pane));
+
+      position: sticky;
+      z-index: 1;
+
+      &:is(td) {
+        background-color: f.state-layer(var(--_table-row-state, 0%), var(--_table-row-bg-color, var(--_table-pinned-bg-color)));
+        transition: background-color var(--_table-duration) var(--_table-easing);
+      }
+
+      // Line beside the column, while other columns are under it
+      &::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        border-inline-start: var(--_table-border-width) solid var(--_table-border-color);
+        pointer-events: none;
+
+        @supports (animation-timeline: scroll()) {
+          opacity: 0;
+          animation: table-pinned-edge linear both;
+          animation-timeline: --table-inline;
+        }
+      }
+    }
+
+    .table-col-pinned-start {
+      inset-inline-start: 0;
+
+      &::after {
+        inset-inline-end: 0;
+        animation-range: 0 1px;
+      }
+    }
+
+    .table-col-pinned-end {
+      inset-inline-end: 0;
+
+      &::after {
+        inset-inline-start: 0;
+        animation-direction: reverse;
+        animation-range: calc(100% - 1px) 100%;
+      }
+    }
+
+    thead tr th:is(.table-col-pinned-start, .table-col-pinned-end) {
+      background-color: f.state-layer(var(--_table-header-state, 0%), var(--_table-header-bg-color));
+    }
+
+    &.table-sticky-header thead tr th:is(.table-col-pinned-start, .table-col-pinned-end) {
+      z-index: 3;
     }
 
     // Table bordered
@@ -184,27 +445,15 @@
       --_table-radius: min(var(--cffy-radius-md), var(--cffy-shape-container));
       --_table-header-bg-color: var(--cffy-surface-container-lowest);
 
-      & thead {
-        background-color: var(--_table-header-bg-color);
+      & thead tr th {
+        border-block: none;
 
-        & tr th {
-          border-block: none;
-
-          &:not(:first-child, :last-child) {
-            border-inline: var(--_table-border-width) solid var(--_table-border-color);
-          }
-
-          &:first-child {
-            border-left: none;
-          }
-
-          &:last-child {
-            border-right: none;
-          }
+        &:not(:first-child, :last-child) {
+          border-inline: var(--_table-border-width) solid var(--_table-border-color);
         }
       }
 
-      & tbody {
+      & :is(tbody, tfoot) {
         & tr td {
           border: var(--_table-border-width) solid var(--_table-border-color);
 
@@ -229,9 +478,36 @@
         }
       }
 
-      & tbody {
+      & :is(tbody, tfoot) {
         th, td {
           border: var(--_table-border-width) solid transparent;
+        }
+      }
+    }
+
+    // Table transparent
+    &.table-transparent {
+      --_table-header-bg-color: transparent;
+
+      thead tr th {
+        border-top: none;
+
+        &:is(.table-col-pinned-start, .table-col-pinned-end) {
+          --_table-header-bg-color: var(--_table-pinned-bg-color);
+        }
+      }
+
+      // Rows scroll under a sticky header
+      &.table-sticky-header {
+        --_table-header-bg-color: var(--cffy-table-sticky-header-bg-color, var(--cffy-surface-body-pane));
+
+        // Collapsed borders scroll away with the rows
+        thead th {
+          box-shadow: inset 0 calc(-1 * var(--_table-border-width)) var(--_table-border-color);
+        }
+
+        tbody tr:first-child td {
+          border-top: none;
         }
       }
     }
@@ -239,8 +515,8 @@
     // Table striped
     &.table-striped {
       tbody {
-        tr:nth-child(odd) {
-          --_table-row-bg-color: var(--cffy-table-striped-bg-color, var(--cffy-surface-container));
+        tr:nth-child(odd of :not(.table-detail, .table-empty)):not(.is-selected) {
+          --_table-row-bg-color: var(--cffy-table-striped-bg-color, light-dark(var(--cffy-surface-container), var(--cffy-surface-container-high)));
         }
       }
     }
@@ -251,7 +527,7 @@
         tr {
           transition: background-color var(--_table-duration) var(--_table-easing);
 
-          &:is(:hover) {
+          &:hover:not(.table-detail, .table-empty) {
             --_table-row-state: var(--cffy-state-hover-opacity);
           }
 
@@ -276,7 +552,7 @@
   }
 
   // ==========================================================================
-  // SCROLLABLE TABLE HELPER (SCROLL-SNAP & STICKY COLUMNS)
+  // SCROLLABLE TABLE HELPER (deprecated: use a pinned column)
   // ==========================================================================
   .table-scrollable {
     container-type: scroll-state;

@@ -8,15 +8,21 @@ const meta: Meta<typeof UiDatatable> = {
   component: UiDatatable,
   tags: ['autodocs'],
   argTypes: {
-    tableClass: {
+    variant: {
       control: 'select',
       options: [
-        '',
-        'table-bordered',
-        'table-striped',
-        'table-borderless'
+        null,
+        'bordered',
+        'borderless',
+        'transparent'
       ]
     },
+    size: {
+      control: 'select',
+      options: ['sm', 'md', 'lg']
+    },
+    striped: { control: 'boolean' },
+    tableClass: { control: 'text' },
     sortable: { control: 'boolean' },
     columnManager: { control: 'boolean' },
     isLoading: { control: 'boolean' },
@@ -137,7 +143,7 @@ export const Bordered: Story = {
   args: {
     columns,
     items: sampleData,
-    tableClass: 'table-bordered'
+    variant: 'bordered'
   },
   render: _args => ({
     components: { UiDatatable, UiButton },
@@ -151,7 +157,7 @@ export const Bordered: Story = {
       <UiDatatable
         :columns="columns"
         :items="items"
-        table-class="table-bordered"
+        variant="bordered"
       >
         <template #cell-actions="{ item }">
           <UiButton variant="outline" size="sm" text="Edit" />
@@ -165,7 +171,7 @@ export const Striped: Story = {
   args: {
     columns,
     items: sampleData,
-    tableClass: 'table-striped'
+    striped: true
   },
   render: _args => ({
     components: { UiDatatable },
@@ -179,8 +185,60 @@ export const Striped: Story = {
       <UiDatatable
         :columns="columns"
         :items="items"
-        table-class="table-striped"
+        striped
       />
+    `
+  })
+}
+
+export const Transparent: Story = {
+  args: {
+    columns,
+    items: sampleData,
+    variant: 'transparent',
+    size: 'lg'
+  }
+}
+
+export const LongText: Story = {
+  args: {
+    columns: [
+      { key: 'name', label: 'Customer' },
+      { key: 'feedback', label: 'Feedback', lines: 2 },
+      { key: 'status', label: 'Status' }
+    ],
+    items: [
+      {
+        id: 1,
+        name: 'Leo Martins',
+        feedback: 'The export finished, but the file was missing the last two columns, and the totals did not match what the dashboard showed for the same month. Exporting again gave the same result, so we copied the numbers by hand.',
+        status: 'In review'
+      },
+      {
+        id: 2,
+        name: 'Ava Johnson',
+        feedback: 'Works great.',
+        status: 'Closed'
+      }
+    ]
+  }
+}
+
+export const WithDetailsAndFooter: Story = {
+  args: {
+    columns,
+    items: sampleData
+  },
+  render: args => ({
+    components: { UiDatatable },
+    setup() {
+      return { args }
+    },
+    template: `
+      <UiDatatable v-bind="args">
+        <template #expanded="{ item }">More about {{ item.name }}</template>
+        <template #footer-name="{ items }">{{ items.length }} people</template>
+      </UiDatatable>
     `
   })
 }

@@ -10,12 +10,15 @@ import StateBaseSkeleton from './BaseSkeleton.vue'
 interface ITableSkeletonProps {
   skeletonRows?: number
   skeletonCols?: number
+  /** @deprecated Set `skeletonCols`. Removed in 4.0. */
   skeletonColExpanded?: number
+  iconCols?: number[]
   customClass?: string | string[] | null
   skeletonStyles?: StyleValue
   role?: string
   ariaLabel?: string
   ariaLive?: 'off' | 'polite' | 'assertive'
+  /** @deprecated Set `skeletonCols`. Removed in 4.0. */
   isExpanded?: boolean
 }
 
@@ -24,6 +27,7 @@ const props = withDefaults(defineProps<ITableSkeletonProps>(), {
   skeletonRows: 12,
   skeletonCols: 5,
   skeletonColExpanded: 7,
+  iconCols: () => [],
   customClass: null,
   skeletonStyles: null,
   role: 'status',
@@ -56,14 +60,12 @@ const tbodyClasses = computed<(string | string[])[]>(() => {
 
   return classes
 })
+const loadingLabel = computed(() => props.ariaLabel ?? l10n.value.table)
 const ariaAttributes = computed(() => {
   const attributes: Record<string, string> = {}
 
   if (props.role)
     attributes.role = props.role
-  const label = props.ariaLabel ?? l10n.value.table
-  if (label)
-    attributes['aria-label'] = label
   if (props.ariaLive && props.ariaLive !== 'off')
     attributes['aria-live'] = props.ariaLive
 
@@ -80,23 +82,38 @@ onMounted(() => {
   <tbody
     :class="tbodyClasses"
     :style="skeletonStyles"
-    v-bind="ariaAttributes"
   >
     <tr
       v-for="skeletonTableRowIndex in skeletonRows"
       :key="`row-${skeletonTableRowIndex}`"
+      :aria-hidden="skeletonTableRowIndex > 1 || undefined"
     >
       <td
         v-for="skeletonTableColIndex in expandedSkeletonCols"
         :key="`col-${skeletonTableColIndex}`"
+        :class="{ 'text-center': iconCols.includes(skeletonTableColIndex) }"
       >
+        <!-- One announcement for the whole table -->
+        <span
+          v-if="skeletonTableRowIndex === 1 && skeletonTableColIndex === 1"
+          class="visually-hidden"
+          v-bind="ariaAttributes"
+        >{{ loadingLabel }}</span>
         <UiIconMaterial
-          v-show="!isMobile"
-          class="text-muted animation-spin me-2"
+          v-show="!isMobile || iconCols.includes(skeletonTableColIndex)"
+          class="text-muted animation-spin"
+          :class="{ 'me-2': !iconCols.includes(skeletonTableColIndex) }"
           icon-code="&#xe9d0;"
           aria-hidden="true"
         />
-        <StateBaseSkeleton class="col-12 col-md-6" />
+        <StateBaseSkeleton
+          v-if="!iconCols.includes(skeletonTableColIndex)"
+          class="col-12 col-md-6"
+          role=""
+          aria-label=""
+          aria-live="off"
+          aria-hidden="true"
+        />
       </td>
     </tr>
   </tbody>

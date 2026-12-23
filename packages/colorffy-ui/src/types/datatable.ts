@@ -1,5 +1,8 @@
 import type { IButtonProps } from '@/types/button'
 import type { IPaginationProps } from '@/types/pagination'
+import type { SizeLevel } from '@/types/shared'
+
+export type DatatableVariant = 'bordered' | 'borderless' | 'transparent'
 
 /**
  * Interface for the column toggle tooltip in Datatable.
@@ -44,10 +47,25 @@ export interface IDatatableColumn {
 
   /**
    * When true, the column is only as wide as its content and doesn't wrap,
-   * for icon buttons, toggles or checkboxes.
+   * for icon buttons, toggles or checkboxes. While loading, it shows only the
+   * spinning icon.
    * @default false
    */
   fit?: boolean
+
+  /**
+   * Cuts the text after this many lines, for descriptions or comments, and
+   * keeps the column wide enough to read. Hovering a cut text shows all of it;
+   * for touch and keyboard, show it elsewhere too, such as in the `expanded`
+   * slot.
+   */
+  lines?: number
+
+  /**
+   * Keeps the column in view while the table scrolls sideways. Pin one column
+   * per side: the first to 'start' or the last to 'end'.
+   */
+  pinned?: 'start' | 'end'
 
   /**
    * When false, the column cannot be sorted. Falls back to the table-level
@@ -144,6 +162,22 @@ export interface IDatatableProps {
    */
   caption?: string
   /**
+   * Look of the table: lines around every cell, no lines, or a header without a
+   * background, so the table blends into its card.
+   * @default null
+   */
+  variant?: DatatableVariant | null
+  /**
+   * Cell padding: 'sm' is tighter and 'lg' roomier.
+   * @default 'md'
+   */
+  size?: SizeLevel
+  /**
+   * When true, colors every other row. Works with any `variant`.
+   * @default false
+   */
+  striped?: boolean
+  /**
    * Optional custom CSS classes for the table element.
    * @default ''
    */
@@ -154,11 +188,12 @@ export interface IDatatableProps {
    */
   isLoading?: boolean
   /**
-   * Number of skeleton rows to show while loading. The skeleton always has one
-   * cell per visible column.
-   * @default 10
+   * Number of skeleton rows to show while loading. By default, as many as the
+   * rows on screen, so a reload doesn't move the page. Without rows yet, the
+   * page size up to 10, or 10.
+   * @default null
    */
-  skeletonRows?: number
+  skeletonRows?: number | null
   /**
    * Column definitions. A single explicit list that drives headers, sorting,
    * hidden state, and the `cell-<key>` slots.
@@ -198,6 +233,13 @@ export interface IDatatableProps {
    * @default []
    */
   selected?: (string | number)[]
+  /**
+   * Rows with their details open, bound via `v-model:expanded`. Each entry is a
+   * row's identity as resolved by `rowKey`. The details come from the
+   * `expanded` slot, which also adds the button to each row.
+   * @default []
+   */
+  expanded?: (string | number)[]
   /**
    * Splits the rows into pages and renders a UiPagination under the table.
    * Sorting covers every row; the select-all checkbox covers the current page.
@@ -293,12 +335,13 @@ export interface IDatatableProps {
   emptyStateSubtitle?: string
   /**
    * When true, uses a custom icon for the empty state.
+   * @deprecated Set `emptyStateIconCode` alone. Removed in 4.0.
    * @default false
    */
   emptyStateUseCustomIcon?: boolean
   /**
-   * Material icon code for the empty state icon.
-   * @default '&#xeb83;'
+   * Material icon code for the empty state, instead of the animated icon.
+   * @default null
    */
   emptyStateIconCode?: string | null
 }
@@ -308,6 +351,7 @@ export interface IDatatableProps {
  */
 export interface IDatatableEmits {
   (e: 'update:selected', value: (string | number)[]): void
+  (e: 'update:expanded', value: (string | number)[]): void
   (e: 'update:page', value: number): void
   (e: 'update:sortKey', value: string): void
   (e: 'update:sortOrder', value: 'asc' | 'desc'): void

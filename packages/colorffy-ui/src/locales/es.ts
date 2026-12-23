@@ -52,7 +52,9 @@ export const es: IColorffyLabels = {
     emptySubtitle: 'Prueba con otros filtros o vuelve a consultar más tarde.',
     selectAll: 'Seleccionar todas las filas',
     selectAllOnPage: 'Seleccionar todas las filas de esta página',
-    selectRow: 'Seleccionar la fila {row}'
+    selectRow: 'Seleccionar la fila {row}',
+    details: 'Detalles',
+    rowDetails: 'Detalles de la fila {row}'
   },
   dateInput: {
     toggle: 'Elegir fecha',

@@ -13,9 +13,12 @@ import UiPagination from '../navigation/Pagination.vue'
 
 /** Props */
 const props = withDefaults(defineProps<IDatatableProps>(), {
+  variant: null,
+  size: 'md',
+  striped: false,
   tableClass: '',
   isLoading: false,
-  skeletonRows: 10,
+  skeletonRows: null,
   defaultSortKey: '',
   defaultSortOrder: 'asc',
   sortable: true,
@@ -39,6 +42,9 @@ const slots = useSlots()
 
 /** Model */
 const selectedModel = defineModel<(string | number)[]>('selected', {
+  default: () => []
+})
+const expandedModel = defineModel<(string | number)[]>('expanded', {
   default: () => []
 })
 const pageModel = defineModel<number>('page', { default: 1 })
@@ -65,6 +71,7 @@ const ROW_CONTROLS = [
   '[role="link"]',
   '[role="menuitem"]'
 ].join(',')
+const collator = new Intl.Collator(undefined, { numeric: true })
 const instance = getCurrentInstance()
 const initialSortKey = props.defaultSortKey
 const initialSortOrder = props.defaultSortOrder
@@ -77,6 +84,11 @@ const sortKey = computed(() => sortKeyModel.value ?? initialSortKey)
 const sortOrder = computed(() => sortOrderModel.value ?? initialSortOrder)
 const hideableColumns = computed(() => props.columns.filter(col => col.hideable ?? !!col.label?.trim()))
 const defaultHiddenKeys = computed(() => hideableColumns.value.filter(col => col.hidden).map(col => col.key))
+const columnSetup = computed(() => JSON.stringify([
+  props.columns.map(col => col.key),
+  hideableColumns.value.map(col => col.key),
+  defaultHiddenKeys.value
+]))
 const areAllColumnsVisible = computed(() => managedHiddenColumns.value.length === 0)
 const columnsToggleTooltipText = computed(() => {
   const tooltip = props.columnsToggleTooltip
@@ -89,6 +101,12 @@ const columnsToggleTooltipText = computed(() => {
 const visibleColumns = computed(() => {
   return props.columns.filter(col => !managedHiddenColumns.value.includes(col.key))
 })
+const tableClasses = computed(() => [
+  props.variant && `table-${props.variant}`,
+  props.size !== 'md' && `table-${props.size}`,
+  { 'table-striped': props.striped, 'table-sticky-header': props.stickyHeader },
+  props.tableClass
+])
 const stickyStyle = computed(() => {
   if (!props.stickyHeader || props.stickyHeight == null || props.stickyHeight === '')
     return undefined
@@ -97,7 +115,15 @@ const stickyStyle = computed(() => {
     : props.stickyHeight
   return { '--cffy-table-sticky-max-height': height }
 })
-const columnCount = computed(() => visibleColumns.value.length + (props.selectable ? 1 : 0))
+const hasDetails = computed(() => !!slots.expanded)
+const leadingCols = computed(() => Number(props.selectable) + Number(hasDetails.value))
+const columnCount = computed(() => visibleColumns.value.length + leadingCols.value)
+const iconCols = computed(() => [
+  ...Array.from({ length: leadingCols.value }, (_, index) => index + 1),
+  ...visibleColumns.value.flatMap((column, index) => (column.fit
+    ? [leadingCols.value + index + 1]
+    : []))
+])
 const selectAllLabel = computed(() => (props.pagination ? l10n.value.selectAllOnPage : l10n.value.selectAll))
 const hasToolbarActions = computed(() => defaultHiddenKeys.value.length > 0 || props.columnManager || !!slots['actions-start'] || !!slots['actions-end'])
 const hasToolbar = computed(() => hasToolbarActions.value || !!slots.controls)
@@ -147,6 +173,11 @@ const pageItems = computed(() => {
 })
 const paginationAttrs = computed(() => ({ ...props.pagination, pageSize: pageSize.value }))
 const rowKeys = computed(() => pageItems.value.map((item, index) => getRowKey(item, pageOffset.value + index)))
+const skeletonRowCount = computed(() => props.skeletonRows
+  ?? (pageItems.value.length || (props.pagination
+    ? Math.min(pageSize.value, 10)
+    : 10)))
+const expandedKeySet = computed(() => new Set(expandedModel.value))
 const selectedKeySet = computed(() => new Set(selectedModel.value))
 const isAllSelected = computed(() => rowKeys.value.length > 0 && rowKeys.value.every(key => selectedKeySet.value.has(key)))
 const isSomeSelected = computed(() => !isAllSelected.value && rowKeys.value.some(key => selectedKeySet.value.has(key)))
@@ -163,7 +194,7 @@ function compareValues(a: unknown, b: unknown): number {
     return aNum - bNum
   }
 
-  return String(a).localeCompare(String(b))
+  return collator.compare(String(a), String(b))
 }
 function getRowKey(item: Record<string, any>, index: number): string | number {
   if (props.rowKey && item[props.rowKey] != null) {
@@ -182,6 +213,18 @@ function toggleRowSelection(item: Record<string, any>, index: number) {
   selectedModel.value = isRowSelected(item, index)
     ? selectedModel.value.filter(selectedKey => selectedKey !== key)
     : [...selectedModel.value, key]
+}
+function isRowExpanded(item: Record<string, any>, index: number) {
+  return expandedKeySet.value.has(getRowKey(item, index))
+}
+function toggleRowDetails(item: Record<string, any>, index: number) {
+  const key = getRowKey(item, index)
+  expandedModel.value = isRowExpanded(item, index)
+    ? expandedModel.value.filter(expandedKey => expandedKey !== key)
+    : [...expandedModel.value, key]
+}
+function hasFooter() {
+  return visibleColumns.value.some(column => !!slots[`footer-${column.key}`])
 }
 function canSelectOnRowClick() {
   return props.selectable && props.selectOnRowClick
@@ -206,8 +249,8 @@ function onRowClick(item: Record<string, any>, index: number, event: MouseEvent)
 
   if (canSelectOnRowClick())
     toggleRowSelection(item, index)
-  // A near miss on the checkbox shouldn't open the record
-  if (!target.closest('.table-select-col'))
+  // A near miss on the checkbox or the details button shouldn't open the record
+  if (!target.closest('.table-select-col, .table-expand-col'))
     emit('rowClick', item, event)
 }
 function toggleSelectAll() {
@@ -249,8 +292,17 @@ function cellClasses(column: IDatatableColumn) {
     column.align
       ? `text-${column.align}`
       : null,
+    column.pinned
+      ? `table-col-pinned-${column.pinned}`
+      : null,
     { 'table-col-fit': column.fit }
   ]
+}
+function setCutTextTitle(event: MouseEvent) {
+  const element = event.currentTarget as HTMLElement
+  element.title = element.scrollHeight > element.clientHeight
+    ? element.textContent.trim()
+    : ''
 }
 function toggleShowAllColumns() {
   managedHiddenColumns.value = managedHiddenColumns.value.length > 0
@@ -280,8 +332,9 @@ function resetPage() {
 }
 
 /** Watchers */
-watch(defaultHiddenKeys, (val) => {
-  managedHiddenColumns.value = [...val]
+// Compared by value, so passing an equal `columns` array keeps the user's choices
+watch(columnSetup, () => {
+  managedHiddenColumns.value = [...defaultHiddenKeys.value]
 }, { immediate: true })
 watch([
   sortKey,
@@ -302,7 +355,7 @@ watch(() => props.items.length, (_length, previous) => {
       v-if="hasToolbar"
       class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"
     >
-      <div>
+      <div class="table-controls">
         <slot name="controls" />
       </div>
       <UiButtonGroup v-if="hasToolbarActions">
@@ -377,7 +430,7 @@ watch(() => props.items.length, (_length, previous) => {
     >
       <table
         class="table table-hover"
-        :class="[tableClass, { 'table-sticky-header': stickyHeader }]"
+        :class="tableClasses"
       >
         <caption v-if="caption" class="visually-hidden">
           {{ caption }}
@@ -404,21 +457,22 @@ watch(() => props.items.length, (_length, previous) => {
               </div>
             </th>
             <th
+              v-if="hasDetails"
+              scope="col"
+              class="table-expand-col"
+            >
+              <span class="visually-hidden">{{ l10n.details }}</span>
+            </th>
+            <th
               v-for="column in visibleColumns"
               :key="column.key"
               scope="col"
               :class="[{ sortable: isSortable(column), sorted: sortKey === column.key }, cellClasses(column), column.thClass]"
-              :tabindex="isSortable(column) ? 0 : undefined"
               :aria-sort="ariaSortFor(column)"
               @click="isSortable(column) ? sortBy(column.key) : undefined"
-              @keydown.enter.prevent="isSortable(column) ? sortBy(column.key) : undefined"
-              @keydown.space.prevent="isSortable(column) ? sortBy(column.key) : undefined"
             >
-              <span v-if="column.hideLabel" class="visually-hidden">{{ column.label }}</span>
-              <template v-else>
-                {{ column.label }}
-              </template>
-              <template v-if="isSortable(column)">
+              <button v-if="isSortable(column)" type="button" class="table-sort">
+                <span :class="{ 'visually-hidden': column.hideLabel }">{{ column.label }}</span>
                 <UiIconMaterial
                   v-if="sortKey === column.key"
                   :icon-code="sortOrder === 'asc' ? '&#xf1d2;' : '&#xf1d1;'"
@@ -429,6 +483,10 @@ watch(() => props.items.length, (_length, previous) => {
                   icon-code="&#xf1d2;"
                   class="fs-sm lh-1 rotate-90 text-muted opacity-50"
                 />
+              </button>
+              <span v-else-if="column.hideLabel" class="visually-hidden">{{ column.label }}</span>
+              <template v-else>
+                {{ column.label }}
               </template>
             </th>
           </tr>
@@ -437,56 +495,109 @@ watch(() => props.items.length, (_length, previous) => {
         <StateTableSkeleton
           v-if="isLoading"
           :skeleton-cols="columnCount"
-          :skeleton-rows="skeletonRows"
+          :icon-cols="iconCols"
+          :skeleton-rows="skeletonRowCount"
         />
 
         <!-- Table content -->
         <tbody v-else-if="pageItems.length > 0">
-          <tr
-            v-for="(item, index) in pageItems"
-            :key="getRowKey(item, pageOffset + index)"
-            :class="{ 'is-selected': selectable && isRowSelected(item, pageOffset + index), 'is-clickable': isRowClickable() }"
-            v-on="isRowClickable() ? { click: (event: MouseEvent) => onRowClick(item, pageOffset + index, event) } : {}"
-          >
-            <td
-              v-if="selectable"
-              class="table-select-col"
+          <template v-for="(item, index) in pageItems" :key="getRowKey(item, pageOffset + index)">
+            <tr
+              :class="{ 'is-selected': selectable && isRowSelected(item, pageOffset + index), 'is-clickable': isRowClickable() }"
+              v-on="isRowClickable() ? { click: (event: MouseEvent) => onRowClick(item, pageOffset + index, event) } : {}"
             >
-              <div class="form-check">
-                <input
-                  type="checkbox"
-                  class="form-check-input"
-                  :checked="isRowSelected(item, pageOffset + index)"
-                  :aria-label="formatLabel(l10n.selectRow, { row: pageOffset + index + 1 })"
-                  @change="toggleRowSelection(item, pageOffset + index)"
+              <td
+                v-if="selectable"
+                class="table-select-col"
+              >
+                <div class="form-check">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    :checked="isRowSelected(item, pageOffset + index)"
+                    :aria-label="formatLabel(l10n.selectRow, { row: pageOffset + index + 1 })"
+                    @change="toggleRowSelection(item, pageOffset + index)"
+                  >
+                </div>
+              </td>
+              <td v-if="hasDetails" class="table-expand-col">
+                <button
+                  type="button"
+                  class="table-expand"
+                  :aria-label="formatLabel(l10n.rowDetails, { row: pageOffset + index + 1 })"
+                  :aria-expanded="isRowExpanded(item, pageOffset + index)"
+                  :aria-controls="isRowExpanded(item, pageOffset + index) ? `${toolbarId}-details-${index}` : undefined"
+                  @click="toggleRowDetails(item, pageOffset + index)"
                 >
-              </div>
-            </td>
-            <td
-              v-for="column in visibleColumns"
-              :key="column.key"
-              :class="[cellClasses(column), column.tdClass]"
+                  <UiIconMaterial icon-code="&#xe313;" decorative />
+                </button>
+              </td>
+              <td
+                v-for="column in visibleColumns"
+                :key="column.key"
+                :class="[cellClasses(column), column.tdClass]"
+              >
+                <div
+                  v-if="column.lines"
+                  class="table-text"
+                  :class="{ 'table-text-line': column.lines === 1 }"
+                  :style="{ '--cffy-table-text-lines': column.lines }"
+                  @mouseenter="setCutTextTitle"
+                >
+                  <slot :name="`cell-${column.key}`" :item="item">
+                    {{ item[column.key] }}
+                  </slot>
+                </div>
+                <slot v-else :name="`cell-${column.key}`" :item="item">
+                  {{ item[column.key] }}
+                </slot>
+              </td>
+            </tr>
+
+            <!-- Details -->
+            <tr
+              v-if="hasDetails && isRowExpanded(item, pageOffset + index)"
+              :id="`${toolbarId}-details-${index}`"
+              class="table-detail"
             >
-              <slot :name="`cell-${column.key}`" :item="item">
-                {{ item[column.key] }}
+              <td :colspan="columnCount">
+                <div class="table-detail-content">
+                  <slot name="expanded" :item="item" />
+                </div>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+
+        <!-- Empty state -->
+        <tbody v-else>
+          <tr class="table-empty">
+            <td :colspan="columnCount">
+              <slot name="empty">
+                <StateEmpty
+                  :title="emptyStateTitle ?? l10n.emptyTitle"
+                  :subtitle="emptyStateSubtitle ?? l10n.emptySubtitle"
+                  :use-custom-icon="emptyStateUseCustomIcon"
+                  :icon-code="emptyStateIconCode"
+                />
               </slot>
             </td>
           </tr>
         </tbody>
 
-        <!-- Empty state -->
-        <tbody v-else>
+        <!-- Footer -->
+        <tfoot v-if="!isLoading && pageItems.length > 0 && hasFooter()">
           <tr>
-            <td :colspan="columnCount">
-              <StateEmpty
-                :title="emptyStateTitle ?? l10n.emptyTitle"
-                :subtitle="emptyStateSubtitle ?? l10n.emptySubtitle"
-                :use-custom-icon="emptyStateUseCustomIcon"
-                :icon-code="emptyStateIconCode"
-              />
+            <td v-if="leadingCols" :colspan="leadingCols" />
+            <td
+              v-for="column in visibleColumns"
+              :key="column.key"
+              :class="cellClasses(column)"
+            >
+              <slot :name="`footer-${column.key}`" :items="sortedItems" />
             </td>
           </tr>
-        </tbody>
+        </tfoot>
       </table>
     </div>
 

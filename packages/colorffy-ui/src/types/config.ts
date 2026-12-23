@@ -81,6 +81,10 @@ export interface IColorffyLabels {
     selectAllOnPage: string
     /** Row checkbox. `{row}` is the row number. */
     selectRow: LabelTemplate
+    /** Hidden header of the column that opens the row details. */
+    details: string
+    /** Button that opens the details of a row. `{row}` is the row number. */
+    rowDetails: LabelTemplate
   }
   dateInput: {
     /** Calendar button, and the popup's name when there's no `label`. */

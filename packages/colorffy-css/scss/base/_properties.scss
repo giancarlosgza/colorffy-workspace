@@ -6,3 +6,15 @@
   initial-value: 0deg;
   inherits: false;
 }
+
+@property --_table-fade-start {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: false;
+}
+
+@property --_table-fade-end {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: false;
+}

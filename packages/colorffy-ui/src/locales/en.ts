@@ -52,7 +52,9 @@ export const en: IColorffyLabels = {
     emptySubtitle: 'You may want to try using different filters or check back later.',
     selectAll: 'Select all rows',
     selectAllOnPage: 'Select all rows on this page',
-    selectRow: 'Select row {row}'
+    selectRow: 'Select row {row}',
+    details: 'Details',
+    rowDetails: 'Details of row {row}'
   },
   dateInput: {
     toggle: 'Choose date',
