@@ -57,6 +57,21 @@
       }
     }
 
+    // Without the Popover API it can't open, and its box would cover the page
+    @supports not selector(:popover-open) {
+      display: none;
+    }
+
+    // Placed by the script, without anchor positioning
+    &[data-placed] {
+      inset: auto;
+      margin: var(--_popover-offset) 0;
+
+      &.popover-anchor-bottom {
+        --_popover-shift: 0 calc(var(--_popover-distance) * -1);
+      }
+    }
+
     // ==========================================================================
     // ANCHOR PROGRESSIVE ENHANCEMENT
     // ==========================================================================

@@ -1375,6 +1375,8 @@ Anchored panel built on the native Popover API (`popover` attribute: top layer, 
 
 **Slots:** `header`, `body`, `footer` - each region renders only when filled
 
+**Browser support:** without CSS anchor positioning, a script places it next to the button with the matching `popovertarget`. Without the Popover API it stays hidden.
+
 **Note:** for an account menu use `UiPopoverMenu`, and for a menu on a button use `UiButtonMenu`; both position and dismiss themselves.
 
 ## Tooltips

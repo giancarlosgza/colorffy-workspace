@@ -2,11 +2,36 @@ import type { Ref } from 'vue'
 import { nextTick, onBeforeUnmount, ref, useId } from 'vue'
 
 // Space kept between the popup and the viewport edge in the fallback
-const VIEWPORT_GAP = 8
+export const VIEWPORT_GAP = 8
 
 // The flip fallback is the newest piece of anchor positioning the popup relies on
 function supportsAnchoring(): boolean {
   return typeof CSS !== 'undefined' && CSS.supports('position-try-fallbacks', 'flip-block')
+}
+
+/** Calls `place` when the page scrolls or resizes, or the anchor changes size. Returns a function that stops it. */
+export function trackAnchor(anchor: HTMLElement, popup: HTMLElement, place: () => void): () => void {
+  let frame = 0
+
+  function schedule(event?: Event): void {
+    // Scrolling inside the popup doesn't move it
+    if (event?.target instanceof Node && popup.contains(event.target))
+      return
+    cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(place)
+  }
+
+  const observer = new ResizeObserver(() => schedule())
+  observer.observe(anchor)
+  window.addEventListener('scroll', schedule, { capture: true, passive: true })
+  window.addEventListener('resize', schedule, { passive: true })
+
+  return () => {
+    cancelAnimationFrame(frame)
+    window.removeEventListener('scroll', schedule, true)
+    window.removeEventListener('resize', schedule)
+    observer.disconnect()
+  }
 }
 
 /**
@@ -27,8 +52,7 @@ export function useAnchoredPopup(
   const isAnchored = ref(true)
   const anchorName = `--cffy-anchor-${useId()}`
 
-  let frame = 0
-  let observer: ResizeObserver | null = null
+  let stopTracking: (() => void) | null = null
 
   function place(): void {
     const field = anchor.value
@@ -99,20 +123,9 @@ export function useAnchoredPopup(
     }
   }
 
-  function schedule(event?: Event): void {
-    // Scrolling the list itself doesn't move it
-    if (event?.target === popup.value)
-      return
-    cancelAnimationFrame(frame)
-    frame = requestAnimationFrame(place)
-  }
-
-  function stopTracking(): void {
-    cancelAnimationFrame(frame)
-    window.removeEventListener('scroll', schedule, true)
-    window.removeEventListener('resize', schedule)
-    observer?.disconnect()
-    observer = null
+  function stop(): void {
+    stopTracking?.()
+    stopTracking = null
   }
 
   async function open(): Promise<void> {
@@ -130,10 +143,7 @@ export function useAnchoredPopup(
 
     if (!isAnchored.value && anchor.value) {
       place()
-      window.addEventListener('scroll', schedule, { capture: true, passive: true })
-      window.addEventListener('resize', schedule, { passive: true })
-      observer = new ResizeObserver(() => schedule())
-      observer.observe(anchor.value)
+      stopTracking = trackAnchor(anchor.value, list, place)
     }
     markSide()
   }
@@ -141,12 +151,12 @@ export function useAnchoredPopup(
   function close(): void {
     if (!isOpen.value)
       return
-    stopTracking()
+    stop()
     markSide()
     isOpen.value = false
   }
 
-  onBeforeUnmount(stopTracking)
+  onBeforeUnmount(stop)
 
   return {
     isOpen,

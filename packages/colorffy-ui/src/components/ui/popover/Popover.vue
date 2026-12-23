@@ -1,12 +1,19 @@
 <script setup lang="ts">
 import type { IPopoverProps } from '@/types/popover'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import { usePopoverFallback } from '@/composables/usePopoverFallback'
 
 /** Props */
 const props = withDefaults(defineProps<IPopoverProps>(), {
   positionBlock: 'top',
   positionInline: 'left'
 })
+
+/** Data */
+const popoverRef = ref<HTMLElement | null>(null)
+
+/** Composables */
+const { onBeforeToggle } = usePopoverFallback(popoverRef, props)
 
 /** Computed */
 const popoverClass = computed(() => {
@@ -36,9 +43,11 @@ const popoverStyle = computed(() => ({ 'position-anchor': props.anchorName }))
 <template>
   <div
     :id="id"
+    ref="popoverRef"
     :class="popoverClass"
     :style="popoverStyle"
     popover
+    @beforetoggle="onBeforeToggle"
   >
     <div
       class="popover-content"
