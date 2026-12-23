@@ -28,13 +28,12 @@ const variantClass = computed(() => {
       : variant}`
   }
 
-  if (variant?.startsWith('tonal')) {
-    return `badge-tonal tonal-${color === 'neutral'
-      ? 'default'
-      : color}`
-  }
-
-  return `badge-${color}`
+  const name = color === 'neutral'
+    ? 'default'
+    : color
+  return variant?.startsWith('tonal')
+    ? `badge-tonal tonal-${name}`
+    : `badge-${name}`
 })
 const badgeClasses = computed(() => {
   const classes = []

@@ -68,6 +68,10 @@ describe('badge', () => {
       'badge badge-danger'
     ],
     [
+      { color: 'neutral' },
+      'badge badge-default'
+    ],
+    [
       { variant: 'tonal', color: 'info' },
       'badge badge-tonal tonal-info'
     ],
