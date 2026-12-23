@@ -97,10 +97,8 @@ const handleSave = () => {
       />
     </template>
     <template #footer>
-      <UiButtonGroup class="justify-content-end">
-        <UiButton text="Cancel" variant="outline" @click="modal.closeDialog()" />
-        <UiButton text="Save" variant="filled" color="primary" @click="handleSave" />
-      </UiButtonGroup>
+      <UiButton text="Cancel" variant="outline" @click="modal.closeDialog()" />
+      <UiButton text="Save" variant="filled" color="primary" @click="handleSave" />
     </template>
   </UiModal>
 </template>
@@ -469,13 +467,48 @@ export function useConfirmDelete(toastRef: Ref<IToastDisplay | null>) {
   <!-- Component spacing: gap-3 -->
   <div class="card gap-3">
     <!-- Element spacing: gap-1 -->
-    <div class="d-flex gap-1">
-      <UiButton />
-      <UiButton />
+    <div class="d-flex align-items-center gap-1">
+      <UiIconMaterial />
+      <span>Label</span>
     </div>
   </div>
 </div>
 ```
+
+### 11. Groups of Buttons and Badges
+
+Use the group components, not a flex wrapper:
+
+```vue
+<!-- Wrong: loose buttons touch, and d-flex repeats what the group does -->
+<UiHeaderContent title="Projects">
+  <template #actions>
+    <div class="d-flex gap-2">
+      <UiButton text="Export" variant="outline" size="sm" />
+      <UiButton text="New project" variant="filled" color="primary" size="sm" />
+    </div>
+  </template>
+</UiHeaderContent>
+
+<!-- Right -->
+<UiHeaderContent title="Projects">
+  <template #actions>
+    <UiButtonGroup>
+      <UiButton text="Export" variant="outline" size="sm" />
+      <UiButton text="New project" variant="filled" color="primary" size="sm" />
+    </UiButtonGroup>
+  </template>
+</UiHeaderContent>
+
+<UiBadgeGroup>
+  <UiBadge text="On track" variant="tonal tonal-success" />
+  <UiBadge text="High priority" variant="tonal tonal-warning" />
+</UiBadgeGroup>
+```
+
+- A single button or badge needs no group.
+- `UiModal` `#footer`, `UiHeroContent` `#actions` and `UiAlert` `#action` space their own buttons: put them in directly.
+- `d-flex justify-content-between` is fine to push two buttons to opposite ends (Back / Skip).
 
 ## Anti-Patterns to Avoid
 
@@ -487,6 +520,7 @@ export function useConfirmDelete(toastRef: Ref<IToastDisplay | null>) {
 6. **Don't put complex logic in templates** - Extract to computed properties or methods
 7. **Don't ignore responsive breakpoints** - Test at all sizes
 8. **Don't mix naming conventions** - Stick to one approach (Colorffy CSS or custom)
+9. **Don't space buttons or badges with `d-flex`** - Use `UiButtonGroup` and `UiBadgeGroup`
 
 ## Performance Tips
 

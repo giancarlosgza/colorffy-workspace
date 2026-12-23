@@ -74,8 +74,8 @@ Colorffy CSS provides automatic styling for all Colorffy UI components through s
 
 <!-- Layout -->
 <div class="d-flex justify-content-between align-items-center gap-3">
-  <UiButton text="Left" />
-  <UiButton text="Right" />
+  <p class="fw-700 mb-0">Team members</p>
+  <UiButton text="Invite" />
 </div>
 ```
 

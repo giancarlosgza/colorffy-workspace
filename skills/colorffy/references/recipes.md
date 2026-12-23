@@ -18,7 +18,8 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 - **Layout:** `row` + `col-* mb-3`; `d-grid gap-6` to stack a section's cards; `gap-block-*` on wrapping rows; `d-flex gap-2|3` inside cards. No fixed widths (use the `w-fixed` + `--cffy-w-fixed` hook).
 - **Type:** metrics `fs-3xl fw-800 lh-1 tabular-numbers`; descriptions and hints under a title `subtitle-2 text-muted`; meta (dates, counts) `caption text-muted`; labels `fw-700 mb-1` (`fw-600` in list rows); card-body headings `UiSubheadingContent as="h2" gutter="none"`.
 - **Color:** at most one emphasized surface per screen (`bg-primary` card + `text-on-primary` content). Callouts `bg-<intent>-container text-on-<intent>-container rounded-md p-3`. Icon chips `UiIconMaterial class="icon-wrap icon-wrap-xs bg-<c>-container text-on-<c>-container"`. Status via `UiBadge` intent variants, not colored text.
-- **Actions:** one filled primary per region; secondary `outline`, tertiary `text`; header actions `size="sm"` in `UiButtonGroup`; icon-only = `UiButtonTooltip` + `aria-label`; destructive = `UiConfirmModal`; row actions = `UiButtonMenu` at the row end.
+- **Actions:** one filled primary per region; secondary `outline`, tertiary `text`; header actions `size="sm"`; icon-only = `UiButtonTooltip` + `aria-label`; destructive = `UiConfirmModal`; row actions = `UiButtonMenu` at the row end.
+- **Groups:** Two or more buttons side by side (including `UiButtonMenu` / `UiButtonTooltip`) go in `UiButtonGroup`, two or more badges in `UiBadgeGroup`; never loose, never in a `d-flex gap-*` div. `UiHeaderContent` `#actions` does not space its buttons. Align with a class (`justify-content-end`). Exceptions: `UiModal` `#footer`, `UiHeroContent` `#actions` and `UiAlert` `#action` space their own buttons, so put them in directly.
 - **States:** every collection has loading (skeleton sized like the content), empty (`UiEmpty` + the action that fills it) and no-results (`UiEmpty` + reset). Confirm actions with the shared toast. Async results in `aria-live="polite"`.
 - **A11y:** every input has `label` (use `hide-label`, never omit). Tabs that switch page sections: `panelId` on each tab, panel `role="tabpanel" aria-labelledby="tab-<id>"` (UiTabs renders button ids as `<idPrefix>-<id>`, default `tab-<id>`; set `id-prefix` when two tab bars share ids). A single choice with no panels (view switch, color mode) → `mode="radio"` on UiTabs/UiSegmentedControls. Label progress bars and icon buttons.
 - **Responsive/density:** `UiNavigationBar` replaces the sidebar on phones; `hide-actions-when-narrow` when actions have another entry point; `d-none d-lg-flex` / `d-none d-xl-block` for secondary columns; `data-density="compact"` on dense tables.
@@ -207,7 +208,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 
 ## Detail page
 **Use for:** one record reached by id (`pages/<collection>/[id].vue`) with a summary, related items, files and history in tabs.
-**Regions:** breadcrumb → UiBreadcrumb, header → icon tile + UiHeaderContent `size="md"` + UiButtonGroup (UiButtonTooltip, UiButtonMenu), properties → UiBadge + caption + UiTooltip/UiAvatarGroup, tabs → UiTabs + `section[role=tabpanel]` with `v-show`, overview → UiCard pane + UiProgressBar + `bg-*-container` callout + UiTimeline + UiAccordionGroup, tasks → UiListGroup per status + UiInputCheck + UiEmpty, files → UiInputFile + UiListGroup, activity → UiTimeline, unknown id → UiEmpty.
+**Regions:** breadcrumb → UiBreadcrumb (above the header, or in `UiNavbarTitle` `#title` to keep it visible), header → icon tile + UiHeaderContent `size="md"` + UiButtonGroup (UiButtonTooltip, UiButtonMenu), properties → UiBadge + caption + UiTooltip/UiAvatarGroup, tabs → UiTabs + `section[role=tabpanel]` with `v-show`, overview → UiCard pane + UiProgressBar + `bg-*-container` callout + UiTimeline + UiAccordionGroup, tasks → UiListGroup per status + UiInputCheck + UiEmpty, files → UiInputFile + UiListGroup, activity → UiTimeline, unknown id → UiEmpty.
 
 ```vue
 <template>
@@ -340,8 +341,10 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
           <template #body>
             <p class="overline opacity-80 mb-1">Current plan</p>
             <p class="fs-3xl fw-800 mb-3">$12 <span class="caption opacity-80">per seat / month</span></p>
-            <UiButton href="#plans" text="Change plan" variant="filled" color="white" size="sm" />
-            <UiButton text="Cancel plan" variant="frosted" size="sm" @click="cancelModal?.showDialog()" />
+            <UiButtonGroup>
+              <UiButton href="#plans" text="Change plan" variant="filled" color="white" size="sm" />
+              <UiButton text="Cancel plan" variant="frosted" size="sm" @click="cancelModal?.showDialog()" />
+            </UiButtonGroup>
           </template>
         </UiCard>
       </div>

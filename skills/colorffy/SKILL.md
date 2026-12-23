@@ -172,7 +172,8 @@ const name = ref('')
 **Layout:** UiHeaderContent, UiPaneContent, UiCard
 **Navigation:** UiNavbar (with UiNavbarBrand, UiNavbarTitle, UiNavbarToggle, UiNavbarCollapse, UiNavbarNav, UiNavbarLink, UiNavbarItem, UiNavbarAvatar, UiNavbarMobileMenu), UiTabs, UiNavigationBar, UiSegmentedControls, UiBreadcrumb, UiPagination, UiPopoverMenu
 **Sidebar:** UiSidebar (`#header` / `#body` / `#footer` slots), UiSidebarGroup, UiSidebarLink, UiSidebarText, UiSidebarDropdown, UiSidebarToggle
-**Buttons:** UiButton, UiButtonMenu, UiButtonMenuSubmenu, UiButtonToggleGroup, UiButtonTooltip
+**Buttons:** UiButton, UiButtonGroup (wrap 2+ buttons in it, e.g. in `UiHeaderContent` `#actions`; never a `d-flex` div), UiButtonMenu, UiButtonMenuSubmenu, UiButtonToggleGroup, UiButtonTooltip
+**Badges:** UiBadge, UiBadgeGroup (wrap 2+ badges in it)
 **Forms:** UiInputText, UiInputTextarea, UiInputSelect, UiInputCombobox, UiInputMultiSelect, UiInputDate, UiInputCheck, UiInputRadio, UiInputRange, UiInputFile, UiInputPassword, UiInputSearch, UiInputTags, UiInputOtp, UiInputColorPicker, UiInputPhoneNumber
 **Dialogs:** UiModal, UiConfirmModal
 **Feedback:** UiAlert, UiAlertToast, UiLoading, UiEmpty

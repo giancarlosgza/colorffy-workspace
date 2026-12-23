@@ -88,7 +88,7 @@ Page header with title, subtitle, optional back button and actions. Renders the 
 
 **Events:** `back` - Back button clicked
 
-**Slots:** `actions` - Action buttons; filling it renders the actions area
+**Slots:** `actions` - Action buttons; filling it renders the actions area. It adds no gap: wrap two or more buttons in `UiButtonGroup`
 
 ### UiFooter / UiFooterGroup / UiFooterItem
 Page footer with a brand block, link groups and links.
@@ -327,7 +327,7 @@ Badge/tag for static labels, counts, and status indicators. Renders a `<span>` (
 **Convention:** `pill` is for numbers/initials only — keep full-word labels like "Active" or "Pending" as the default (non-pill) shape.
 
 ### UiBadgeGroup
-Container for multiple badges.
+Container for two or more badges; sets the gap and wraps them. Use it instead of a `d-flex` div.
 
 ```vue
 <UiBadgeGroup>
@@ -553,7 +553,7 @@ Button with an integrated tooltip.
 **Slots:** `icon`
 
 ### UiButtonGroup
-Groups multiple buttons (including UiButtonMenu / UiButtonTooltip) into one layout group.
+Groups multiple buttons (including UiButtonMenu / UiButtonTooltip) into one layout group; sets the gap and wraps them. Use it for two or more buttons instead of a `d-flex` div, always in `UiHeaderContent` `#actions`.
 
 ```vue
 <UiButtonGroup connected class="flex-nowrap">

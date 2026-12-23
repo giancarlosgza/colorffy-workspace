@@ -150,6 +150,8 @@ All three place *and* animate their indicator with pure CSS anchor positioning â
 - Use `variant="text"` for tertiary/low-priority actions
 
 **Button groups**
+- Use `UiButtonGroup` for two or more buttons side by side (with `UiButtonMenu` / `UiButtonTooltip` too), never a `d-flex` div; `UiHeaderContent` `#actions` needs it
+- `UiModal` `#footer`, `UiHeroContent` `#actions` and `UiAlert` `#action` space their own buttons, so skip the group there
 - Use `UiButtonToggleGroup` for mutually exclusive options
 - Similar to radio buttons but button-styled (a `radiogroup`; single selection only)
 - For several selected values use `UiChipGroup multiple`
@@ -198,7 +200,7 @@ All three place *and* animate their indicator with pure CSS anchor positioning â
 - Use `max` to cap a numeric `text` (e.g. `text="120"` with `:max="99"` renders "99+")
 - Use `attached` to overlay a badge on a `.position-relative` parent's corner (avatars, icon buttons, tabs)
 - Variants: intent colors (`primary`/`success`/`danger`/...), `outline`, `gradient`, `tonal tonal-<intent>`
-- Use `UiBadgeGroup` to contain multiple badges
+- Use `UiBadgeGroup` for two or more badges, never a `d-flex` div
 - Badges are static (not clickable) â€” for interactive filters/tags/inputs use `UiChip` / `UiChipGroup` instead
 
 ## Data Display
