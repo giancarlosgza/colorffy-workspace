@@ -156,4 +156,11 @@
     opacity: 0;
     translate: 0 -1.875rem;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide-block-enter-from,
+    .slide-block-leave-to {
+      translate: 0;
+    }
+  }
 }

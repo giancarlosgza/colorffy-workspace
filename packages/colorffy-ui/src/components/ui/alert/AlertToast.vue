@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { AlertPlacement, AlertVariant, IAlertToastProps, IToastOptions } from '@/types/alert'
-import { onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import UiAlert from './Alert.vue'
 
 /** Props */
@@ -18,6 +18,12 @@ const variant = ref<AlertVariant>(props.snackbarVariant as AlertVariant ?? 'succ
 const placement = ref<AlertPlacement>(props.placement ?? 'bottom')
 const isVisible = ref<boolean>(false)
 let hideTimer: ReturnType<typeof setTimeout> | null = null
+
+/** Computed */
+// It comes in from the edge it sits on and leaves the same way
+const slide = computed(() => placement.value.startsWith('top')
+  ? { enter: 'slide-down', leave: 'slide-up' }
+  : { enter: 'slide-up', leave: 'slide-down' })
 
 /** Methods */
 function showToast(options?: IToastOptions) {
@@ -56,7 +62,11 @@ defineExpose({
 </script>
 
 <template>
-  <Transition name="slide-block" mode="out-in">
+  <Transition
+    :name="slide.enter"
+    :leave-active-class="`${slide.leave}-leave-active`"
+    :leave-to-class="`${slide.leave}-leave-to`"
+  >
     <UiAlert
       v-if="isVisible"
       :title="title"

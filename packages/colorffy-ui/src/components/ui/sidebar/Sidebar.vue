@@ -42,11 +42,13 @@ const sidebarStyles = computed(() => {
 </script>
 
 <template>
-  <div
-    v-if="open"
-    class="drawer-overlay"
-    @click="emit('update:open', false)"
-  />
+  <Transition name="fade">
+    <div
+      v-if="open"
+      class="drawer-overlay"
+      @click="emit('update:open', false)"
+    />
+  </Transition>
 
   <nav
     :class="sidebarClasses"

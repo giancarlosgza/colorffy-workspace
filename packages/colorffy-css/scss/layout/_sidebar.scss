@@ -471,7 +471,10 @@
     background: var(--_sidebar-overlay-color);
     z-index: calc(#{v.$z-index-fullscreen} - 1);
     backdrop-filter: blur(var(--_sidebar-overlay-blur));
-    animation: fade-in var(--cffy-duration-200) ease-out forwards;
+
+    &.fade-leave-active {
+      pointer-events: none;
+    }
   }
 
   // ==========================================================================

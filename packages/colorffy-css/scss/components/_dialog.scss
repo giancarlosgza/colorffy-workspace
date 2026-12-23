@@ -187,23 +187,37 @@
       max-height: calc(100dvh - 2rem);
       border-radius: var(--_dialog-radius);
       /* 0. Not visible default state */
-      translate: 20rem 0;
+      --_dialog-duration-out: var(--cffy-sheet-duration-out);
+      --_dialog-easing-out: var(--cffy-sheet-easing-out);
+      --_dialog-fade-duration: var(--_dialog-duration);
+      --_dialog-shift: 20rem 0;
+      --_dialog-start-opacity: .85;
+
+      translate: var(--_dialog-shift);
       transform-origin: center right;
       will-change: translate, opacity;
 
+      @media (prefers-reduced-motion: reduce) {
+        --_dialog-duration: var(--cffy-sheet-duration);
+        --_dialog-shift: 0;
+        --_dialog-start-opacity: 0;
+      }
+
       &, &::backdrop {
         opacity: 0;
-        transition: overlay var(--cffy-duration-150) var(--_discrete),
-        display 350ms var(--_discrete),
-        translate var(--_dialog-duration),
-        opacity calc(var(--_dialog-duration));
-        transition-timing-function: var(--_dialog-easing);
+        @include m.popup-close(dialog, (display, overlay));
+        transition-behavior: allow-discrete;
       }
 
       &[open] {
         /* 2. On appear transition */
         translate: 0 0;
         opacity: 1;
+
+        &, &::backdrop {
+          @include m.popup-open(dialog, (display, overlay));
+          transition-behavior: allow-discrete;
+        }
 
         &::backdrop {
           opacity: 1;
@@ -214,11 +228,11 @@
       @starting-style {
         &[open],
         &[open]::backdrop {
-          opacity: 0.85;
+          opacity: var(--_dialog-start-opacity);
         }
 
         &[open] {
-          translate: 20rem 0;
+          translate: var(--_dialog-shift);
         }
       }
 
