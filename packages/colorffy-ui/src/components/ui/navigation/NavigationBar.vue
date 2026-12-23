@@ -98,7 +98,7 @@ function getLinkProps(to: string | object, ariaLabel: string, isActive: boolean)
           :icon-code="item.icon"
           :class="{ 'iw-bold': isActiveItem(item) }"
         />
-        <p class="typography-headline-sm">
+        <p>
           {{ item.text }}
         </p>
       </component>

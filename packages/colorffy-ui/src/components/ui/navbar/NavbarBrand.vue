@@ -63,7 +63,6 @@ const linkProps = computed(() => {
       <img
         v-else-if="logo"
         :src="logo"
-        class="navbar-logo-img"
         :alt="l10n.brandAlt"
       >
       <slot
@@ -88,7 +87,6 @@ const linkProps = computed(() => {
       <img
         v-else-if="logo"
         :src="logo"
-        class="navbar-logo-img"
         :alt="text ? '' : l10n.brandAlt"
       >
       {{ text }}

@@ -72,7 +72,7 @@ function toggleDropdown() {
 
     <!-- Dropdown menu -->
     <template #popper>
-      <ul class="v-dropdown-menu">
+      <ul>
         <slot />
       </ul>
     </template>

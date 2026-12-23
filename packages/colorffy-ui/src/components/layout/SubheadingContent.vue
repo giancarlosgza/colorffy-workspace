@@ -26,7 +26,7 @@ const headingClasses = computed(() => ['text-subheading', GUTTER_CLASSES[props.g
     class="subheading-content"
     :class="customClass"
   >
-    <div class="subheading-text">
+    <div>
       <component
         :is="as"
         v-if="title"

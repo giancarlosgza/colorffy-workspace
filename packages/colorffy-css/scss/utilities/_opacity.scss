@@ -7,7 +7,6 @@
   // ==========================================================================
   @each $value, $opacity in v.$opacity {
     .opacity-#{$value} {
-      --_opacity: #{$opacity};
       @include m.opacity($opacity);
     }
   }
