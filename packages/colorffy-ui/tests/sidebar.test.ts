@@ -154,7 +154,7 @@ it.each([
   trigger.click()
   await expect.poll(() => document.querySelector('.v-popper__popper--shown')).toBeTruthy()
   const popper = get(document.body, '.v-popper__popper--shown')
-  await Promise.all(popper.getAnimations().map(animation => animation.finished))
+  await expect.poll(() => !popper.matches('.v-popper__popper--show-from') && popper.getAnimations().length === 0).toBe(true)
   const menu = popper.getBoundingClientRect()
   const button = trigger.getBoundingClientRect()
   expect(menu.left).toBeGreaterThanOrEqual(0)
