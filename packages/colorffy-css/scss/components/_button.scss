@@ -15,11 +15,13 @@
       --_btn-border: var(--cffy-border-width-sm);
       --_btn-border-color: transparent;
       --_btn-gap: 0;
+      --_btn-icon-gap: var(--cffy-space-8);
+      --_btn-icon-trim: 4px;
       --_btn-radius: var(--cffy-btn-radius, #{f.shape(control, v.$button-border-radius)});
-      --_btn-padding-inline: var(--cffy-btn-padding-inline, var(--cffy-space-12));
+      --_btn-padding-inline: var(--cffy-btn-padding-inline, var(--cffy-space-16));
       --_btn-padding-block: var(--cffy-btn-padding-block, var(--cffy-space-6));
       --_btn-height: var(--cffy-btn-height, var(--cffy-control-height-md));
-      --_btn-icon-size: var(--cffy-btn-icon-size, 1.15rem);
+      --_btn-icon-size: var(--cffy-btn-icon-size, 1.125rem);
       --_btn-font-size: var(--cffy-btn-font-size, #{map.get(v.$type-button, font-size)});
       --_btn-font-weight: var(--cffy-btn-font-weight, #{map.get(v.$type-button, font-weight)});
       --_btn-shadow: var(--cffy-btn-shadow, var(--cffy-shadow-sm));
@@ -412,12 +414,26 @@
         @include m.btn-size('lg')
       }
 
+      // Font icons have empty space inside their box, so their side looks wider
+      &:has(> i, > .chip-content > i):not(.btn-icon, .btn-fab) {
+        &:not(.icon-trailing) {
+          padding-inline-start: calc(var(--_btn-padding-inline) - var(--_btn-icon-trim));
+        }
+
+        &.icon-trailing {
+          padding-inline-end: calc(var(--_btn-padding-inline) - var(--_btn-icon-trim));
+        }
+      }
+
       &.btn-icon {
         --_btn-columns: 1fr;
         --_btn-gap: 0;
         --_btn-radius: min(50%, calc(#{f.shape(control, v.$button-border-radius)} * 1000));
+        --_btn-padding-inline: 0;
+        --_btn-padding-block: 0;
 
         width: var(--_btn-height);
+        justify-items: center;
 
         // Shapes
         &.shape-sm {
@@ -559,7 +575,7 @@
 
       &:is(.loading-labeled) {
         --_btn-columns: auto auto;
-        --_btn-gap: var(--cffy-space-6);
+        --_btn-gap: var(--_btn-icon-gap);
 
         & .icon-spinner-stack {
           grid-area: auto;

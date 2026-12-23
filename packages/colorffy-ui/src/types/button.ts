@@ -39,7 +39,7 @@ export interface IBaseButtonProps {
 
   /**
    * Preferred size alias.
-   * Accepts logical sizes ('sm' | 'md' | 'lg'). Legacy class strings are also accepted for compatibility.
+   * 'sm' is 32px tall, 'md' (default) 36px and 'lg' 48px. Legacy class strings are also accepted for compatibility.
    */
   size?: ButtonSizeLevel | (string & {})
 

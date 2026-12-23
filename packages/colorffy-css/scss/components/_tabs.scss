@@ -67,13 +67,10 @@ $indicator-max-items: 16;
     // Small
     &.tabs-sm {
       .tab-item .tab-link {
+        --_btn-height: var(--cffy-control-height-md);
         --_btn-padding-block: var(--cffy-space-6);
-
-        @include m.btn-size('md');
-
-        & {
-          --_btn-icon-size: 1rem;
-        }
+        --_btn-padding-inline: var(--cffy-space-12);
+        --_btn-font-size: .75rem;
       }
     }
 
@@ -147,20 +144,19 @@ $indicator-max-items: 16;
       .tab-link {
         --_btn-bg-color: transparent;
         --_btn-color: var(--_tabs-link-color);
+        --_btn-height: var(--cffy-control-height-lg);
         --_btn-gap: var(--cffy-space-4);
+        --_btn-icon-gap: var(--cffy-space-6);
         --_btn-radius: min(var(--cffy-shape-control), var(--cffy-shape-container)) min(var(--cffy-shape-control), var(--cffy-shape-container)) 0 0;
         --_btn-padding-block: calc(var(--cffy-space-20) / 2);
+        --_btn-padding-inline: var(--cffy-space-14);
+        --_btn-icon-size: 1rem;
+        --_btn-font-size: .875rem;
         --_btn-shadow: none;
         --_tabs-link-state: 0%;
 
         // Mixin include to apply button base styles
         @include m.btn-base();
-
-        & {
-          @include m.btn-size('lg');
-
-          --_btn-icon-size: 1rem;
-        }
 
         & {
           // Button tab reset styles
