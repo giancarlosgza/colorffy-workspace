@@ -103,9 +103,15 @@ Compile-time component defaults are SCSS variables, set with `@forward` before i
 
 ### Import Specific SCSS Modules
 
-Import only the modules you need:
+Import the base files first, then only the modules you need:
 
 ```scss
+// Required: layer order, design tokens and element defaults
+@use '@colorffy/css/scss/base/properties';
+@use '@colorffy/css/scss/base/layers';
+@use '@colorffy/css/scss/base/roots';
+@use '@colorffy/css/scss/base/reboot';
+
 // Import specific components
 @use '@colorffy/css/scss/components/button';
 @use '@colorffy/css/scss/components/card';

@@ -264,9 +264,15 @@ Combine Colorffy CSS with custom overrides for best of both worlds.
 
 ### Selective Module Imports
 
-Import only specific Colorffy CSS modules:
+Import only specific Colorffy CSS modules. The base files come first: without `base/roots` every token is undefined, so components have no colors or spacing.
 
 ```scss
+// Required: layer order, design tokens and element defaults
+@use '@colorffy/css/scss/base/properties';
+@use '@colorffy/css/scss/base/layers';
+@use '@colorffy/css/scss/base/roots';
+@use '@colorffy/css/scss/base/reboot';
+
 // Import only what you need
 @use '@colorffy/css/scss/base/typography';
 @use '@colorffy/css/scss/utilities/spacing';
