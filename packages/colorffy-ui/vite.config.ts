@@ -42,7 +42,6 @@ export default defineConfig({
       name: 'ColorffyUI',
       formats: ['es', 'cjs']
     },
-    sourcemap: true,
     rollupOptions: {
       external: [
         'vue',
@@ -57,8 +56,7 @@ export default defineConfig({
         exports: 'named',
         globals: {
           vue: 'Vue'
-        },
-        sourcemapExcludeSources: true
+        }
       }
     }
   },

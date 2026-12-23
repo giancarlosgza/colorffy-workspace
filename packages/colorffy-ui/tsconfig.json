@@ -8,8 +8,6 @@
     "strict": true,
     "composite": true,
     "declaration": true,
-    "declarationMap": true,
-    "sourceMap": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
     "ignoreDeprecations": "6.0",
