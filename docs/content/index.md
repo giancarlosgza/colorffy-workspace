@@ -15,7 +15,7 @@ seo:
   target: _blank
   trailing-icon: i-lucide-arrow-right
   ---
-  v3.4.0 — Icon tiles, sidebar toggle & smoother motion
+  v3.5.0 — Richer tables, proportional buttons & long content
   :::
 
 #title
