@@ -122,3 +122,16 @@ it.each([
   expect(isShown('#sidebar-toggle')).toBe(inSidebar)
   expect(isShown('#sidebar-collapse')).toBe(!inSidebar)
 })
+
+it.each([375, 1000])('covers a sticky navbar with the drawer and its backdrop: %ipx', async (width) => {
+  await page.viewport(width, 700)
+  await mount({
+    render: () => h('div', { style: 'block-size: 2000px' }, [
+      h(UiSidebar, { open: true }),
+      h(UiNavbar, { sticky: true, fluid: true }, () => 'Acme')
+    ])
+  })
+  const at = (x: number) => document.elementFromPoint(x, 20)
+  await expect.poll(() => at(100)?.closest('.navigation-drawer')).toBeTruthy()
+  expect(at(width - 20)?.className).toContain('drawer-overlay')
+})

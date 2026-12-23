@@ -469,7 +469,7 @@
     width: 100vw;
     height: 100dvh;
     background: var(--_sidebar-overlay-color);
-    z-index: calc(#{v.$z-index-fullscreen} - 1);
+    z-index: calc(#{v.$z-index-fullscreen} + 1); // Above the mobile navbar
     backdrop-filter: blur(var(--_sidebar-overlay-blur));
 
     &.fade-leave-active {
@@ -487,7 +487,7 @@
 
     .navigation-drawer {
       position: fixed;
-      z-index: calc(#{v.$z-index-fullscreen} + 1); // To show above navbar
+      z-index: calc(#{v.$z-index-fullscreen} + 2);
       inset-block: 0;
       left: 0;
       margin: 0;
