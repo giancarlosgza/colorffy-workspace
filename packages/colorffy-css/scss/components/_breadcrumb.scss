@@ -41,6 +41,7 @@
     & a {
       font-size: var(--cffy-breadcrumb-font-size, var(--cffy-fs-xs));
       font-family: var(--cffy-font-secondary);
+      line-height: var(--cffy-fs-xs--line-height);
     }
 
     .breadcrumb-link {

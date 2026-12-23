@@ -122,6 +122,18 @@ it.each([375, 1000])('cuts a long breadcrumb without pushing the avatar: %ipx', 
   expect(get(root, '.navbar').getBoundingClientRect().height).toBeLessThan(80)
 })
 
+it('lines up the breadcrumb links with the current page', async () => {
+  const root = await mount(UiBreadcrumb, {
+    items: [
+      { label: 'Projects', href: '/', icon: '&#xe2c7;' },
+      { label: 'Mobile app' }
+    ],
+    structuredData: false
+  })
+  const [link, current] = ['.breadcrumb-link', '.breadcrumb-current'].map(name => get(root, `${name} .breadcrumb-label`).getBoundingClientRect())
+  expect([link?.top, link?.bottom]).toEqual([current?.top, current?.bottom])
+})
+
 it('draws a border that follows the layout token', async () => {
   const root = await mount(UiNavbar, { bordered: true, style: '--cffy-outline-layout: rgb(4, 5, 6)' })
   expect(getComputedStyle(get(root, '.navbar')).borderBottom).toBe('1px solid rgb(4, 5, 6)')
