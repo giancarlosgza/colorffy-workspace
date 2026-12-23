@@ -779,7 +779,7 @@ onBeforeUnmount(() => {
                   Each preset combines a brand color, a shape and a border style. Pick one, then fine-tune them below.
                 </p>
               </div>
-              <UiBadge v-if="!activePreset" text="Custom" variant="tonal tonal-primary" icon-code="&#xe429;" />
+              <UiBadge v-if="!activePreset" text="Custom" variant="tonal" color="primary" icon-code="&#xe429;" />
             </div>
           </template>
 
@@ -886,10 +886,10 @@ onBeforeUnmount(() => {
                     {{ leadProject.name }} is {{ leadProject.progress }}% done, with {{ leadProject.tasksTotal - leadProject.tasksDone }} tasks left before {{ leadProject.dueDate }}.
                   </p>
                   <UiBadgeGroup class="align-items-center">
-                    <UiBadge :text="workspace.plan" variant="primary" />
-                    <UiBadge text="In review" variant="tonal tonal-primary" icon-code="&#xe8f4;" />
+                    <UiBadge :text="workspace.plan" color="primary" />
+                    <UiBadge text="In review" variant="tonal" color="primary" icon-code="&#xe8f4;" />
                     <UiBadge text="Design system" variant="outline" />
-                    <UiBadge text="3" variant="primary" size="sm" pill />
+                    <UiBadge text="3" color="primary" size="sm" pill />
                   </UiBadgeGroup>
                   <UiButtonGroup>
                     <UiButton text="Publish" variant="filled" color="primary" size="sm" />
@@ -1064,7 +1064,7 @@ onBeforeUnmount(() => {
                   <p class="fw-700 mb-0">
                     Text size
                   </p>
-                  <UiBadge :text="`${textScale}%`" variant="tonal tonal-primary" size="sm" />
+                  <UiBadge :text="`${textScale}%`" variant="tonal" color="primary" size="sm" />
                 </div>
                 <p class="caption text-muted mb-3 mb-md-0">
                   Scales task lists, comments and docs.
@@ -1247,13 +1247,13 @@ onBeforeUnmount(() => {
               <UiBadge
                 v-if="twoFactorEnabled"
                 text="On"
-                variant="tonal tonal-success"
+                variant="tonal" color="success"
                 icon-code="&#xe86c;"
               />
               <UiBadge
                 v-else
                 text="Off"
-                variant="tonal tonal-warning"
+                variant="tonal" color="warning"
                 icon-code="&#xe002;"
               />
             </div>
@@ -1282,7 +1282,7 @@ onBeforeUnmount(() => {
                 <div class="col-12 col-md-7">
                   <div class="d-grid gap-3 mb-4">
                     <div class="d-flex align-items-start gap-3">
-                      <UiBadge text="1" variant="tonal tonal-primary" pill />
+                      <UiBadge text="1" variant="tonal" color="primary" pill />
                       <div>
                         <p class="fw-700 mb-0">
                           Install an authenticator app
@@ -1293,7 +1293,7 @@ onBeforeUnmount(() => {
                       </div>
                     </div>
                     <div class="d-flex align-items-start gap-3">
-                      <UiBadge text="2" variant="tonal tonal-primary" pill />
+                      <UiBadge text="2" variant="tonal" color="primary" pill />
                       <div>
                         <p class="fw-700 mb-0">
                           Scan the QR code
@@ -1304,7 +1304,7 @@ onBeforeUnmount(() => {
                       </div>
                     </div>
                     <div class="d-flex align-items-start gap-3">
-                      <UiBadge text="3" variant="tonal tonal-primary" pill />
+                      <UiBadge text="3" variant="tonal" color="primary" pill />
                       <div>
                         <p class="fw-700 mb-0">
                           Enter the 6-digit code
@@ -1415,7 +1415,7 @@ onBeforeUnmount(() => {
                     <UiBadge
                       v-if="session.current"
                       text="This device"
-                      variant="tonal tonal-success"
+                      variant="tonal" color="success"
                       size="sm"
                     />
                     <UiButton

@@ -17,7 +17,7 @@ const cycleOptions: IButtonToggleOption[] = [
     id: 'yearly',
     title: 'Yearly',
     text: 'Billed once a year',
-    badge: { variant: 'tonal tonal-success', text: 'Save 20%' }
+    badge: { variant: 'tonal', color: 'success', text: 'Save 20%' }
   }
 ]
 const invoiceColumns: IDatatableColumn[] = [
@@ -258,13 +258,13 @@ onMounted(() => {
                 <UiBadge
                   v-if="onTrial"
                   :text="`${workspace.trialDaysLeft} days left`"
-                  variant="tonal tonal-warning"
+                  variant="tonal" color="warning"
                   icon-code="&#xe8b5;"
                 />
                 <UiBadge
                   v-else-if="isCanceled"
                   :text="`Ends ${NEXT_INVOICE_DATE}`"
-                  variant="tonal tonal-danger"
+                  variant="tonal" color="danger"
                   icon-code="&#xe14b;"
                 />
               </div>
@@ -392,11 +392,11 @@ onMounted(() => {
                         <UiBadge
                           v-if="plan.popular"
                           text="Most popular"
-                          variant="tonal tonal-accent"
+                          variant="tonal" color="accent"
                           icon-code="&#xe838;"
                           size="sm"
                         />
-                        <UiBadge v-if="plan.id === currentPlanId" text="Current" variant="tonal tonal-primary" size="sm" />
+                        <UiBadge v-if="plan.id === currentPlanId" text="Current" variant="tonal" color="primary" size="sm" />
                       </UiBadgeGroup>
                     </div>
 
@@ -491,7 +491,7 @@ onMounted(() => {
           <div class="flex-grow-1">
             <div class="d-flex align-items-center gap-2 fw-600 mb-0">
               Visa ending 4242
-              <UiBadge text="Default" variant="tonal tonal-primary" size="sm" />
+              <UiBadge text="Default" variant="tonal" color="primary" size="sm" />
             </div>
             <p class="caption text-muted mb-0">
               Expires 08/2028 · Receipts go to {{ currentUser.email }}
@@ -600,7 +600,7 @@ onMounted(() => {
             <template #cell-status="{ item }">
               <UiBadge
                 :text="invoiceStatusMeta[item.status as Invoice['status']].label"
-                :variant="`tonal tonal-${invoiceStatusMeta[item.status as Invoice['status']].color}`"
+                variant="tonal" :color="themeColor(invoiceStatusMeta[item.status as Invoice['status']].color)"
                 size="sm"
               />
             </template>

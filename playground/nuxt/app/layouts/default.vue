@@ -121,7 +121,7 @@ onMounted(() => {
           <UiSidebarLink :as="NuxtLink" to="/" text="Home" icon="&#xe88a;" tooltip-text="Home" />
           <UiSidebarLink :as="NuxtLink" to="/inbox" text="Inbox" icon="&#xe156;" tooltip-text="Inbox">
             <template #badge>
-              <UiBadge v-if="unreadCount" :text="String(unreadCount)" variant="primary" size="sm" pill />
+              <UiBadge v-if="unreadCount" :text="String(unreadCount)" color="primary" size="sm" pill />
             </template>
           </UiSidebarLink>
           <UiSidebarLink :as="NuxtLink" to="/projects" text="Projects" icon="&#xe2c7;" tooltip-text="Projects" />
@@ -273,7 +273,7 @@ onMounted(() => {
               :photo-url="currentUser.avatar"
             >
               <template #trailing>
-                <UiBadge :text="workspace.plan" variant="tonal tonal-primary" size="sm" />
+                <UiBadge :text="workspace.plan" variant="tonal" color="primary" size="sm" />
               </template>
             </UiPopoverMenuUser>
           </template>

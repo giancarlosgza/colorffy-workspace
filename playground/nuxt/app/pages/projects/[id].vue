@@ -197,7 +197,8 @@ const tabs = computed<ITabItem[]>(() => [
     badge: openTasks.value
       ? {
           text: String(openTasks.value),
-          variant: 'tonal tonal-primary',
+          variant: 'tonal',
+          color: 'primary',
           pill: true
         }
       : null
@@ -209,7 +210,8 @@ const tabs = computed<ITabItem[]>(() => [
     panelId: 'project-panel-files',
     badge: {
       text: String(fileList.value.length),
-      variant: 'tonal tonal-default',
+      variant: 'tonal',
+      color: 'neutral',
       pill: true
     }
   },
@@ -334,11 +336,6 @@ const activityItems = computed<ITimelineItem[]>(() => {
 })
 
 /** Methods */
-function tonal(color: Intent): string {
-  return color === 'muted'
-    ? 'tonal tonal-default'
-    : `tonal tonal-${color}`
-}
 function avatarOf(member: Member): IAvatarProps {
   if (member.avatar)
     return { src: member.avatar, alt: member.name }
@@ -483,12 +480,7 @@ watch(() => route.params.id, () => {
     <template v-if="project">
       <!-- Header -->
       <div class="d-flex align-items-start gap-3">
-        <span
-          class="d-inline-flex p-3 rounded-lg flex-shrink-0"
-          :class="`bg-${project.color}-container text-on-${project.color}-container`"
-        >
-          <UiIconMaterial :icon-code="project.icon" class="fs-2xl lh-1" />
-        </span>
+        <UiIconTile :icon-code="project.icon" :color="themeColor(project.color)" size="lg" />
         <UiHeaderContent
           :headline="`${project.key} · Led by ${owner.name}`" :title="project.name"
           :subtitle="project.description" size="md" class="flex-grow-1"
@@ -543,12 +535,12 @@ watch(() => route.params.id, () => {
       <!-- Properties -->
       <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
         <UiBadge
-          :text="statusMeta[status].label" :variant="tonal(statusMeta[status].color)"
+          :text="statusMeta[status].label" variant="tonal" :color="themeColor(statusMeta[status].color)"
           :icon-code="statusMeta[status].icon"
         />
         <UiBadge
           :text="`${priorityMeta[project.priority].label} priority`"
-          :variant="tonal(priorityMeta[project.priority].color)"
+          variant="tonal" :color="themeColor(priorityMeta[project.priority].color)"
         />
         <span class="d-inline-flex align-items-center gap-1 caption text-muted">
           <UiIconMaterial icon-code="&#xe935;" />
@@ -696,7 +688,7 @@ watch(() => route.params.id, () => {
         <div v-for="group in taskGroups" :key="group.status" class="mb-4">
           <div class="d-flex align-items-center gap-2 mb-2">
             <UiBadge
-              :text="taskStatusMeta[group.status].label" :variant="tonal(taskStatusMeta[group.status].color)"
+              :text="taskStatusMeta[group.status].label" variant="tonal" :color="themeColor(taskStatusMeta[group.status].color)"
               size="sm"
             />
             <span class="caption text-muted tabular-numbers">{{ group.items.length }}</span>
@@ -717,11 +709,11 @@ watch(() => route.params.id, () => {
                 <template #list-action>
                   <div class="d-flex align-items-center gap-2">
                     <UiBadge
-                      v-if="task.overdue && task.status !== 'done'" text="Overdue" variant="danger"
+                      v-if="task.overdue && task.status !== 'done'" text="Overdue" color="danger"
                       icon-code="&#xe8b5;" size="sm"
                     />
                     <UiBadge
-                      :text="priorityMeta[task.priority].label" :variant="tonal(priorityMeta[task.priority].color)"
+                      :text="priorityMeta[task.priority].label" variant="tonal" :color="themeColor(priorityMeta[task.priority].color)"
                       size="sm"
                     />
                     <UiTooltip :text="`Assigned to ${memberById(task.assigneeId).name}`">
@@ -756,9 +748,9 @@ watch(() => route.params.id, () => {
               :text="`Uploading · ${upload.size}`" has-actions
             >
               <template #media>
-                <span class="d-inline-flex p-2 rounded-md bg-muted-container text-on-muted-container">
+                <UiIconTile color="neutral" size="sm">
                   <UiProgressSpinner size="1.25rem" />
-                </span>
+                </UiIconTile>
               </template>
             </UiListItem>
             <UiListItem

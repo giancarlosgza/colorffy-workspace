@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { IDatatableColumn, ITabItem, LabelTemplate, UiConfirmModal, UiModal } from '@colorffy/ui'
+import type { IDatatableColumn, ITabItem, LabelTemplate, ThemeColor, UiConfirmModal, UiModal } from '@colorffy/ui'
 import type { Intent, Member, Role } from '~/utils/workspace'
 import { NuxtLink } from '#components'
 
@@ -93,7 +93,8 @@ const tabs = computed<ITabItem[]>(() => [
     label: 'Members',
     badge: {
       text: String(activeMembers.value.length),
-      variant: 'tonal tonal-primary',
+      variant: 'tonal',
+      color: 'primary',
       pill: true
     }
   },
@@ -102,7 +103,8 @@ const tabs = computed<ITabItem[]>(() => [
     label: 'Pending',
     badge: {
       text: String(pendingInvites.value.length),
-      variant: 'tonal tonal-warning',
+      variant: 'tonal',
+      color: 'warning',
       pill: true
     }
   },
@@ -111,7 +113,8 @@ const tabs = computed<ITabItem[]>(() => [
     label: 'Guests',
     badge: {
       text: String(guests.value.length),
-      variant: 'tonal tonal-info',
+      variant: 'tonal',
+      color: 'info',
       pill: true
     }
   }
@@ -175,7 +178,7 @@ function avatarColor(color: Intent): Exclude<Intent, 'muted'> | 'neutral' {
     ? 'neutral'
     : color
 }
-function skillTone(skill: string): string {
+function skillTone(skill: string): ThemeColor {
   const sum = [...skill].reduce((total, char) => total + char.charCodeAt(0), 0)
   return SKILL_TONES[sum % SKILL_TONES.length]!
 }
@@ -372,9 +375,7 @@ watch(() => [...inviteForm.emails], () => {
     <UiCard custom-class="mb-4" variant="pane" class="shadow-sm">
       <template #body>
         <div class="d-flex flex-wrap align-items-center gap-4">
-          <span class="d-inline-flex bg-primary-container text-on-primary-container rounded-lg p-2">
-            <UiIconMaterial icon-code="&#xe7ef;" />
-          </span>
+          <UiIconTile icon-code="&#xe7ef;" size="sm" />
 
           <div class="flex-grow-1">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
@@ -429,7 +430,7 @@ watch(() => [...inviteForm.emails], () => {
               <UiTabs
                 :tabs="tabs"
                 :active-tab="activeTab"
-                pill-tabs
+                variant="pills"
                 fit
                 size="sm"
                 @update:active-tab="selectTab"
@@ -503,11 +504,11 @@ watch(() => [...inviteForm.emails], () => {
               <div>
                 <div class="d-flex flex-wrap align-items-center gap-2 fw-600 mb-0">
                   {{ item.name }}
-                  <UiBadge v-if="item.id === currentUser.id" text="You" variant="tonal tonal-primary" size="sm" />
+                  <UiBadge v-if="item.id === currentUser.id" text="You" variant="tonal" color="primary" size="sm" />
                   <UiBadge
                     v-if="item.status === 'pending'"
                     text="Pending"
-                    variant="tonal tonal-warning"
+                    variant="tonal" color="warning"
                     icon-code="&#xe8b5;"
                     size="sm"
                   />
@@ -544,7 +545,7 @@ watch(() => [...inviteForm.emails], () => {
                 v-for="skill in item.skills"
                 :key="skill"
                 :text="skill"
-                :variant="`tonal tonal-${skillTone(skill)}`"
+                variant="tonal" :color="skillTone(skill)"
                 size="sm"
               />
             </UiBadgeGroup>
@@ -777,7 +778,7 @@ watch(() => [...inviteForm.emails], () => {
               <p class="subtitle-2 text-muted mb-1">
                 {{ profileMember.title || 'No title yet' }}
               </p>
-              <UiBadge :text="profileMember.role" variant="tonal tonal-primary" size="sm" />
+              <UiBadge :text="profileMember.role" variant="tonal" color="primary" size="sm" />
             </div>
           </div>
 
@@ -805,7 +806,7 @@ watch(() => [...inviteForm.emails], () => {
               v-for="skill in profileMember.skills"
               :key="skill"
               :text="skill"
-              :variant="`tonal tonal-${skillTone(skill)}`"
+              variant="tonal" :color="skillTone(skill)"
               size="sm"
             />
           </UiBadgeGroup>
@@ -829,7 +830,7 @@ watch(() => [...inviteForm.emails], () => {
               has-actions
             >
               <template #list-action>
-                <UiBadge :text="statusMeta[project.status].label" :variant="`tonal tonal-${statusMeta[project.status].color}`" size="sm" />
+                <UiBadge :text="statusMeta[project.status].label" variant="tonal" :color="themeColor(statusMeta[project.status].color)" size="sm" />
               </template>
             </UiListItem>
           </UiListGroup>
@@ -852,7 +853,7 @@ watch(() => [...inviteForm.emails], () => {
               <template #list-action>
                 <UiBadge
                   :text="task.overdue ? 'Overdue' : taskStatusMeta[task.status].label"
-                  :variant="`tonal tonal-${task.overdue ? 'danger' : taskStatusMeta[task.status].color}`"
+                  variant="tonal" :color="themeColor(task.overdue ? 'danger' : taskStatusMeta[task.status].color)"
                   size="sm"
                 />
               </template>

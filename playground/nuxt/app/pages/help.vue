@@ -478,7 +478,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
                   <template #header>
                     <UiBadge
                       :text="categoryById(article.category).title"
-                      :variant="`tonal tonal-${categoryById(article.category).tone}`"
+                      variant="tonal" :color="categoryById(article.category).tone"
                       size="sm"
                     />
                   </template>
@@ -521,13 +521,13 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
         >
           <template #body>
             <div class="d-flex align-items-start gap-3">
-              <span class="d-inline-flex flex-shrink-0 p-2 rounded-lg" :class="`bg-${category.tone}-container`">
+              <UiIconTile :color="category.tone" :size="index === 0 ? 'lg' : 'md'">
                 <UiIconShapes :shape="category.shape" :size="index === 0 ? 'md' : 'sm'" />
-              </span>
+              </UiIconTile>
               <span class="d-grid gap-1">
                 <span class="d-flex flex-wrap align-items-center gap-2">
                   <span class="fw-700 fs-sm">{{ category.title }}</span>
-                  <UiBadge v-if="index === 0" text="Start here" variant="tonal tonal-primary" size="sm" />
+                  <UiBadge v-if="index === 0" text="Start here" variant="tonal" color="primary" size="sm" />
                 </span>
                 <span class="subtitle-2 text-muted">{{ category.description }}</span>
                 <span class="caption fw-700" :class="`text-${category.tone}-emphasis`">{{ category.articles }} articles</span>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AvatarStatus, IAvatarProps, IDatePreset, IDateRange, ISegmentedTab, ThemeColor } from '@colorffy/ui'
+import type { AvatarStatus, IAvatarProps, IDatePreset, IDateRange, ISegmentedTab } from '@colorffy/ui'
 import { NuxtLink } from '#components'
 
 definePageMeta({ pageTitle: 'Inbox' })
@@ -89,7 +89,8 @@ const filterTabs = computed<ISegmentedTab[]>(() => filters.map((filter) => {
     badge: count
       ? {
           text: String(count),
-          variant: 'tonal tonal-primary',
+          variant: 'tonal',
+          color: 'primary',
           pill: true
         }
       : null
@@ -127,11 +128,6 @@ function matches(item: InboxItem, filter: FilterId): boolean {
   if (filter === 'unread')
     return item.unread
   return true
-}
-function themeColor(color: Intent): ThemeColor {
-  return color === 'muted'
-    ? 'neutral'
-    : color
 }
 function containerClass(color: Intent): string {
   return `bg-${color}-container text-on-${color}-container`
@@ -297,7 +293,7 @@ function enableDesktopNotifications() {
       </UiAlert>
     </Transition>
 
-    <UiTabs :tabs="filterTabs" :active-tab="activeFilter" pill-tabs fit size="sm" class="mb-3" @update:active-tab="setFilter" />
+    <UiTabs :tabs="filterTabs" :active-tab="activeFilter" variant="pills" fit size="sm" class="mb-3" @update:active-tab="setFilter" />
 
     <div class="row">
       <!-- Notification list -->
@@ -340,11 +336,11 @@ function enableDesktopNotifications() {
                       @keydown.space.prevent="select(item)"
                     >
                       <template #media>
-                        <UiIconMaterial
+                        <UiIconTile
                           v-if="item.type === 'system'"
                           :icon-code="typeMeta.system.icon"
-                          class="icon-wrap icon-wrap-xs"
-                          :class="containerClass(typeMeta.system.color)"
+                          :color="themeColor(typeMeta.system.color)"
+                          size="xs"
                         />
                         <UiAvatar
                           v-else
@@ -361,7 +357,7 @@ function enableDesktopNotifications() {
                           >
                             {{ typeMeta[item.type].label }}
                           </span>
-                          <UiBadge dot variant="primary" :class="{ 'visibility-hidden': !item.unread }" />
+                          <UiBadge dot color="primary" :class="{ 'visibility-hidden': !item.unread }" />
                           <span v-if="item.unread" class="visually-hidden">Unread</span>
                         </div>
                       </template>
@@ -487,10 +483,10 @@ function enableDesktopNotifications() {
               >
                 <template #body>
                   <div class="d-flex align-items-center gap-3 mb-3">
-                    <UiIconMaterial
+                    <UiIconTile
                       :icon-code="selectedProject.icon"
-                      class="icon-wrap icon-wrap-xs"
-                      :class="containerClass(selectedProject.color)"
+                      :color="themeColor(selectedProject.color)"
+                      size="xs"
                     />
                     <div class="flex-grow-1 overflow-hidden">
                       <p class="fw-700 mb-0 text-truncate">
@@ -502,7 +498,7 @@ function enableDesktopNotifications() {
                     </div>
                     <UiBadge
                       :text="statusMeta[selectedProject.status].label"
-                      :variant="`tonal tonal-${statusMeta[selectedProject.status].color}`"
+                      variant="tonal" :color="themeColor(statusMeta[selectedProject.status].color)"
                       size="sm"
                     />
                   </div>

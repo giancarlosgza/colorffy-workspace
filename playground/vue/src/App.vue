@@ -288,7 +288,7 @@ function closeDialog() {
               <UiButtonMenuItem item-text="Profile" icon="&#xe853;" />
               <UiButtonMenuItem
                 item-text="Billing" icon="&#xf041;"
-                :badge="{ text: 'Issue', variant: 'tonal tonal-danger' }"
+                :badge="{ text: 'Issue', variant: 'tonal', color: 'danger' }"
               />
               <UiButtonMenuItem
                 item-text="Settings" icon="&#xe8b8;" shortcut="⌘ + P"
@@ -315,30 +315,30 @@ function closeDialog() {
         <hr>
 
         <UiBadgeGroup class="mt-section">
-          <UiBadge variant="primary" text="Primary" />
-          <UiBadge variant="secondary" text="Secondary" />
-          <UiBadge variant="accent" text="Accent" />
-          <UiBadge variant="success" text="Success" />
-          <UiBadge variant="warning" text="Warning" />
-          <UiBadge variant="danger" text="Danger" />
+          <UiBadge color="primary" text="Primary" />
+          <UiBadge color="secondary" text="Secondary" />
+          <UiBadge color="accent" text="Accent" />
+          <UiBadge color="success" text="Success" />
+          <UiBadge color="warning" text="Warning" />
+          <UiBadge color="danger" text="Danger" />
           <UiBadge variant="outline" text="Outline" icon-code="&#xe061;" icon-class="text-danger-fixed" />
           <UiBadge variant="default" text="Default" />
-          <UiBadge variant="neutral" text="Neutral" />
+          <UiBadge color="neutral" text="Neutral" />
         </UiBadgeGroup>
         <UiBadgeGroup class="mt-section">
-          <UiBadge variant="tonal tonal-primary" text="Tonal Primary" />
-          <UiBadge variant="tonal tonal-secondary" text="Tonal Secondary" />
-          <UiBadge variant="tonal tonal-accent" text="Tonal Accent" />
-          <UiBadge variant="tonal tonal-success" text="Tonal Success" />
-          <UiBadge variant="tonal tonal-warning" text="Tonal Warning" />
-          <UiBadge variant="tonal tonal-danger" text="Tonal Danger" />
+          <UiBadge variant="tonal" color="primary" text="Tonal Primary" />
+          <UiBadge variant="tonal" color="secondary" text="Tonal Secondary" />
+          <UiBadge variant="tonal" color="accent" text="Tonal Accent" />
+          <UiBadge variant="tonal" color="success" text="Tonal Success" />
+          <UiBadge variant="tonal" color="warning" text="Tonal Warning" />
+          <UiBadge variant="tonal" color="danger" text="Tonal Danger" />
         </UiBadgeGroup>
         <hr>
 
         <div class="row mt-section mt-section-lg">
           <div class="col-md-6">
             <UiPaneContent>
-              <UiAccordionGroup is-transparent>
+              <UiAccordionGroup variant="transparent">
                 <UiAccordion title="Accordion Demo" name="demo">
                   <template #content>
                     <p>This is the content for Accordion Item 1.</p>

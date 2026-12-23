@@ -1,3 +1,5 @@
+import type { ThemeColor } from '@colorffy/ui'
+
 // Mock data for the Orbit demo workspace. Every page reads from here so the
 // same people, projects and numbers show up across screens.
 
@@ -871,6 +873,12 @@ export const files: FileItem[] = [
     updated: 'Sep 25'
   }
 ]
+
+export function themeColor(color: Intent): ThemeColor {
+  return color === 'muted'
+    ? 'neutral'
+    : color
+}
 
 export const statusMeta: Record<ProjectStatus, { label: string, color: Intent, icon: string }> = {
   'planning': { label: 'Planning', color: 'info', icon: '&#xe878;' },

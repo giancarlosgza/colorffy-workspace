@@ -43,7 +43,7 @@ onMounted(() => {
     :active-tab="activeTab"
     mode="radio"
     :id-prefix="idPrefix"
-    pill-tabs
+    variant="pills"
     size="sm"
     rounded
     fit

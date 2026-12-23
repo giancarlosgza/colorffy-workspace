@@ -1,8 +1,20 @@
 <script setup lang="ts">
-import type { IAvatarProps, ITabItem, ITimelineItem, ThemeColor } from '@colorffy/ui'
+import type { BadgeVariant, IAvatarProps, ITabItem, ITimelineItem, ThemeColor } from '@colorffy/ui'
 import { NuxtLink } from '#components'
 
 definePageMeta({ pageTitle: 'Home' })
+
+/** Interfaces */
+interface IStat {
+  id: string
+  label: string
+  value: number
+  note: string
+  noteClass?: string
+  icon: string
+  color: Intent
+  tooltip?: string
+}
 
 /** Data */
 const myTasks = ref<Task[]>(tasks.filter(task => task.assigneeId === currentUser.id).map(task => ({ ...task })))
@@ -71,19 +83,19 @@ const taskTabs = computed<ITabItem[]>(() => [
     id: 'upcoming',
     label: 'Upcoming',
     panelId: 'my-tasks-panel',
-    badge: countBadge(upcomingTasks.value.length, 'tonal tonal-primary')
+    badge: countBadge(upcomingTasks.value.length, 'primary')
   },
   {
     id: 'overdue',
     label: 'Overdue',
     panelId: 'my-tasks-panel',
-    badge: countBadge(overdueTasks.value.length, 'danger')
+    badge: countBadge(overdueTasks.value.length, 'danger', 'filled')
   },
   {
     id: 'completed',
     label: 'Completed',
     panelId: 'my-tasks-panel',
-    badge: countBadge(completedTasks.value.length, 'tonal tonal-success')
+    badge: countBadge(completedTasks.value.length, 'success')
   }
 ])
 const emptyTaskMessage = computed(() => {
@@ -93,7 +105,7 @@ const emptyTaskMessage = computed(() => {
     return 'Tasks you check off show up here.'
   return 'No upcoming tasks. Enjoy the focus time.'
 })
-const stats = computed(() => [
+const stats = computed<IStat[]>(() => [
   {
     id: 'active',
     label: 'Active projects',
@@ -123,21 +135,12 @@ const stats = computed(() => [
 ])
 
 /** Methods */
-function themeColor(color: Intent): ThemeColor {
-  return color === 'muted'
-    ? 'neutral'
-    : color
-}
-function tonalVariant(color: Intent): string {
-  return color === 'muted'
-    ? 'tonal tonal-default'
-    : `tonal tonal-${color}`
-}
-function countBadge(count: number, variant: string): ITabItem['badge'] {
+function countBadge(count: number, color: ThemeColor, variant: BadgeVariant = 'tonal'): ITabItem['badge'] {
   return count
     ? {
         text: String(count),
         variant,
+        color,
         pill: true
       }
     : null
@@ -279,7 +282,7 @@ onBeforeUnmount(() => {
                 <p class="caption fw-600 mb-0">
                   Tasks due this week
                 </p>
-                <UiIconMaterial icon-code="&#xe878;" class="icon-wrap icon-wrap-xs bg-primary-container text-on-primary-container" />
+                <UiIconTile icon-code="&#xe878;" size="xs" />
               </div>
               <p class="fs-3xl fw-800 lh-1 mb-2 tabular-numbers">
                 {{ upcomingTasks.length }}
@@ -315,10 +318,10 @@ onBeforeUnmount(() => {
                   </UiButton>
                 </UiTooltip>
               </div>
-              <UiIconMaterial
+              <UiIconTile
                 :icon-code="stat.icon"
-                class="icon-wrap icon-wrap-xs"
-                :class="`bg-${stat.color}-container text-on-${stat.color}-container`"
+                :color="themeColor(stat.color)"
+                size="xs"
               />
             </div>
             <p class="fs-3xl fw-800 lh-1 mb-2 tabular-numbers">
@@ -384,7 +387,7 @@ onBeforeUnmount(() => {
                           </span>
                           <UiBadge
                             :text="priorityMeta[task.priority].label"
-                            :variant="tonalVariant(priorityMeta[task.priority].color)"
+                            variant="tonal" :color="themeColor(priorityMeta[task.priority].color)"
                             size="sm"
                           />
                         </div>
@@ -419,10 +422,10 @@ onBeforeUnmount(() => {
               :class="projectRowClass(index)"
             >
               <div class="d-flex align-items-center gap-3 mb-2">
-                <UiIconMaterial
+                <UiIconTile
                   :icon-code="project.icon"
-                  class="icon-wrap icon-wrap-xs"
-                  :class="`bg-${project.color}-container text-on-${project.color}-container`"
+                  :color="themeColor(project.color)"
+                  size="xs"
                 />
                 <div class="flex-grow-1 overflow-hidden">
                   <p class="mb-0 text-truncate">
@@ -436,7 +439,7 @@ onBeforeUnmount(() => {
                 </div>
                 <UiBadge
                   :text="statusMeta[project.status].label"
-                  :variant="tonalVariant(statusMeta[project.status].color)"
+                  variant="tonal" :color="themeColor(statusMeta[project.status].color)"
                   size="sm"
                 />
               </div>

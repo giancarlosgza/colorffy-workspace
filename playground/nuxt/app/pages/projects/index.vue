@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { IAvatarProps, IChipOption, IDatatableColumn, IDialogDisplay, ISegmentedTab, IStepItem } from '@colorffy/ui'
 import type { DirectoryPerson } from '~/utils/directory'
-import type { Intent, Member, Project, ProjectStatus } from '~/utils/workspace'
+import type { Member, Project, ProjectStatus } from '~/utils/workspace'
 import { NuxtLink } from '#components'
 
 definePageMeta({ pageTitle: 'Projects' })
@@ -171,11 +171,6 @@ function dayValue(date: string): number {
   return ((index < 5
     ? 12
     : 0) + index) * 31 + Number(day)
-}
-function tonal(color: Intent): string {
-  return color === 'muted'
-    ? 'tonal tonal-default'
-    : `tonal tonal-${color}`
 }
 function avatarOf(member: Member): IAvatarProps {
   if (member.avatar)
@@ -368,7 +363,7 @@ onMounted(() => {
         option-label="label"
         option-value="value"
       />
-      <UiTabs v-model:active-tab="view" :tabs="viewTabs" pill-tabs fit size="sm" />
+      <UiTabs v-model:active-tab="view" :tabs="viewTabs" variant="pills" fit size="sm" />
     </div>
 
     <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
@@ -408,14 +403,12 @@ onMounted(() => {
           >
             <template #image>
               <div class="d-inline-flex gap-2" aria-hidden="true">
-                <span
+                <UiIconTile
                   v-for="project in items.slice(0, 3)"
                   :key="project.id"
-                  class="d-inline-flex p-2 rounded-md"
-                  :class="`bg-${project.color}-container text-on-${project.color}-container`"
-                >
-                  <UiIconMaterial :icon-code="project.icon" class="fs-2xl lh-1" />
-                </span>
+                  :icon-code="project.icon"
+                  :color="themeColor(project.color)"
+                />
               </div>
             </template>
             <template #action>
@@ -439,12 +432,10 @@ onMounted(() => {
         >
           <template #body>
             <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
-              <span class="d-inline-flex p-2 rounded-md" :class="`bg-${project.color}-container text-on-${project.color}-container`">
-                <UiIconMaterial :icon-code="project.icon" class="fs-lg lh-1" />
-              </span>
+              <UiIconTile :icon-code="project.icon" :color="themeColor(project.color)" size="sm" />
               <UiBadge
                 :text="statusMeta[project.status].label"
-                :variant="tonal(statusMeta[project.status].color)"
+                variant="tonal" :color="themeColor(statusMeta[project.status].color)"
                 :icon-code="statusMeta[project.status].icon"
                 size="sm"
               />
@@ -499,9 +490,7 @@ onMounted(() => {
 
             <template #cell-name="{ item }">
               <NuxtLink :to="`/projects/${item.id}`" class="d-inline-flex align-items-center gap-2 text-on-body">
-                <span class="d-inline-flex p-1 rounded-sm" :class="`bg-${item.project.color}-container text-on-${item.project.color}-container`">
-                  <UiIconMaterial :icon-code="item.project.icon" class="fs-sm lh-1" />
-                </span>
+                <UiIconTile :icon-code="item.project.icon" :color="themeColor(item.project.color)" size="2xs" />
                 <span class="fw-600 text-nowrap">{{ item.name }}</span>
               </NuxtLink>
             </template>
@@ -516,7 +505,7 @@ onMounted(() => {
             <template #cell-status="{ item }">
               <UiBadge
                 :text="statusMeta[item.project.status as ProjectStatus].label"
-                :variant="tonal(statusMeta[item.project.status as ProjectStatus].color)"
+                variant="tonal" :color="themeColor(statusMeta[item.project.status as ProjectStatus].color)"
                 :icon-code="statusMeta[item.project.status as ProjectStatus].icon"
                 size="sm"
               />
@@ -525,7 +514,8 @@ onMounted(() => {
             <template #cell-priority="{ item }">
               <UiBadge
                 :text="priorityMeta[item.project.priority as Project['priority']].label"
-                :variant="item.project.priority === 'urgent' ? 'danger' : tonal(priorityMeta[item.project.priority as Project['priority']].color)"
+                :variant="item.project.priority === 'urgent' ? 'filled' : 'tonal'"
+                :color="themeColor(priorityMeta[item.project.priority as Project['priority']].color)"
                 size="sm"
               />
             </template>
@@ -807,7 +797,7 @@ onMounted(() => {
                   Labels
                 </p>
                 <UiBadgeGroup>
-                  <UiBadge v-for="tag in draft.labels" :key="tag" :text="tag" variant="tonal tonal-primary" size="sm" />
+                  <UiBadge v-for="tag in draft.labels" :key="tag" :text="tag" variant="tonal" color="primary" size="sm" />
                 </UiBadgeGroup>
               </div>
               <div v-if="draft.stakeholderIds.length">

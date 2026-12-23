@@ -203,9 +203,7 @@ onBeforeUnmount(() => clearTimeout(timer))
         />
 
         <template v-else>
-          <span class="d-inline-flex p-2 rounded-lg bg-primary-container text-on-primary-container mb-3">
-            <UiIconMaterial icon-code="&#xe0da;" class="fs-2xl lh-1" />
-          </span>
+          <UiIconTile icon-code="&#xe0da;" class="mb-3" />
           <h1 class="fs-2xl fw-800 mb-1">
             Check your authenticator
           </h1>

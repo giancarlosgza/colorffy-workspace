@@ -17,7 +17,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 - **Surfaces:** `UiCard variant="pane"`; `custom-class="h-100"` for cards in one row. Card header = `.card-title` + one `subtitle-2 text-muted mb-0` line. `variant="outline"` only for options nested inside a pane.
 - **Layout:** `row` + `col-* mb-3`; `d-grid gap-6` to stack a section's cards; `gap-block-*` on wrapping rows; `d-flex gap-2|3` inside cards. No fixed widths (use the `w-fixed` + `--cffy-w-fixed` hook).
 - **Type:** metrics `fs-3xl fw-800 lh-1 tabular-numbers`; descriptions and hints under a title `subtitle-2 text-muted`; meta (dates, counts) `caption text-muted`; labels `fw-700 mb-1` (`fw-600` in list rows); card-body headings `UiSubheadingContent as="h2" gutter="none"`.
-- **Color:** at most one emphasized surface per screen (`bg-primary` card + `text-on-primary` content). Callouts `bg-<intent>-container text-on-<intent>-container rounded-md p-3`. Icon chips `UiIconMaterial class="icon-wrap icon-wrap-xs bg-<c>-container text-on-<c>-container"`. Status via `UiBadge` intent variants, not colored text.
+- **Color:** at most one emphasized surface per screen (`bg-primary` card + `text-on-primary` content). Callouts `bg-<intent>-container text-on-<intent>-container rounded-md p-3`. An icon on a tinted square is `UiIconTile color="<c>"` (`2xs` table cells, `xs` stat cards, `sm` cards, `lg` page header), never a `span` with `p-2 bg-<c>-container`. Status via `UiBadge variant="tonal" color="<c>"`, not colored text.
 - **Actions:** one filled primary per region; secondary `outline`, tertiary `text`; header actions `size="sm"`; icon-only = `UiButtonTooltip` + `aria-label`; destructive = `UiConfirmModal`; row actions = `UiButtonMenu` at the row end.
 - **Groups:** Two or more buttons side by side (including `UiButtonMenu` / `UiButtonTooltip`) go in `UiButtonGroup`, two or more badges in `UiBadgeGroup`; never loose, never in a `d-flex gap-*` div. `UiHeaderContent` `#actions` does not space its buttons. Align with a class (`justify-content-end`). Exceptions: `UiModal` `#footer`, `UiHeroContent` `#actions` and `UiAlert` `#action` space their own buttons, so put them in directly.
 - **States:** every collection has loading (skeleton sized like the content), empty (`UiEmpty` + the action that fills it) and no-results (`UiEmpty` + reset). Confirm actions with the shared toast. Async results in `aria-live="polite"`.
@@ -84,13 +84,13 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 - `UiSidebarDropdown` menu items go in its default slot; `:interactive="false"` makes it a static label and drops them. The logo or avatar goes in `#leading`, which keeps the menu reachable in the rail.
 - Sidebar = destinations, navbar = actions. One filled primary in the navbar (the "New" `UiButtonMenu`, `placement="bottom-end"`).
 - Notifications: `UiButton popovertarget="x" style="anchor-name: --x"` + `UiPopover id="x" anchor-name="--x"`.
-- Color mode picker: `UiTabs mode="radio"` with `id-prefix` set to a `useId()` value from script, `pill-tabs size="sm" rounded fit icon-only aria-label="Color mode"`, tab ids `system|light|dark`, active = `'system'` until mounted (SSR-safe).
+- Color mode picker: `UiTabs mode="radio"` with `id-prefix` set to a `useId()` value from script, `variant="pills" size="sm" rounded fit icon-only aria-label="Color mode"`, tab ids `system|light|dark`, active = `'system'` until mounted (SSR-safe).
 - One `UiAlertToast` in the layout, registered into a `useNotify()` composable on mount; pages call `notify(title, message, variant)`.
 - Sidebar cards (trial, promo) use `border-radius: var(--cffy-shape-container)` and `--cffy-space-*` padding, plus `drawer-rail-hidden`.
 
 ## Dashboard
 **Use for:** a home screen after sign-in: what needs attention today, a few KPIs, the user's tasks, project progress and recent activity.
-**Regions:** greeting → UiHeaderContent + UiButtonGroup, KPIs → UiCard ×4 (one `bg-primary`) + UiIconMaterial chip + UiTooltip, my tasks → UiCard + UiSubheadingContent + UiTabs + UiListGroup/UiListItem + UiInputCheck, projects → UiBadge + UiProgressBar + UiAvatarGroup, activity → UiTimeline / UiBaseSkeleton, quick create → UiButtonFabGroup
+**Regions:** greeting → UiHeaderContent + UiButtonGroup, KPIs → UiCard ×4 (one `bg-primary`) + UiIconTile + UiTooltip, my tasks → UiCard + UiSubheadingContent + UiTabs + UiListGroup/UiListItem + UiInputCheck, projects → UiBadge + UiProgressBar + UiAvatarGroup, activity → UiTimeline / UiBaseSkeleton, quick create → UiButtonFabGroup
 
 ```vue
 <UiHeaderContent headline="Saturday, October 3" title="Good morning, Ana" :subtitle="summary" size="md" hide-actions-when-narrow>
@@ -108,7 +108,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
   <div v-for="stat in stats" :key="stat.id" class="col-6 col-xl-3 mb-3"><UiCard variant="pane" custom-class="h-100"><template #body>
     <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
       <p class="caption fw-600 text-muted mb-0">{{ stat.label }}</p>
-      <UiIconMaterial :icon-code="stat.icon" class="icon-wrap icon-wrap-xs" :class="`bg-${stat.color}-container text-on-${stat.color}-container`" />
+      <UiIconTile :icon-code="stat.icon" :color="stat.color" size="xs" />
     </div>
     <p class="fs-3xl fw-800 lh-1 mb-2 tabular-numbers">{{ stat.value }}</p>
     <p class="caption text-muted text-truncate mb-0">{{ stat.note }}</p>
@@ -121,7 +121,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
     <div id="my-tasks-panel" role="tabpanel" :aria-labelledby="`tab-${taskTab}`" class="mt-2">
       <UiListGroup variant="flush"><UiListItem v-for="task in visibleTasks" :key="task.id" :title="task.title" :text="task.project" has-actions>
         <template #media><div><UiInputCheck :id="`task-${task.id}`" :label="task.title" :model-value="task.done" hide-label @update:model-value="toggleTask(task, $event)" /></div></template>
-        <template #list-action><UiBadge :text="task.priority" variant="tonal tonal-warning" size="sm" /></template>
+        <template #list-action><UiBadge :text="task.priority" variant="tonal" color="warning" size="sm" /></template>
       </UiListItem></UiListGroup>
     </div>
   </template>
@@ -137,7 +137,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 ```
 
 **Rules:**
-- One emphasized KPI only (`bg-primary` via `custom-class`, `text-on-primary` on an inner wrapper, note `opacity-80`); other KPIs show intent only in the `icon-wrap` chip. Values: `fs-3xl fw-800 lh-1 tabular-numbers`.
+- One emphasized KPI only (`bg-primary` via `custom-class`, `text-on-primary` on an inner wrapper, note `opacity-80`); other KPIs show intent only in the `UiIconTile`. Values: `fs-3xl fw-800 lh-1 tabular-numbers`.
 - Tabs that filter one list share a single `panelId`; the panel is `role="tabpanel"` with `aria-labelledby="tab-<activeId>"`. Count badges are `pill`, and `null` when the count is 0.
 - Task checkbox goes in `UiListItem #media` with `label` = task title and `hide-label`; confirm toggles with the shared toast.
 - Card headers: `UiSubheadingContent as="h2" gutter="none"` with at most one `text` "All …" link in `#actions`. Layout: `col-lg-7` + `col-lg-5`, both `custom-class="h-100"`; activity full width below.
@@ -147,7 +147,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 
 ## Collection index
 **Use for:** the top-level list of one record type (projects, customers, documents): search, filter, sort, grid or table view, create, rename, archive.
-**Regions:** header → UiHeaderContent + UiButtonGroup, toolbar → UiInputSearch + UiInputSelect (sort) + UiTabs `pill-tabs fit size="sm"` (grid/list), filters → UiChipGroup (single) + UiChip toggle, loading → UiGridSkeleton / UiDatatable `is-loading`, no results → UiCard pane + UiEmpty, grid → link UiCard + UiBadge + UiProgressBar + UiAvatarGroup, list → UiDatatable + UiButtonMenu (UiButtonMenuSubmenu), create → UiModal + UiStepper, rename → UiModal sm, archive → UiConfirmModal, preview → UiModal `mode="side-sheet"` + UiListGroup.
+**Regions:** header → UiHeaderContent + UiButtonGroup, toolbar → UiInputSearch + UiInputSelect (sort) + UiTabs `variant="pills" fit size="sm"` (grid/list), filters → UiChipGroup (single) + UiChip toggle, loading → UiGridSkeleton / UiDatatable `is-loading`, no results → UiCard pane + UiEmpty, grid → link UiCard + UiBadge + UiProgressBar + UiAvatarGroup, list → UiDatatable + UiButtonMenu (UiButtonMenuSubmenu), create → UiModal + UiStepper, rename → UiModal sm, archive → UiConfirmModal, preview → UiModal `mode="side-sheet"` + UiListGroup.
 
 ```vue
 <template>
@@ -157,7 +157,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
     </UiHeaderContent>
     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
       <UiInputSearch id="search" v-model="search" label="Search projects" hide-label class="flex-grow-1 mb-0" />
-      <UiTabs v-model:active-tab="view" :tabs="viewTabs" pill-tabs fit size="sm" />
+      <UiTabs v-model:active-tab="view" :tabs="viewTabs" variant="pills" fit size="sm" />
     </div>
     <UiChipGroup :options="statusOptions" :model-value="status" aria-label="Filter by status" custom-class="mb-4" @update:model-value="status = typeof $event === 'string' ? $event : 'all'" />
     <div id="results" role="tabpanel" :aria-labelledby="`tab-${view}`">
@@ -208,7 +208,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 
 ## Detail page
 **Use for:** one record reached by id (`pages/<collection>/[id].vue`) with a summary, related items, files and history in tabs.
-**Regions:** breadcrumb → UiBreadcrumb (above the header, or in `UiNavbarTitle` `#title` to keep it visible), header → icon tile + UiHeaderContent `size="md"` + UiButtonGroup (UiButtonTooltip, UiButtonMenu), properties → UiBadge + caption + UiTooltip/UiAvatarGroup, tabs → UiTabs + `section[role=tabpanel]` with `v-show`, overview → UiCard pane + UiProgressBar + `bg-*-container` callout + UiTimeline + UiAccordionGroup, tasks → UiListGroup per status + UiInputCheck + UiEmpty, files → UiInputFile + UiListGroup, activity → UiTimeline, unknown id → UiEmpty.
+**Regions:** breadcrumb → UiBreadcrumb (above the header, or in `UiNavbarTitle` `#title` to keep it visible), header → UiIconTile `size="lg"` + UiHeaderContent `size="md"` + UiButtonGroup (UiButtonTooltip, UiButtonMenu), properties → UiBadge + caption + UiTooltip/UiAvatarGroup, tabs → UiTabs + `section[role=tabpanel]` with `v-show`, overview → UiCard pane + UiProgressBar + `bg-*-container` callout + UiTimeline + UiAccordionGroup, tasks → UiListGroup per status + UiInputCheck + UiEmpty, files → UiInputFile + UiListGroup, activity → UiTimeline, unknown id → UiEmpty.
 
 ```vue
 <template>
@@ -216,9 +216,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
     <template v-if="project">
       <UiBreadcrumb :as="NuxtLink" :items="[{ label: 'Projects', to: '/projects', icon: '&#xe2c7;' }, { label: project.name }]" separator-icon="&#xe5cc;" :structured-data="false" class="mb-3" />
       <div class="d-flex align-items-start gap-3">
-        <span class="d-inline-flex p-3 rounded-lg flex-shrink-0 bg-primary-container text-on-primary-container">
-          <UiIconMaterial :icon-code="project.icon" class="fs-2xl lh-1" />
-        </span>
+        <UiIconTile :icon-code="project.icon" size="lg" />
         <UiHeaderContent :headline="project.key" :title="project.name" :subtitle="project.description" size="md" class="flex-grow-1">
           <template #actions>
             <UiButtonMenu id="project-status" text="Status" variant="tonal" :color="status.color" size="sm" placement="bottom-end">
@@ -230,7 +228,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
         </UiHeaderContent>
       </div>
       <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
-        <UiBadge :text="status.label" :variant="`tonal tonal-${status.color}`" :icon-code="status.icon" />
+        <UiBadge :text="status.label" variant="tonal" :color="status.color" :icon-code="status.icon" />
         <span class="caption text-muted">{{ project.start }} → {{ project.due }}</span>
         <UiTooltip :text="teamNames"><UiAvatarGroup :avatars="team" :max="4" size="sm" /></UiTooltip>
       </div>
@@ -323,7 +321,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 - Setting row: `row` with label column (`fw-700 mb-1` title + `subtitle-2 text-muted mb-3 mb-md-0` hint) and control column; `col-md-4`/`col-md-8` for forms, `col-md-5`/`col-md-7` + `align-items-center` for a single short control. `UiDivider custom-class="my-4"` between rows.
 - Every input keeps a `label`; use `hide-label` when the row title shows it. Matrix switches get a label naming channel and event.
 - One filled primary save per card, right-aligned in `#footer`, with `:loading` and `:disabled` while invalid. Cards that apply instantly (theme, density) have no footer.
-- Status via `UiBadge` `tonal tonal-success|warning` in the card header; 2FA uses `UiInputOtp :length="6" @complete` plus a verify button, and a `role="status"` `bg-success-container` callout when on.
+- Status via `UiBadge variant="tonal"` with `color="success|warning"` in the card header; 2FA uses `UiInputOtp :length="6" @complete` plus a verify button, and a `role="status"` `bg-success-container` callout when on.
 - Danger zone is the last card: `card-title text-danger`, `UiAlert type="tonal" variant="danger"` with `#actions`, which only opens `UiConfirmModal`.
 - Density: `UiButtonToggleGroup v-model` that sets `data-density` on `<html>` (remove it for `comfortable`).
 
@@ -366,7 +364,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
               <UiCard selectable variant="outline" :custom-class="{ 'h-100': true, 'selected': plan.id === selectedPlanId }" @click="selectedPlanId = plan.id">
                 <template #body>
                   <UiInputRadio :id="`plan-${plan.id}`" v-model="selectedPlanId" :options="[{ label: plan.name, value: plan.id }]" option-label="label" option-value="value" :label="`${plan.name} plan`" hide-label />
-                  <UiBadge v-if="plan.popular" text="Most popular" variant="tonal tonal-accent" size="sm" />
+                  <UiBadge v-if="plan.popular" text="Most popular" variant="tonal" color="accent" size="sm" />
                 </template>
               </UiCard>
             </div>
