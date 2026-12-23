@@ -290,7 +290,7 @@ onMounted(() => {
                 </p>
               </div>
 
-              <div class="d-flex flex-wrap gap-2">
+              <UiButtonGroup>
                 <UiButton href="#plans" text="Change plan" variant="filled" color="white" size="sm" />
                 <UiButton
                   :text="isCanceled ? 'Canceled' : 'Cancel plan'"
@@ -299,7 +299,7 @@ onMounted(() => {
                   :disabled="isCanceled || currentPlanId === 'free'"
                   @click="cancelModal?.showDialog()"
                 />
-              </div>
+              </UiButtonGroup>
             </div>
           </template>
         </UiCard>

@@ -885,17 +885,17 @@ onBeforeUnmount(() => {
                   <p class="text-primary-emphasis fw-700 mb-0">
                     {{ leadProject.name }} is {{ leadProject.progress }}% done, with {{ leadProject.tasksTotal - leadProject.tasksDone }} tasks left before {{ leadProject.dueDate }}.
                   </p>
-                  <div class="d-flex flex-wrap align-items-center gap-2">
+                  <UiBadgeGroup class="align-items-center">
                     <UiBadge :text="workspace.plan" variant="primary" />
                     <UiBadge text="In review" variant="tonal tonal-primary" icon-code="&#xe8f4;" />
                     <UiBadge text="Design system" variant="outline" />
                     <UiBadge text="3" variant="primary" size="sm" pill />
-                  </div>
-                  <div class="d-flex flex-wrap gap-2">
+                  </UiBadgeGroup>
+                  <UiButtonGroup>
                     <UiButton text="Publish" variant="filled" color="primary" size="sm" />
                     <UiButton text="Share" variant="tonal" color="primary" size="sm" />
                     <UiButton text="Cancel" variant="text" size="sm" />
-                  </div>
+                  </UiButtonGroup>
                 </div>
               </div>
             </div>
@@ -938,10 +938,10 @@ onBeforeUnmount(() => {
                       <UiChipGroup v-model="previewRole" :options="previewRoles" aria-label="Role" />
                       <UiInputCheck id="shape-preview-welcome" v-model="previewWelcome" label="Send a welcome email" />
                     </div>
-                    <div class="d-flex flex-wrap justify-content-end gap-2">
+                    <UiButtonGroup class="justify-content-end">
                       <UiButton text="Cancel" variant="text" size="sm" />
                       <UiButton text="Send invite" variant="filled" color="primary" size="sm" />
-                    </div>
+                    </UiButtonGroup>
                   </template>
                 </UiCard>
               </div>

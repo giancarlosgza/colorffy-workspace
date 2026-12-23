@@ -558,7 +558,7 @@ watch(() => [...inviteForm.emails], () => {
           </template>
 
           <template #cell-actions="{ item }">
-            <div v-if="item.status === 'pending'" class="d-flex justify-content-end gap-2">
+            <UiButtonGroup v-if="item.status === 'pending'" class="justify-content-end flex-nowrap">
               <UiButton
                 text="Resend"
                 variant="outline"
@@ -567,8 +567,8 @@ watch(() => [...inviteForm.emails], () => {
                 @click="resendInvite(item.id)"
               />
               <UiButton text="Revoke" variant="tonal" color="danger" size="sm" @click="revokeInvite(item.id)" />
-            </div>
-            <div v-else class="d-flex justify-content-end gap-1">
+            </UiButtonGroup>
+            <UiButtonGroup v-else class="justify-content-end flex-nowrap">
               <UiButtonTooltip
                 variant="text"
                 custom-class="text-neutral"
@@ -594,7 +594,7 @@ watch(() => [...inviteForm.emails], () => {
                   <UiIconMaterial icon-code="&#xef66;" />
                 </template>
               </UiButtonTooltip>
-            </div>
+            </UiButtonGroup>
           </template>
         </UiDatatable>
       </template>
