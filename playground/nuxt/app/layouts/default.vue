@@ -110,6 +110,7 @@ onMounted(() => {
           <UiButtonMenuText item-text="Switch workspace" />
           <UiButtonMenuItem item-text="Orbit · Product team" icon="&#xe5ca;" icon-class="bg-primary-container text-on-primary-container rounded-sm p-1" />
           <UiButtonMenuItem item-text="Personal" icon="&#xe7fd;" icon-class="bg-accent-container text-on-accent-container rounded-sm p-1" />
+          <UiButtonMenuItem :item-text="enterprise.name" icon="&#xe558;" icon-class="bg-secondary-container text-on-secondary-container rounded-sm p-1" @click="navigateTo('/enterprise')" />
           <UiButtonMenuDivider />
           <UiButtonMenuItem item-text="Create workspace" icon="&#xe145;" />
         </UiSidebarDropdown>
