@@ -52,11 +52,6 @@
         border-radius: var(--_btn-inner-radius);
       }
 
-      // Prevent circular icon buttons when grouped; they should match standard button shape
-      .btn-icon {
-        --_btn-radius: #{f.shape(control, v.$button-border-radius)};
-      }
-
       // Handle v-popper wrapped buttons
       > :is(div:has(.v-popper), .v-popper):first-child .btn {
         border-top-left-radius: var(--_btn-connected-radius);

@@ -428,7 +428,6 @@
       &.btn-icon {
         --_btn-columns: 1fr;
         --_btn-gap: 0;
-        --_btn-radius: min(50%, calc(#{f.shape(control, v.$button-border-radius)} * 1000));
         --_btn-padding-inline: 0;
         --_btn-padding-block: 0;
 

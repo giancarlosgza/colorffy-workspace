@@ -366,7 +366,7 @@ Primary button component with extensive customization.
 - `text` (string | null) - Button label
 - `id` (string | null) - Rendered unchanged on the element
 - `title` (string | null) - Native `title` attribute
-- `icon` (boolean, default: false) - Icon-only button (no label required); a circle, or a square when `--cffy-shape-control` is `0`
+- `icon` (boolean, default: false) - Icon-only button (no label required), as wide as it is tall; follows `--cffy-btn-radius` / `--cffy-shape-control` like the other buttons, `rounded` makes it a circle
 - `iconVariant` ('shape-sm' | 'shape-md' | 'compact-sm' | 'compact') - Icon-button shape; used with `icon`
 - `iconTrailing` (boolean, default: false) - Places the `icon` slot after the label
 - `loading` (boolean, default: false) - Shows a spinner, sets `aria-busy` and blocks clicks
@@ -578,7 +578,6 @@ Groups multiple buttons (including UiButtonMenu / UiButtonTooltip) into one layo
 - `customClass` (string | null) - Custom CSS classes
 
 **SCSS Styling Behavior:**
-- Under `.btn-group-connected`, `.btn-icon` buttons fall back to the control shape, `--cffy-shape-control` (instead of a circle), to align with their neighbors.
 - Under `.btn-group-connected.btn-group-joined` (horizontal and vertical), the gap is `0` and every button gets `--_btn-radius: 0`; the group's outer corners keep the connected radius.
 - A group whose buttons are all `.btn-text` uses a `--cffy-space-4` gap (text buttons have no visible edge); any other variant in the group keeps the `--cffy-btn-group-gap` default.
 

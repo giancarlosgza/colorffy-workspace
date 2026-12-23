@@ -129,3 +129,20 @@ it.each([
   const style = getComputedStyle(get(await mount(UiChip, { text: 'Editor', ...props }), '.btn-chip'))
   expect([style.paddingInlineStart, style.paddingInlineEnd]).toEqual([`${start}px`, `${end}px`])
 })
+
+it.each([
+  ['--cffy-shape-control', '0px', '0px'],
+  ['--cffy-shape-control', '12px', '12px'],
+  ['--cffy-btn-radius', '4px', '4px']
+])('gives an icon button the radius of the other buttons: %s %s', async (token, value, radius) => {
+  root.style.setProperty(token, value)
+  const page = await mount({
+    render: () => [
+      h(UiButton, { text: 'Save' }),
+      h(UiButton, { icon: true }, { icon })
+    ]
+  })
+  expect([
+    ...page.querySelectorAll('button')
+  ].map(button => getComputedStyle(button).borderRadius)).toEqual([radius, radius])
+})
