@@ -15,7 +15,7 @@ seo:
   target: _blank
   trailing-icon: i-lucide-arrow-right
   ---
-  v3.1.0 — UI recipes, radio tabs & theme presets
+  v3.4.0 — Icon tiles, sidebar toggle & smoother motion
   :::
 
 #title
