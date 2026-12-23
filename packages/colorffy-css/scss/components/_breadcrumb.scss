@@ -46,7 +46,7 @@
     .breadcrumb-link {
       display: inline-flex;
       align-items: center;
-      gap: var(--cffy-space-4);
+      gap: var(--cffy-space-6);
       color: var(--_breadcrumb-color);
       text-decoration: none;
       border-radius: min(var(--cffy-radius-sm), var(--cffy-shape-control));
@@ -62,7 +62,7 @@
       display: inline-flex;
       flex: 1 1 auto;
       align-items: center;
-      gap: var(--cffy-space-4);
+      gap: var(--cffy-space-6);
       min-width: 0;
       color: var(--_breadcrumb-current-color);
       font-weight: var(--cffy-breadcrumb-current-font-weight, var(--cffy-fw-600));
