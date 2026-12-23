@@ -1898,7 +1898,7 @@ Data table with type-aware sorting, a column manager, row selection, a sticky he
   ]"
   :items="users"
   default-sort-key="name"
-  table-class="table-striped"
+  striped
   column-manager
 >
   <!-- Custom cell: slot name is `cell-<key>`, scoped value is `item` -->
@@ -1920,9 +1920,11 @@ Data table with type-aware sorting, a column manager, row selection, a sticky he
 - `sortable` (boolean) - Per-column sort opt-out; defaults to the table-level `sortable`
 - `hidden` (boolean) - Starts hidden; toggleable via the column toggle / column manager
 - `hideable` (boolean) - `false` keeps the column on screen and out of the column manager and show-all toggle; defaults to `false` for an empty `label`, `true` otherwise
+- `lines` (number) - Cuts long text (descriptions, comments) after that many lines and keeps the column readable; hovering a cut text shows it all in a native `title`, but touch and keyboard can't, so also show the full text in the `expanded` slot or on the record. Never slice the string
+- `pinned` ('start' | 'end') - Keeps the column in view while the table scrolls sideways; one per side, the first or the last
 - `fit` (boolean) - Column only as wide as its content, no wrapping (icon buttons, checkboxes)
 - `align` ('start' | 'center' | 'end') - Text alignment for the header and cells
-- `thClass` / `tdClass` (string) - Custom classes for the header / body cells
+- `thClass` / `tdClass` (string) - Custom classes for the header / body cells; header titles stay on one line unless `thClass` has `text-wrap`
 
 **Props:**
 - `columns` (`IDatatableColumn[]`, required) - Column definitions
@@ -1931,7 +1933,10 @@ Data table with type-aware sorting, a column manager, row selection, a sticky he
 - `defaultSortKey` (string, default: '') / `defaultSortOrder` ('asc' | 'desc', default: 'asc') - Initial sort
 - `sortKey` (string) / `sortOrder` ('asc' | 'desc') - Current sort, bound via `v-model:sort-key` and `v-model:sort-order`; the refs replace the defaults above
 - `manualSort` (boolean, default: false) - Rows keep the order of `items` and the headers only report the sort, for a server that sorts
-- `tableClass` ('table-bordered' | 'table-striped' | 'table-borderless' | string, default: '') - Classes on the `<table>`
+- `variant` ('bordered' | 'borderless' | 'transparent' | null, default: null) - Look of the lines and the header; `transparent` drops the header background so the table blends into its card
+- `size` ('sm' | 'md' | 'lg', default: 'md') - Cell padding
+- `striped` (boolean, default: false) - Colors every other row, with any variant
+- `tableClass` (string, default: '') - Extra classes on the `<table>`. A plain `<table class="table">` takes `table-bordered`, `table-borderless`, `table-transparent`, `table-striped`, `table-sm` and `table-lg`
 - `columnManager` (boolean, default: false) - Icon-only show/hide column menu; `columnManagerTooltip` (string, default: 'Manage columns') is its tooltip and accessible name
 - `columnsToggleTooltip` (string | `{ showAll, hideDefault }`) - Tooltip of the "show all / restore hidden" button, which appears automatically when any column is `hidden`
 - `toolbarButton` (`{ variant?, color?, size?, customClass?, rounded? }`) - Restyles both built-in toolbar buttons (default: outline, `sm`); for an icon-row toolbar use `{ variant: 'text', customClass: 'text-neutral' }` with text buttons in the slots, and the group tightens its gap
@@ -1943,13 +1948,17 @@ Data table with type-aware sorting, a column manager, row selection, a sticky he
 - `page` (number, default: 1) - Current page with `pagination`, bound via `v-model:page`
 - `stickyHeader` (boolean, default: false) - Sticks the header while the body scrolls; wraps the table in `.table-responsive-sticky`
 - `stickyHeight` (string | number | null, default: null) - Max height of the sticky scroll area (numbers are px); sets `--cffy-table-sticky-max-height`, which otherwise is `32rem`
-- `isLoading` (boolean, default: false) + `skeletonRows` (number, default: 10) - Built-in loading skeleton (one cell per visible column)
+- `expanded` (`(string | number)[]`, default: `[]`) - Rows with their details open, bound via `v-model:expanded`; the details come from the `expanded` slot
+- `isLoading` (boolean, default: false) + `skeletonRows` (number | null, default: null = the rows on screen, else the page size up to 10) - Built-in loading skeleton (one cell per visible column)
 - `caption` (string) - Visually hidden `<caption>` for screen readers, with the text shown below the scroll area (`.table-caption`, muted) so phones don't cut it off
-- Layout: wide tables scroll sideways inside `.table-responsive` with the scrollbar hidden; a select in a cell keeps at least its longest option's width
-- `emptyStateTitle` (default: 'No data available') / `emptyStateSubtitle` / `emptyStateUseCustomIcon` (boolean) / `emptyStateIconCode` (string, default: '&#xeb83;') - Built-in `UiEmpty` state
+- Layout: wide tables scroll sideways inside `.table-responsive`, with the scrollbar hidden and a fade at the edge with more columns (`--cffy-table-scroll-fade-size`); a select in a cell keeps at least its longest option's width
+- `emptyStateTitle` (default: 'No data available') / `emptyStateSubtitle` / `emptyStateIconCode` (string | null, default: null = the animated icon) - Built-in `UiEmpty` state
 
 **Slots:**
 - `cell-<key>` (`{ item }`) - Custom cell
+- `footer-<key>` (`{ items }`) - Footer cell under a column, for totals; gets every row, not only the page
+- `expanded` (`{ item }`) - Row details; adds a button to each row
+- `empty` - Replaces the empty state, e.g. a `UiEmpty` with an `#action`
 - `controls` - Left side of the toolbar (search, filters, bulk actions)
 - `actions-start` / `actions-end` - Your buttons before / after the built-in ones, in the same button group
 - `column-toggle` / `column-manager` - Replace a built-in button; scoped with `{ columns, allVisible, isVisible(key), isLocked(key), toggle(key), toggleAll() }`, where `columns` lists the hideable columns
@@ -1969,7 +1978,7 @@ const selected = ref<(string | number)[]>([])
 </template>
 ```
 
-**Emits:** `row-click` (`item`, `MouseEvent`), `update:selected` (row identities array), `update:page` (page number), `update:sortKey`, `update:sortOrder`
+**Emits:** `row-click` (`item`, `MouseEvent`), `update:selected` and `update:expanded` (row identities arrays), `update:page` (page number), `update:sortKey`, `update:sortOrder`
 
 `@row-click` opens a record from anywhere on its row: `@row-click="item => navigateTo(`/projects/${item.id}`)"`. It ignores links, buttons, fields, the checkbox cell and text selections; `@click.stop` excludes anything else. Rows aren't keyboard-focusable, so always keep a real link or button in one cell that does the same thing.
 
@@ -2060,14 +2069,13 @@ All three also take `role` (default: 'status'), `ariaLabel` and `ariaLive` ('off
   </template>
 </UiEmpty>
 
-<UiEmpty title="Inbox zero" use-custom-icon icon-code="&#xe156;" />
+<UiEmpty title="Inbox zero" icon-code="&#xe156;" />
 ```
 
 **Props:**
 - `title` (string | null, optional) - Headline
 - `subtitle` (string | null, optional) - Supporting text
-- `useCustomIcon` (boolean, default: false) - Render `iconCode` as a static icon instead of the default animated icon
-- `iconCode` (string, default: '&#xeb83;') - Material icon code used when `useCustomIcon` is true
+- `iconCode` (string | null, default: null) - Material icon code, shown instead of the default animated icon
 - `role` (string, default: 'status') / `ariaLabel` (string, default: 'Empty state') / `ariaLive` ('off' | 'polite' | 'assertive', default: 'polite') - Live-region semantics
 - `customClass` (string | string[] | null, optional) - Extra classes
 - `emptyStyles` (StyleValue, optional) - Inline styles on the root
@@ -2094,7 +2102,7 @@ All three also take `role` (default: 'status'), `ariaLabel` and `ariaLive` ('off
 
 **`UiBaseSkeleton` props:** `width` / `height` (string | number; numbers are px), `size` ('sm' | 'md' | 'lg', default: 'md'), `variant` ('default' | 'thumbnail' | 'ai-generation' | 'shimmer', default: 'default'), `rounded` (boolean — pill shape), `customClass`, `skeletonStyles`
 **`UiGridSkeleton` props:** `skeletonGridItems` (number, default: 12), `gridLayoutClasses` (string | string[] — the grid wrapper classes), `cardVariant` (string, default: 'pane'), `showFooter` (boolean, default: true)
-**`UiTableSkeleton` props:** `skeletonRows` (number, default: 12), `skeletonCols` (number, default: 5), `isExpanded` (boolean, default: false) with `skeletonColExpanded` (number, default: 7, the column count while expanded), `customClass`, `skeletonStyles`
+**`UiTableSkeleton` props:** `skeletonRows` (number, default: 12), `skeletonCols` (number, default: 5), `iconCols` (number[], default: [], columns from 1 that show only the spinning icon; `UiDatatable` sets it for `fit` and checkbox columns), `customClass`, `skeletonStyles`
 
 All three also take `role` (default: 'status'), `ariaLabel` and `ariaLive` (default: 'polite'). `UiDatatable` renders `UiTableSkeleton` itself through `is-loading`.
 
