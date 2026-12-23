@@ -348,7 +348,7 @@ onMounted(() => {
     </UiHeaderContent>
 
     <!-- Toolbar -->
-    <div class="d-flex flex-wrap align-items-start gap-2">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
       <UiInputSearch
         id="project-search"
         v-model="search"
@@ -363,11 +363,12 @@ onMounted(() => {
         label="Sort projects"
         hide-label
         placeholder="Sort by"
+        class="mb-0"
         :options="sortOptions"
         option-label="label"
         option-value="value"
       />
-      <UiSegmentedControls v-model:active-tab="view" :tabs="viewTabs" />
+      <UiTabs v-model:active-tab="view" :tabs="viewTabs" pill-tabs fit size="sm" />
     </div>
 
     <div class="d-flex flex-wrap align-items-center gap-2 mb-4">

@@ -147,7 +147,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 
 ## Collection index
 **Use for:** the top-level list of one record type (projects, customers, documents): search, filter, sort, grid or table view, create, rename, archive.
-**Regions:** header → UiHeaderContent + UiButtonGroup, toolbar → UiInputSearch + UiInputSelect (sort) + UiSegmentedControls (grid/list), filters → UiChipGroup (single) + UiChip toggle, loading → UiGridSkeleton / UiDatatable `is-loading`, no results → UiCard pane + UiEmpty, grid → link UiCard + UiBadge + UiProgressBar + UiAvatarGroup, list → UiDatatable + UiButtonMenu (UiButtonMenuSubmenu), create → UiModal + UiStepper, rename → UiModal sm, archive → UiConfirmModal, preview → UiModal `mode="side-sheet"` + UiListGroup.
+**Regions:** header → UiHeaderContent + UiButtonGroup, toolbar → UiInputSearch + UiInputSelect (sort) + UiTabs `pill-tabs fit size="sm"` (grid/list), filters → UiChipGroup (single) + UiChip toggle, loading → UiGridSkeleton / UiDatatable `is-loading`, no results → UiCard pane + UiEmpty, grid → link UiCard + UiBadge + UiProgressBar + UiAvatarGroup, list → UiDatatable + UiButtonMenu (UiButtonMenuSubmenu), create → UiModal + UiStepper, rename → UiModal sm, archive → UiConfirmModal, preview → UiModal `mode="side-sheet"` + UiListGroup.
 
 ```vue
 <template>
@@ -155,9 +155,9 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
     <UiHeaderContent title="Projects" :subtitle="`${items.length} projects`">
       <template #actions><UiButton text="New project" variant="filled" color="primary" size="sm" @click="openWizard" /></template>
     </UiHeaderContent>
-    <div class="d-flex flex-wrap align-items-start gap-2 mb-3">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
       <UiInputSearch id="search" v-model="search" label="Search projects" hide-label class="flex-grow-1 mb-0" />
-      <UiSegmentedControls v-model:active-tab="view" :tabs="viewTabs" />
+      <UiTabs v-model:active-tab="view" :tabs="viewTabs" pill-tabs fit size="sm" />
     </div>
     <UiChipGroup :options="statusOptions" :model-value="status" aria-label="Filter by status" custom-class="mb-4" @update:model-value="status = typeof $event === 'string' ? $event : 'all'" />
     <div id="results" role="tabpanel" :aria-labelledby="`tab-${view}`">

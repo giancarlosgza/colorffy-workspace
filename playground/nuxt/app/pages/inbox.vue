@@ -297,7 +297,7 @@ function enableDesktopNotifications() {
       </UiAlert>
     </Transition>
 
-    <UiSegmentedControls :tabs="filterTabs" :active-tab="activeFilter" @update:active-tab="setFilter" />
+    <UiTabs :tabs="filterTabs" :active-tab="activeFilter" pill-tabs fit size="sm" class="mb-3" @update:active-tab="setFilter" />
 
     <div class="row">
       <!-- Notification list -->
