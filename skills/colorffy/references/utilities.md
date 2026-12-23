@@ -194,6 +194,7 @@ Use `display-1` through `display-4` for prominent marketing and editorial headin
 <p class="text-break">Break long words</p>
 <p class="text-keep-all">Keep words together</p>
 <p class="text-truncate">Truncate with ellipsis...</p>
+<p class="line-clamp-2">Cut after two lines (also line-clamp-3)</p>
 ```
 
 ### Line Height

@@ -130,6 +130,12 @@
     white-space: nowrap;
   }
 
+  @each $lines in (2, 3) {
+    .line-clamp-#{$lines} {
+      @include m.line-clamp($lines);
+    }
+  }
+
   // ==========================================================================
   // TEXT TRANSFORMATION UTILITIES
   // ==========================================================================

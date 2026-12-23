@@ -60,6 +60,14 @@
   }
 }
 
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  line-clamp: $lines;
+}
+
 @mixin text-wrap-pretty() {
   text-wrap: balance;
 
