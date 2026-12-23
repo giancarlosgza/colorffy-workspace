@@ -377,13 +377,10 @@
     }
 
     @media (width >= 992px) {
-      // A long title is cut before anything wraps to a second line
-      > :where(.container, .container-fluid):has(> .nav-title) {
-        flex-wrap: nowrap;
-      }
-
+      // Starts at zero width, so a long title is cut before it wraps the row
       .nav-title {
-        flex-shrink: 999;
+        flex: 999 1 0;
+        max-inline-size: max-content;
       }
 
       .navbar-collapse {
@@ -406,6 +403,7 @@
         .nav-title,
         .nav-end {
           flex: 1 1 0;
+          max-inline-size: none;
         }
 
         .nav-end {

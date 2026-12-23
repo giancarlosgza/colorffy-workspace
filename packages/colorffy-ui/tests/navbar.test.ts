@@ -277,3 +277,36 @@ it('hides a centered group below 992px', async () => {
   })
   expect(get(root, '.nav-center').checkVisibility()).toBe(false)
 })
+
+it.each([
+  { title: '', centered: false },
+  {
+    title: 'A very long page title that needs cutting '.repeat(4),
+    centered: false
+  },
+  { title: '', centered: true }
+])('gives a full-width panel its own line: %o', async ({ title, centered }) => {
+  await page.viewport(1024, 700)
+  const root = await mount(UiNavbar, {}, {
+    default: () => [
+      h(UiNavbarTitle, { title }, {
+        brand: () => h(UiNavbarBrand, { text: 'Acme', href: '/' })
+      }),
+      h(UiNavbarCollapse, null, () => [
+        centered && h(UiNavbarNav, { position: 'center' }, () => h('li', 'Search')),
+        h(UiNavbarNav, { position: 'end' }, () => ['Docs', 'Pricing', 'Support'].map(text => h(UiNavbarLink, { text, href: '#' })))
+      ]),
+      h('div', { class: 'panel', style: 'flex: 0 1 100%; block-size: 40px' })
+    ]
+  })
+  const row = get(root, '.navbar > :first-child')
+  const { paddingLeft, paddingRight } = getComputedStyle(row)
+  const brand = get(root, '.nav-title').getBoundingClientRect()
+  const links = get(root, '.nav-end').getBoundingClientRect()
+  const panel = get(root, '.panel').getBoundingClientRect()
+  expect(panel.width).toBeCloseTo(row.clientWidth - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight), 0)
+  expect(panel.top).toBeGreaterThanOrEqual(links.bottom)
+  expect(brand.width).toBeGreaterThan(30)
+  expect(brand.bottom).toBeGreaterThan(links.top)
+  expect(brand.top).toBeLessThan(links.bottom)
+})
