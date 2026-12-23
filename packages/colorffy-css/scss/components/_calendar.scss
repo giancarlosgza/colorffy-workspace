@@ -228,8 +228,7 @@
     --_calendar-popup-shadow: var(--cffy-calendar-popup-shadow, var(--cffy-shadow-lg));
     --_calendar-popup-padding: var(--cffy-calendar-popup-padding, var(--cffy-space-12));
     --_calendar-popup-offset: var(--cffy-calendar-popup-offset, var(--cffy-space-4));
-    --_calendar-popup-easing: var(--cffy-calendar-popup-easing, var(--cffy-ease-decelerate));
-    --_calendar-popup-duration: var(--cffy-calendar-popup-duration, var(--cffy-duration-150));
+    @include m.popup-motion(calendar-popup);
     --_calendar-preset-selected-bg-color: var(--cffy-calendar-preset-selected-bg-color, var(--cffy-surface-container-highest));
     --_calendar-selected-bg-color: var(--cffy-calendar-selected-bg-color, var(--cffy-primary-a10));
     --_calendar-selected-color: var(--cffy-calendar-selected-color, var(--cffy-on-primary));
@@ -252,24 +251,13 @@
     border-radius: var(--_calendar-popup-radius);
     box-shadow: var(--_calendar-popup-shadow);
 
-    opacity: 1;
-    translate: 0;
-    transition: opacity var(--_calendar-popup-duration) var(--_calendar-popup-easing), translate var(--_calendar-popup-duration) var(--_calendar-popup-easing);
-
-    @starting-style {
-      opacity: 0;
-      translate: 0 calc(var(--_calendar-popup-offset) * -1);
-    }
+    @include m.popup-vue-transition(calendar-popup);
 
     @supports (position-try-fallbacks: flip-block) {
       &.calendar-popup-anchored {
         position-area: block-end span-inline-end;
         position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
       }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
     }
   }
 
@@ -485,15 +473,29 @@
       border-block-end: 0;
       border-inline: 0;
       border-radius: calc(var(--_calendar-popup-radius) * 2) calc(var(--_calendar-popup-radius) * 2) 0 0;
-      transition: opacity var(--_calendar-popup-duration) var(--_calendar-popup-easing), translate var(--cffy-duration-300) var(--_calendar-popup-easing);
-
-      @starting-style {
-        opacity: 1;
-        translate: 0 100%;
-      }
+      @include m.sheet-motion(calendar-popup);
 
       &::backdrop {
         background: var(--cffy-overlay-backdrop);
+      }
+
+      &.popup-enter-active::backdrop {
+        transition: opacity var(--_calendar-popup-duration) var(--_calendar-popup-easing);
+      }
+
+      &.popup-leave-active::backdrop {
+        transition: opacity var(--_calendar-popup-duration-out) var(--_calendar-popup-easing-out);
+      }
+
+      &:is(.popup-enter-from, .popup-leave-to)::backdrop {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        &:is(.popup-enter-from, .popup-leave-to) {
+          opacity: 1;
+          translate: 0 100%;
+        }
       }
     }
 

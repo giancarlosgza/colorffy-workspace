@@ -460,84 +460,86 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
     <span class="visually-hidden" aria-live="polite">{{ announcement }}</span>
 
     <!-- Options, after the feedback so the error stays under the field -->
-    <div
-      v-if="isOpen"
-      ref="popupRef"
-      class="listbox-popup"
-      :class="{ 'listbox-popup-anchored': isAnchored }"
-      :style="{ 'position-anchor': anchorName }"
-      popover="manual"
-      @mousedown.prevent
-    >
-      <ul
-        :id="listboxId"
-        role="listbox"
-        class="listbox"
-        :aria-labelledby="labelId"
-        :aria-busy="loading || undefined"
+    <Transition name="popup">
+      <div
+        v-if="isOpen"
+        ref="popupRef"
+        class="listbox-popup"
+        :class="{ 'listbox-popup-anchored': isAnchored }"
+        :style="{ 'position-anchor': anchorName }"
+        popover="manual"
+        @mousedown.prevent
       >
-        <li
-          v-for="group in showOptions ? groups : []"
-          :key="group.label ?? ''"
-          role="presentation"
-          class="listbox-group"
+        <ul
+          :id="listboxId"
+          role="listbox"
+          class="listbox"
+          :aria-labelledby="labelId"
+          :aria-busy="loading || undefined"
         >
-          <span
-            v-if="group.label"
-            :id="`${listboxId}-group-${group.items[0]?.key}`"
-            class="listbox-group-label"
+          <li
+            v-for="group in showOptions ? groups : []"
+            :key="group.label ?? ''"
+            role="presentation"
+            class="listbox-group"
           >
-            {{ group.label }}
-          </span>
-          <ul
-            :role="group.label ? 'group' : 'presentation'"
-            :aria-labelledby="group.label ? `${listboxId}-group-${group.items[0]?.key}` : undefined"
-          >
-            <li
-              v-for="item in group.items"
-              :id="optionId(item)"
-              :key="item.key"
-              role="option"
-              class="listbox-option"
-              :class="{ active: item === activeItem, selected: item === selectedItem }"
-              :aria-selected="item === activeItem"
-              :aria-disabled="item.disabled || undefined"
-              @mousemove="onOptionMove(item)"
-              @click="select(item)"
+            <span
+              v-if="group.label"
+              :id="`${listboxId}-group-${group.items[0]?.key}`"
+              class="listbox-group-label"
             >
-              <slot
-                name="option"
-                :option="item.option"
-                :selected="item === selectedItem"
-                :active="item === activeItem"
+              {{ group.label }}
+            </span>
+            <ul
+              :role="group.label ? 'group' : 'presentation'"
+              :aria-labelledby="group.label ? `${listboxId}-group-${group.items[0]?.key}` : undefined"
+            >
+              <li
+                v-for="item in group.items"
+                :id="optionId(item)"
+                :key="item.key"
+                role="option"
+                class="listbox-option"
+                :class="{ active: item === activeItem, selected: item === selectedItem }"
+                :aria-selected="item === activeItem"
+                :aria-disabled="item.disabled || undefined"
+                @mousemove="onOptionMove(item)"
+                @click="select(item)"
               >
-                <span class="listbox-option-label">{{ item.label }}</span>
-              </slot>
-              <UiIconMaterial
-                v-if="item === selectedItem"
-                icon-code="&#xe5ca;"
-                class="listbox-check"
-              />
-            </li>
-          </ul>
-        </li>
-      </ul>
-      <p
-        v-if="statusText"
-        class="listbox-empty"
-        role="status"
-      >
-        {{ statusText }}
-      </p>
-      <p
-        v-else-if="!visible.length"
-        class="listbox-empty"
-        role="status"
-      >
-        <slot name="empty" :query="query">
-          {{ emptyLabel }}
-        </slot>
-      </p>
-    </div>
+                <slot
+                  name="option"
+                  :option="item.option"
+                  :selected="item === selectedItem"
+                  :active="item === activeItem"
+                >
+                  <span class="listbox-option-label">{{ item.label }}</span>
+                </slot>
+                <UiIconMaterial
+                  v-if="item === selectedItem"
+                  icon-code="&#xe5ca;"
+                  class="listbox-check"
+                />
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <p
+          v-if="statusText"
+          class="listbox-empty"
+          role="status"
+        >
+          {{ statusText }}
+        </p>
+        <p
+          v-else-if="!visible.length"
+          class="listbox-empty"
+          role="status"
+        >
+          <slot name="empty" :query="query">
+            {{ emptyLabel }}
+          </slot>
+        </p>
+      </div>
+    </Transition>
   </div>
 </template>

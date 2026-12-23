@@ -200,6 +200,7 @@
     --cffy-ease-decelerate: #{v.$easing-in-fallback};
     --cffy-ease-accelerate: #{v.$easing-out-fallback};
     --cffy-ease-spring: #{v.$easing-spring};
+    --cffy-ease-overshoot: #{v.$easing-overshoot};
     --cffy-ease-overshoot-soft: #{v.$easing-overshoot-soft};
     --cffy-ease-emphasized: #{v.$easing-emphasized};
     --cffy-ease-bounce: #{v.$easing-bounce};
@@ -218,6 +219,18 @@
     --cffy-duration-500: calc(var(--cffy-duration-unit) * 500);
     --cffy-duration-600: calc(var(--cffy-duration-unit) * 600);
     --cffy-duration-800: calc(var(--cffy-duration-unit) * 800);
+
+    /* popup and bottom sheet motion */
+    --cffy-popup-duration: var(--cffy-duration-300);
+    --cffy-popup-duration-out: var(--cffy-duration-100);
+    --cffy-popup-easing: var(--cffy-ease-overshoot);
+    --cffy-popup-easing-out: var(--cffy-ease-accelerate);
+    --cffy-popup-fade-duration: var(--cffy-duration-150);
+    --cffy-popup-distance: var(--cffy-space-8);
+    --cffy-sheet-duration: var(--cffy-duration-300);
+    --cffy-sheet-duration-out: var(--cffy-duration-200);
+    --cffy-sheet-easing: var(--cffy-ease-decelerate);
+    --cffy-sheet-easing-out: var(--cffy-ease-accelerate);
 
     /* focus ring */
     --cffy-focus-ring-color: var(--cffy-on-background);
@@ -267,8 +280,13 @@
   @media (prefers-reduced-motion: reduce) {
     :root {
       --cffy-ease-spring: var(--cffy-ease-decelerate);
+      --cffy-ease-overshoot: var(--cffy-ease-decelerate);
       --cffy-ease-overshoot-soft: var(--cffy-ease-decelerate);
       --cffy-ease-bounce: var(--cffy-ease-decelerate);
+      --cffy-popup-duration: var(--cffy-duration-100);
+      --cffy-popup-fade-duration: var(--cffy-duration-100);
+      --cffy-sheet-duration: var(--cffy-duration-100);
+      --cffy-sheet-duration-out: var(--cffy-duration-100);
     }
   }
 }

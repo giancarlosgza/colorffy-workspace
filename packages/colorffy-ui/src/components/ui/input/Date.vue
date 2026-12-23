@@ -899,196 +899,198 @@ onBeforeUnmount(() => {
     </FieldFeedback>
 
     <!-- Popup, after the feedback so the error stays under the field -->
-    <div
-      v-if="isOpen"
-      :id="popupId"
-      ref="popupRef"
-      class="calendar-popup"
-      :class="{ 'calendar-popup-anchored': isAnchored }"
-      :style="{ 'position-anchor': anchorName }"
-      popover="manual"
-      role="dialog"
-      v-bind="popupAria"
-      @keydown="onPopupKeydown"
-      @mousedown="onPopupMousedown"
-    >
-      <div class="calendar-popup-body">
-        <ul
-          v-if="presets.length"
-          class="calendar-presets"
-          :aria-label="text.presets"
-        >
-          <li
-            v-for="(preset, index) in presets"
-            :key="index"
+    <Transition name="popup">
+      <div
+        v-if="isOpen"
+        :id="popupId"
+        ref="popupRef"
+        class="calendar-popup"
+        :class="{ 'calendar-popup-anchored': isAnchored }"
+        :style="{ 'position-anchor': anchorName }"
+        popover="manual"
+        role="dialog"
+        v-bind="popupAria"
+        @keydown="onPopupKeydown"
+        @mousedown="onPopupMousedown"
+      >
+        <div class="calendar-popup-body">
+          <ul
+            v-if="presets.length"
+            class="calendar-presets"
+            :aria-label="text.presets"
           >
-            <button
-              type="button"
-              class="calendar-preset"
-              :aria-pressed="preset === draftPreset"
-              @click="onPreset(preset)"
+            <li
+              v-for="(preset, index) in presets"
+              :key="index"
             >
-              {{ presetLabel(preset) }}
-            </button>
-          </li>
-        </ul>
+              <button
+                type="button"
+                class="calendar-preset"
+                :aria-pressed="preset === draftPreset"
+                @click="onPreset(preset)"
+              >
+                {{ presetLabel(preset) }}
+              </button>
+            </li>
+          </ul>
 
-        <div class="calendar-popup-main">
-          <!-- From / To -->
-          <div
-            v-if="showRangeFields"
-            class="date-range-fields"
-          >
+          <div class="calendar-popup-main">
+            <!-- From / To -->
             <div
-              v-for="item in rangeSlots"
-              :key="item.slot"
-              class="date-field-group"
-              role="group"
-              :aria-label="item.label"
+              v-if="showRangeFields"
+              class="date-range-fields"
             >
-              <div class="date-field-header">
+              <div
+                v-for="item in rangeSlots"
+                :key="item.slot"
+                class="date-field-group"
+                role="group"
+                :aria-label="item.label"
+              >
+                <div class="date-field-header">
+                  <span
+                    class="date-field-label"
+                    aria-hidden="true"
+                  >{{ item.label }}</span>
+                  <UiButton
+                    v-if="hasTime"
+                    :text="text.now"
+                    variant="text"
+                    size="sm"
+                    @click="setNow(item.slot)"
+                  />
+                </div>
+                <div class="date-field">
+                  <input
+                    type="text"
+                    class="form-control form-sm date-field-day"
+                    :value="formatDay(draftDate(item.slot))"
+                    :placeholder="pattern"
+                    :aria-label="item.dateLabel"
+                    autocomplete="off"
+                    spellcheck="false"
+                    @change="onRangeDate(item.slot, $event)"
+                    @keydown.enter.prevent="onRangeDate(item.slot, $event)"
+                  >
+                  <input
+                    v-if="hasTime"
+                    type="time"
+                    class="form-control form-sm date-field-time"
+                    :value="timeInputValue(draftDate(item.slot), withSeconds)"
+                    :step="timeStep"
+                    :disabled="!draftDate(item.slot)"
+                    :aria-label="item.timeLabel"
+                    @input="onTime(item.slot, $event)"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div :class="{ 'calendar-with-times': useTimeSlots }">
+              <UiCalendar
+                v-model:month="draftMonth"
+                :model-value="draft"
+                :mode="mode"
+                :months="monthCount"
+                :min="min"
+                :max="max"
+                :disabled-dates="disabledDates"
+                :locale="resolvedLocale"
+                :week-start="weekStart"
+                :aria-label="dialogName"
+                :labels="calendarLabels"
+                @update:model-value="onCalendarChange"
+                @select="onCalendarSelect"
+              />
+
+              <!-- Time slots -->
+              <div
+                v-if="useTimeSlots"
+                class="calendar-times"
+              >
                 <span
+                  :id="`${fieldId}-times`"
                   class="date-field-label"
-                  aria-hidden="true"
-                >{{ item.label }}</span>
-                <UiButton
-                  v-if="hasTime"
-                  :text="text.now"
-                  variant="text"
-                  size="sm"
-                  @click="setNow(item.slot)"
-                />
-              </div>
-              <div class="date-field">
-                <input
-                  type="text"
-                  class="form-control form-sm date-field-day"
-                  :value="formatDay(draftDate(item.slot))"
-                  :placeholder="pattern"
-                  :aria-label="item.dateLabel"
-                  autocomplete="off"
-                  spellcheck="false"
-                  @change="onRangeDate(item.slot, $event)"
-                  @keydown.enter.prevent="onRangeDate(item.slot, $event)"
+                >{{ text.times }}</span>
+                <ul
+                  v-if="draftDate('single')"
+                  ref="slotListRef"
+                  role="listbox"
+                  class="calendar-times-list"
+                  :aria-labelledby="`${fieldId}-times`"
+                  @keydown="onSlotKeydown"
                 >
-                <input
-                  v-if="hasTime"
-                  type="time"
-                  class="form-control form-sm date-field-time"
-                  :value="timeInputValue(draftDate(item.slot), withSeconds)"
-                  :step="timeStep"
-                  :disabled="!draftDate(item.slot)"
-                  :aria-label="item.timeLabel"
-                  @input="onTime(item.slot, $event)"
+                  <li
+                    v-for="(slot, index) in timeSlots"
+                    :key="slot.minutes"
+                    role="option"
+                    class="calendar-time"
+                    :aria-selected="slot.selected"
+                    :aria-disabled="slot.disabled || undefined"
+                    :tabindex="index === slotTabIndex ? 0 : -1"
+                    @click="pickSlot(slot)"
+                  >
+                    {{ slot.label }}
+                  </li>
+                </ul>
+                <p
+                  v-else
+                  class="calendar-times-hint"
                 >
+                  {{ text.pickDay }}
+                </p>
               </div>
             </div>
-          </div>
 
-          <div :class="{ 'calendar-with-times': useTimeSlots }">
-            <UiCalendar
-              v-model:month="draftMonth"
-              :model-value="draft"
-              :mode="mode"
-              :months="monthCount"
-              :min="min"
-              :max="max"
-              :disabled-dates="disabledDates"
-              :locale="resolvedLocale"
-              :week-start="weekStart"
-              :aria-label="dialogName"
-              :labels="calendarLabels"
-              @update:model-value="onCalendarChange"
-              @select="onCalendarSelect"
-            />
-
-            <!-- Time slots -->
+            <!-- Time -->
             <div
-              v-if="useTimeSlots"
-              class="calendar-times"
+              v-if="hasTime && !isRange && !useTimeSlots"
+              class="date-field"
             >
-              <span
-                :id="`${fieldId}-times`"
+              <label
+                :for="`${fieldId}-time`"
                 class="date-field-label"
-              >{{ text.times }}</span>
-              <ul
-                v-if="draftDate('single')"
-                ref="slotListRef"
-                role="listbox"
-                class="calendar-times-list"
-                :aria-labelledby="`${fieldId}-times`"
-                @keydown="onSlotKeydown"
+              >{{ text.time }}</label>
+              <input
+                :id="`${fieldId}-time`"
+                type="time"
+                class="form-control form-sm date-field-time"
+                :value="timeInputValue(draftDate('single'), withSeconds)"
+                :step="timeStep"
+                :disabled="!draftDate('single')"
+                @input="onTime('single', $event)"
               >
-                <li
-                  v-for="(slot, index) in timeSlots"
-                  :key="slot.minutes"
-                  role="option"
-                  class="calendar-time"
-                  :aria-selected="slot.selected"
-                  :aria-disabled="slot.disabled || undefined"
-                  :tabindex="index === slotTabIndex ? 0 : -1"
-                  @click="pickSlot(slot)"
-                >
-                  {{ slot.label }}
-                </li>
-              </ul>
-              <p
-                v-else
-                class="calendar-times-hint"
-              >
-                {{ text.pickDay }}
-              </p>
+              <UiButton
+                :text="text.now"
+                variant="text"
+                size="sm"
+                @click="setNow('single')"
+              />
             </div>
-          </div>
-
-          <!-- Time -->
-          <div
-            v-if="hasTime && !isRange && !useTimeSlots"
-            class="date-field"
-          >
-            <label
-              :for="`${fieldId}-time`"
-              class="date-field-label"
-            >{{ text.time }}</label>
-            <input
-              :id="`${fieldId}-time`"
-              type="time"
-              class="form-control form-sm date-field-time"
-              :value="timeInputValue(draftDate('single'), withSeconds)"
-              :step="timeStep"
-              :disabled="!draftDate('single')"
-              @input="onTime('single', $event)"
-            >
-            <UiButton
-              :text="text.now"
-              variant="text"
-              size="sm"
-              @click="setNow('single')"
-            />
           </div>
         </div>
-      </div>
 
-      <div
-        v-if="useConfirm"
-        class="calendar-popup-footer"
-      >
-        <span class="calendar-popup-summary">{{ draftSummary }}</span>
-        <UiButton
-          :text="text.cancel"
-          variant="text"
-          size="sm"
-          @click="cancel"
-        />
-        <UiButton
-          :text="text.apply"
-          variant="filled"
-          color="primary"
-          size="sm"
-          :disabled="!draftComplete"
-          @click="apply"
-        />
+        <div
+          v-if="useConfirm"
+          class="calendar-popup-footer"
+        >
+          <span class="calendar-popup-summary">{{ draftSummary }}</span>
+          <UiButton
+            :text="text.cancel"
+            variant="text"
+            size="sm"
+            @click="cancel"
+          />
+          <UiButton
+            :text="text.apply"
+            variant="filled"
+            color="primary"
+            size="sm"
+            :disabled="!draftComplete"
+            @click="apply"
+          />
+        </div>
       </div>
-    </div>
+    </Transition>
   </div>
 </template>

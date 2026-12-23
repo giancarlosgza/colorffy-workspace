@@ -1,5 +1,6 @@
 @use "../abstracts/variables" as v;
 @use "../abstracts/functions" as f;
+@use "../abstracts/mixins" as m;
 @use '../base/typography';
 
 @layer components.dropdown {
@@ -20,15 +21,13 @@
     --_dropdown-shadow: var(--cffy-dropdown-shadow, var(--cffy-shadow-lg));
     --_dropdown-radius: var(--cffy-dropdown-radius, var(--cffy-shape-container));
     --_dropdown-min-width: var(--cffy-dropdown-min-width, 12rem);
-    --_dropdown-easing: var(--cffy-dropdown-easing, var(--cffy-ease-overshoot-soft));
-    --_dropdown-easing-out: var(--cffy-ease-accelerate);
-    --_dropdown-duration: var(--cffy-dropdown-duration, var(--cffy-duration-500));
     --_dropdown-item-padding-inline: var(--cffy-dropdown-item-padding-inline, var(--cffy-space-8));
     --_dropdown-item-padding-block: var(--cffy-dropdown-item-padding-block, var(--cffy-space-8));
     --_dropdown-item-color: var(--cffy-dropdown-item-color, var(--_dropdown-color));
     --_dropdown-item-bg-color: transparent;
     --_dropdown-item-radius: var(--cffy-dropdown-item-radius, calc(var(--_dropdown-radius) / 2));
     --_dropdown-item-font-size: var(--cffy-dropdown-item-font-size, var(--cffy-fs-3xs));
+    @include m.popup-motion(dropdown);
 
     top: 0;
     left: 0;
@@ -200,24 +199,39 @@
       // ==========================================================================
       // DESKTOP DROPDOWN BEHAVIOR
       // ==========================================================================
+      --_dropdown-shift: 0 calc(var(--_dropdown-distance) * -1);
+
+      &[data-popper-placement^="top"] {
+        --_dropdown-shift: 0 var(--_dropdown-distance);
+      }
+
+      &[data-popper-placement^="left"] {
+        --_dropdown-shift: var(--_dropdown-distance) 0;
+      }
+
+      &[data-popper-placement^="right"] {
+        --_dropdown-shift: calc(var(--_dropdown-distance) * -1) 0;
+      }
+
       &.v-popper__popper--hidden {
         visibility: hidden;
         opacity: 0;
-        translate: 0 -2rem;
-        transition: translate calc(var(--_dropdown-duration) / 2) var(--_dropdown-easing-out),
-        opacity calc(var(--_dropdown-duration) / 2),
-        visibility calc(var(--_dropdown-duration) / 2);
-        transform-origin: center;
+        translate: var(--_dropdown-shift);
+        @include m.popup-close(dropdown, visibility);
       }
 
       &.v-popper__popper--shown {
         visibility: visible;
         opacity: 1;
         translate: 0;
-        transition: translate var(--_dropdown-duration) var(--_dropdown-easing),
-        opacity var(--_dropdown-duration),
-        visibility var(--_dropdown-duration);
-        transform-origin: center;
+        @include m.popup-open(dropdown, visibility);
+      }
+
+      // The placement is only known once shown, so the start position is set here
+      &.v-popper__popper--show-from {
+        opacity: 0;
+        translate: var(--_dropdown-shift);
+        transition: none;
       }
 
       // ==========================================================================
@@ -262,28 +276,27 @@
           }
         }
 
-        // Hidden menu
-        &.v-popper__popper--hidden {
-          translate: 0;
+        @include m.sheet-motion(dropdown);
+        --_dropdown-shift: 0;
+        --_dropdown-sheet-shift: 0 100%;
 
-          .v-popper__wrapper {
-            translate: 0 50dvh;
-            transition: translate calc(var(--_dropdown-duration) / 2) var(--_dropdown-easing-out),
-            opacity var(--cffy-duration-100) ease-in-out,
-            visibility var(--cffy-duration-100) ease-in-out;
-          }
+        @media (prefers-reduced-motion: reduce) {
+          --_dropdown-sheet-shift: 0;
         }
 
-        // Shown menu
-        &.v-popper__popper--shown {
-          translate: 0;
+        &.v-popper__popper--hidden .v-popper__wrapper {
+          translate: var(--_dropdown-sheet-shift);
+          @include m.popup-close(dropdown);
+        }
 
-          .v-popper__wrapper {
-            translate: 0;
-            transition: translate var(--_dropdown-duration) var(--_dropdown-easing),
-            opacity var(--cffy-duration-100) ease-in-out,
-            visibility var(--cffy-duration-100) ease-in-out;
-          }
+        &.v-popper__popper--shown .v-popper__wrapper {
+          translate: 0;
+          @include m.popup-open(dropdown);
+        }
+
+        &.v-popper__popper--show-from .v-popper__wrapper {
+          translate: var(--_dropdown-sheet-shift);
+          transition: none;
         }
       }
     }

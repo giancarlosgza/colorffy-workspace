@@ -3,6 +3,9 @@ import { computed, getCurrentInstance, inject, onMounted, provide, shallowRef } 
 
 type FloatingContainer = string | HTMLElement
 
+// FloatingVue removes a closed popper after 150ms, which cuts a longer closing animation
+const DISPOSE_TIMEOUT = 1000
+
 const floatingContainerKey: InjectionKey<ShallowRef<FloatingContainer>> = Symbol('floating-container')
 
 /**
@@ -21,8 +24,8 @@ export function useFloatingContainer(): ComputedRef<Record<string, unknown>> {
   const container = inject(floatingContainerKey, null) ?? detectContainer()
   provide(floatingContainerKey, container)
   return computed(() => typeof container.value === 'string'
-    ? { container: container.value }
-    : { container: container.value, strategy: 'fixed' })
+    ? { container: container.value, disposeTimeout: DISPOSE_TIMEOUT }
+    : { container: container.value, strategy: 'fixed', disposeTimeout: DISPOSE_TIMEOUT })
 }
 
 function detectContainer(): ShallowRef<FloatingContainer> {

@@ -724,6 +724,82 @@
 
 
 // ==========================================================================
+// POPUP MOTION MIXINS
+// ==========================================================================
+// Private motion variables of a popup, each fed by its public hook
+@mixin popup-motion($name) {
+  --_#{$name}-easing: var(--cffy-#{$name}-easing, var(--cffy-popup-easing));
+  --_#{$name}-easing-out: var(--cffy-#{$name}-easing-out, var(--cffy-popup-easing-out));
+  --_#{$name}-duration: var(--cffy-#{$name}-duration, var(--cffy-popup-duration));
+  --_#{$name}-duration-out: var(--cffy-#{$name}-duration-out, var(--cffy-popup-duration-out));
+  --_#{$name}-fade-duration: var(--cffy-popup-fade-duration);
+  --_#{$name}-distance: var(--cffy-popup-distance);
+
+  @media (prefers-reduced-motion: reduce) {
+    --_#{$name}-distance: 0rem;
+  }
+}
+
+// The same variables for a bottom sheet, which covers more of the screen
+@mixin sheet-motion($name) {
+  --_#{$name}-easing: var(--cffy-sheet-easing);
+  --_#{$name}-easing-out: var(--cffy-sheet-easing-out);
+  --_#{$name}-duration: var(--cffy-sheet-duration);
+  --_#{$name}-duration-out: var(--cffy-sheet-duration-out);
+  --_#{$name}-fade-duration: var(--cffy-sheet-duration);
+}
+
+// `$keep` holds the discrete properties that hide the popup, so they wait for the movement
+@mixin popup-open($name, $keep: ()) {
+  $duration: var(--_#{$name}-duration);
+  $transition: translate $duration var(--_#{$name}-easing), opacity var(--_#{$name}-fade-duration) var(--cffy-ease-decelerate);
+
+  @each $property in $keep {
+    $transition: #{$transition}, #{$property} $duration;
+  }
+
+  transition: $transition;
+}
+
+@mixin popup-close($name, $keep: ()) {
+  $duration: var(--_#{$name}-duration-out);
+  $transition: translate $duration var(--_#{$name}-easing-out), opacity $duration var(--_#{$name}-easing-out);
+
+  @each $property in $keep {
+    $transition: #{$transition}, #{$property} $duration;
+  }
+
+  transition: $transition;
+}
+
+// States of a popup rendered inside `<Transition name="popup">`
+@mixin popup-vue-transition($name) {
+  &.popup-enter-active {
+    @include popup-open($name);
+  }
+
+  &.popup-leave-active {
+    @include popup-close($name);
+    pointer-events: none;
+  }
+
+  &.popup-enter-from,
+  &.popup-leave-to {
+    opacity: 0;
+    translate: 0 calc(var(--_#{$name}-distance) * -1);
+  }
+
+  &[data-side="top"]:is(.popup-enter-from, .popup-leave-to) {
+    translate: 0 var(--_#{$name}-distance);
+  }
+
+  // The side is measured in this state, so switching to it can't animate
+  &.popup-enter-from {
+    transition: none;
+  }
+}
+
+// ==========================================================================
 // GRADIENT & GLOWING BORDER MIXINS
 // ==========================================================================
 @mixin gradient-glow-border($colors...) {

@@ -369,21 +369,22 @@
       }
 
       &:is(.dialog-modal) {
-        --_dialog-easing: var(--cffy-ease-decelerate);
-        --_dialog-duration: var(--cffy-duration-500);
+        @include m.sheet-motion(dialog);
         --_dialog-radius: calc(#{f.shape(container, v.$dialog-border-radius)} * 2) calc(#{f.shape(container, v.$dialog-border-radius)} * 2) 0 0;
+        --_dialog-shift: 0 100%;
 
         /* 0. Not visible default state */
         scale: unset;
-        translate: 0 80dvh;
+        translate: var(--_dialog-shift);
         transform-origin: bottom center;
 
-        & {
-          transition: overlay var(--cffy-duration-100) var(--_discrete),
-          display var(--cffy-duration-100) var(--_discrete),
-          scale var(--_dialog-duration),
-          translate var(--_dialog-duration),
-          opacity calc(var(--_dialog-duration) / 3);
+        @media (prefers-reduced-motion: reduce) {
+          --_dialog-shift: 0;
+        }
+
+        &, &::backdrop {
+          @include m.popup-close(dialog, (display, overlay));
+          transition-behavior: allow-discrete;
         }
 
         /* 2. On appear transition */
@@ -391,6 +392,11 @@
           scale: unset;
           translate: 0 0;
           opacity: 1;
+
+          &, &::backdrop {
+            @include m.popup-open(dialog, (display, overlay));
+            transition-behavior: allow-discrete;
+          }
         }
 
         /* 1. Before appear on screen */
@@ -401,7 +407,7 @@
           }
 
           &[open] {
-            translate: 0 70dvh;
+            translate: var(--_dialog-shift);
           }
         }
       }

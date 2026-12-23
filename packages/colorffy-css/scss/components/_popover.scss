@@ -16,8 +16,8 @@
     --_popover-max-height: var(--cffy-popover-max-height, 30rem);
     --_popover-spacing: var(--cffy-popover-spacing, var(--cffy-space-16));
     --_popover-offset: var(--cffy-popover-offset, .625rem);
-    --_popover-easing: var(--cffy-popover-easing, ease-in-out);
-    --_popover-duration: var(--cffy-popover-duration, var(--cffy-duration-250));
+    @include m.popup-motion(popover);
+    --_popover-shift: 0 var(--_popover-distance);
 
     position: fixed;
     inset: 0;
@@ -31,10 +31,10 @@
     border: var(--cffy-border-width-sm) solid var(--_popover-border-color);
     overflow: visible;
 
-    translate: 0 1rem;
+    translate: var(--_popover-shift);
     opacity: 0;
-    transition: translate var(--_popover-duration), opacity var(--_popover-duration), display var(--_popover-duration) allow-discrete, overlay var(--_popover-duration) allow-discrete;
-    transition-timing-function: var(--_popover-easing);
+    @include m.popup-close(popover, (display, overlay));
+    transition-behavior: allow-discrete;
 
     // ==========================================================================
     // POPOVER SIZES (SM, LG)
@@ -78,6 +78,8 @@
         }
 
         &.popover-anchor-bottom {
+          --_popover-shift: 0 calc(var(--_popover-distance) * -1);
+
           bottom: auto;
           top: anchor(bottom);
         }
@@ -98,9 +100,11 @@
     &:popover-open {
       translate: 0;
       opacity: 1;
+      @include m.popup-open(popover, (display, overlay));
+      transition-behavior: allow-discrete;
 
       @starting-style {
-        translate: 0 1rem;
+        translate: var(--_popover-shift);
         opacity: 0;
       }
     }
@@ -168,6 +172,8 @@
           }
 
           &:is(.popover-anchor-top, .popover-anchor-bottom) {
+            --_popover-shift: 0 var(--_popover-distance);
+
             position: fixed;
             inset-block: 0;
             margin-block: auto;

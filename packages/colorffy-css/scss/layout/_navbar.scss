@@ -407,10 +407,7 @@
     --_popover-menu-padding: var(--cffy-popover-menu-padding, var(--cffy-space-6));
     --_popover-menu-min-width: var(--cffy-popover-menu-min-width, var(--cffy-container-2xs));
     --_popover-menu-spacing: var(--cffy-popover-menu-spacing, var(--cffy-space-16));
-    --_popover-menu-easing: var(--cffy-popover-menu-easing, var(--cffy-ease-spring));
-    --_popover-menu-easing-out: var(--cffy-ease-accelerate);
-    --_popover-menu-duration: var(--cffy-popover-menu-duration, var(--cffy-duration-800));
-    --_popover-menu-easing-out-duration: var(--cffy-duration-200);
+    @include m.popup-motion(popover-menu);
     --_popover-menu-item-color: var(--cffy-popover-menu-item-color, var(--cffy-muted-a10));
     --_popover-menu-item-bg-color: transparent;
     --_popover-menu-item-font-size: var(--cffy-popover-menu-item-font-size, var(--cffy-fs-3xs));
@@ -442,19 +439,14 @@
       will-change: translate, opacity, visibility;
       opacity: 0;
       visibility: hidden;
-      translate: 0 -1.5rem;
-      transform-origin: top right;
-      transition: translate var(--_popover-menu-easing-out-duration) var(--_popover-menu-easing-out),
-      opacity var(--_popover-menu-easing-out-duration) var(--_popover-menu-easing-out),
-      visibility calc(var(--_popover-menu-easing-out-duration) + var(--cffy-duration-100)) var(--_popover-menu-easing-out);
+      translate: 0 calc(var(--_popover-menu-distance) * -1);
+      @include m.popup-close(popover-menu, visibility);
 
       &.popover-menu-visible {
         visibility: visible;
         opacity: 1;
         translate: 0;
-        transition: translate var(--_popover-menu-duration) var(--_popover-menu-easing),
-        opacity calc(var(--_popover-menu-duration) - var(--cffy-duration-250)) var(--cffy-ease-decelerate),
-        visibility calc(var(--_popover-menu-duration) - var(--cffy-duration-250)) var(--cffy-ease-decelerate);
+        @include m.popup-open(popover-menu, visibility);
       }
 
       // Native popover
@@ -469,23 +461,19 @@
           width: auto;
           margin: 0;
           visibility: visible;
-          transition: translate var(--_popover-menu-easing-out-duration) var(--_popover-menu-easing-out),
-          opacity var(--_popover-menu-easing-out-duration) var(--_popover-menu-easing-out),
-          display var(--_popover-menu-easing-out-duration) allow-discrete,
-          overlay var(--_popover-menu-easing-out-duration) allow-discrete;
+          @include m.popup-close(popover-menu, (display, overlay));
+          transition-behavior: allow-discrete;
         }
 
         &:popover-open {
           opacity: 1;
           translate: 0;
-          transition: translate var(--_popover-menu-duration) var(--_popover-menu-easing),
-          opacity calc(var(--_popover-menu-duration) - var(--cffy-duration-250)) var(--cffy-ease-decelerate),
-          display var(--_popover-menu-duration) allow-discrete,
-          overlay var(--_popover-menu-duration) allow-discrete;
+          @include m.popup-open(popover-menu, (display, overlay));
+          transition-behavior: allow-discrete;
 
           @starting-style {
             opacity: 0;
-            translate: 0 -1.5rem;
+            translate: 0 calc(var(--_popover-menu-distance) * -1);
           }
         }
       }
@@ -669,26 +657,6 @@
   @media (prefers-reduced-motion) {
     .navbar {
       --_navbar-duration: 0ms;
-    }
-
-    .popover-menu-container {
-      .popover-menu {
-        translate: 0;
-        transition: opacity var(--cffy-duration-100) ease-out, visibility var(--cffy-duration-100) ease-out;
-
-        &.popover-menu-visible {
-          translate: 0;
-          transition: opacity var(--cffy-duration-150) ease-in-out, visibility var(--cffy-duration-150) ease-in-out;
-        }
-
-        &:where([popover]) {
-          transition: opacity var(--cffy-duration-100) ease-out, display var(--cffy-duration-100) allow-discrete, overlay var(--cffy-duration-100) allow-discrete;
-        }
-
-        &:popover-open {
-          transition: opacity var(--cffy-duration-150) ease-in-out, display var(--cffy-duration-150) allow-discrete, overlay var(--cffy-duration-150) allow-discrete;
-        }
-      }
     }
   }
 

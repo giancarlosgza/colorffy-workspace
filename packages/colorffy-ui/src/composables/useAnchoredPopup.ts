@@ -14,7 +14,9 @@ function supportsAnchoring(): boolean {
  * element rendered while `isOpen` is true, so it sits in the top layer above
  * dialogs and outside any clipping container. Browsers with CSS anchor
  * positioning place it from the stylesheet (`isAnchored`); the rest get fixed
- * coordinates from `place()`, kept in sync on scroll and resize.
+ * coordinates from `place()`, kept in sync on scroll and resize. Wrap it in
+ * `<Transition name="popup">`: `data-side` tells the stylesheet which side of the
+ * anchor it is on, so it moves away from the anchor and back.
  */
 export function useAnchoredPopup(
   anchor: Ref<HTMLElement | null>,
@@ -82,6 +84,21 @@ export function useAnchoredPopup(
     }
   }
 
+  function markSide(): void {
+    const field = anchor.value
+    const list = popup.value
+    if (!field || !list)
+      return
+
+    if (options.shouldPlace && !options.shouldPlace()) {
+      delete list.dataset.side
+    } else {
+      list.dataset.side = list.getBoundingClientRect().top < field.getBoundingClientRect().top
+        ? 'top'
+        : 'bottom'
+    }
+  }
+
   function schedule(event?: Event): void {
     // Scrolling the list itself doesn't move it
     if (event?.target === popup.value)
@@ -118,12 +135,14 @@ export function useAnchoredPopup(
       observer = new ResizeObserver(() => schedule())
       observer.observe(anchor.value)
     }
+    markSide()
   }
 
   function close(): void {
     if (!isOpen.value)
       return
     stopTracking()
+    markSide()
     isOpen.value = false
   }
 

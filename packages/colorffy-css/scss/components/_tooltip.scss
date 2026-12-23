@@ -10,11 +10,21 @@
     --_tooltip-padding: var(--cffy-tooltip-padding, var(--cffy-space-8));
     --_tooltip-kbd-bg-color: var(--cffy-tooltip-kbd-bg-color, var(--cffy-surface-kbd));
     --_tooltip-kbd-color: var(--cffy-tooltip-kbd-color, var(--cffy-on-background-inverse));
+    --_tooltip-duration: var(--cffy-tooltip-duration, var(--cffy-duration-150));
+    --_tooltip-duration-out: var(--cffy-tooltip-duration-out, var(--cffy-popup-duration-out));
 
     isolation: isolate;
     position: relative;
     display: inline-block;
     //z-index: 100;
+
+    &.v-popper__popper--hidden {
+      transition: opacity var(--_tooltip-duration-out), visibility var(--_tooltip-duration-out);
+    }
+
+    &.v-popper__popper--shown {
+      transition: opacity var(--_tooltip-duration);
+    }
 
     .v-popper__wrapper {
       .v-popper__inner {
