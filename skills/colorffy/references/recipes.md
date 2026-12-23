@@ -58,7 +58,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
       <UiNavbarToggle mobile-only :collapsed="collapsed" @toggle="collapsed = !collapsed" />
       <UiNavbarTitle :title="(route.meta.pageTitle as string) || 'Home'" />
       <UiNavbarCollapse>
-        <UiNavbarNav position="start"><UiNavbarItem>
+        <UiNavbarNav position="center"><UiNavbarItem>
           <UiInputSearch id="global-search" label="Search" hide-label variant="transparent" rounded />
         </UiNavbarItem></UiNavbarNav>
         <UiNavbarNav position="end"><UiNavbarItem>

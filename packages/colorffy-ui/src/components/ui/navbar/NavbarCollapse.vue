@@ -10,6 +10,7 @@ const _props = withDefaults(defineProps<INavbarCollapseProps>(), {
 const slots = defineSlots<{
   default?: () => any
   start?: () => any
+  center?: () => any
   end?: () => any
 }>()
 </script>
@@ -24,6 +25,14 @@ const slots = defineSlots<{
       class="navbar-nav nav-start"
     >
       <slot name="start" />
+    </ul>
+
+    <!-- Center section -->
+    <ul
+      v-if="!slots.default && slots.center"
+      class="navbar-nav nav-center"
+    >
+      <slot name="center" />
     </ul>
 
     <!-- End section -->

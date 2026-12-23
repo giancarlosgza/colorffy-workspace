@@ -1616,10 +1616,10 @@ const menuOpen = ref(false)
   - `showToggleButton` (boolean, default: false) - The button is hidden below 1024px unless this is set
   - `mobileOnly` (boolean, default: false) - Shown only below 1024px; pair it with a `UiSidebarToggle`
   - **Emits:** `toggle`. See UiSidebar for the wiring
-- `UiNavbarCollapse` - Desktop region, hidden below 992px. Put `UiNavbarNav` groups in the default slot, or use the `#start` / `#end` slots, which render the `ul.navbar-nav` groups for you (ignored when the default slot is used). `customClass`
-- `UiNavbarNav` - `ul.navbar-nav` group. `position` ('start' | 'end', default 'start'): `start` sits next to the brand, `end` is pushed to the far edge. `customClass`. Its styles only apply inside `UiNavbarCollapse`
+- `UiNavbarCollapse` - Desktop region, hidden below 992px. Put `UiNavbarNav` groups in the default slot, or use the `#start` / `#center` / `#end` slots, which render the `ul.navbar-nav` groups for you (ignored when the default slot is used). `customClass`
+- `UiNavbarNav` - `ul.navbar-nav` group. `position` ('start' | 'center' | 'end', default 'start'): `start` sits next to the brand, `center` in the middle of the navbar (use it with a `UiNavbarTitle` and an `end` group; next to a `start` group it centers in the space left), `end` is pushed to the far edge. `customClass`. Its styles only apply inside `UiNavbarCollapse`
 - `UiNavbarItem` - `li.nav-item` wrapper for custom content (search field, button, badge, `UiNavbarAvatar`). `customClass`
-- `UiNavbarLink` - Renders its own `li.nav-item` + `.nav-link`, so place it straight in `UiNavbarNav` / `#start` / `#end`
+- `UiNavbarLink` - Renders its own `li.nav-item` + `.nav-link`, so place it straight in `UiNavbarNav` / `#start` / `#center` / `#end`
   - Props: `text`, `as` (default 'a'), `to` / `href`, `active`, `disabled`, `customClass`
   - The `#icon` slot renders before the text; the `icon` prop is not rendered
   - External targets open in a new tab

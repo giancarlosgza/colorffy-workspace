@@ -209,3 +209,71 @@ it('styles the avatar like UiAvatar', async () => {
   const avatar = await mount(UiAvatar, props)
   expect(get(button, '[role="button"]').innerHTML).toBe(avatar.innerHTML)
 })
+
+it.each([
+  {
+    title: 'Home',
+    groups: ['center', 'end'],
+    slots: false
+  },
+  {
+    title: 'Home',
+    groups: ['center', 'end'],
+    slots: true
+  },
+  {
+    title: 'A very long page title that needs cutting before it reaches the search field in the middle',
+    groups: ['center', 'end'],
+    slots: false
+  },
+  {
+    title: 'Home',
+    groups: ['start', 'center', 'end'],
+    slots: false
+  }
+] as const)('centers a group: %o', async ({ title, groups, slots }) => {
+  await page.viewport(1000, 700)
+  const items = (group: string) => h('li', { class: 'nav-item' }, group === 'end'
+    ? 'Help, new and account'
+    : group)
+  const root = await mount(UiNavbar, { fluid: true }, {
+    default: () => [
+      h(UiNavbarTitle, { title }),
+      slots
+        ? h(UiNavbarCollapse, null, Object.fromEntries(groups.map(group => [
+            group,
+            () => items(group)
+          ])))
+        : h(UiNavbarCollapse, () => groups.map(position => h(UiNavbarNav, { position }, () => items(position))))
+    ]
+  })
+  const rect = (selector: string) => get(root, selector).getBoundingClientRect()
+  const container = get(root, '.container-fluid')
+  const box = container.getBoundingClientRect()
+  const { paddingInlineStart, paddingInlineEnd } = getComputedStyle(container)
+  const right = box.right - Number.parseFloat(paddingInlineEnd)
+  const left = groups.length === 3
+    ? rect('.nav-start').right
+    : box.left + Number.parseFloat(paddingInlineStart)
+  const center = rect('.nav-center')
+  expect((center.left + center.right) / 2).toBeCloseTo((left + (groups.length === 3
+    ? rect('.nav-end').left
+    : right)) / 2, 0)
+  expect(rect('.page-title').right).toBeLessThanOrEqual(center.left)
+  expect(rect('.nav-end .nav-item').right).toBeCloseTo(right, 0)
+  expect(rect('.navbar').height).toBeLessThan(90)
+})
+
+it('hides a centered group below 992px', async () => {
+  await page.viewport(900, 700)
+  const root = await mount(UiNavbar, { fluid: true }, {
+    default: () => [
+      h(UiNavbarTitle, { title: 'Home' }),
+      h(UiNavbarCollapse, () => [
+        h(UiNavbarNav, { position: 'center' }, () => h('li', 'Search')),
+        h(UiNavbarNav, { position: 'end' }, () => h('li', 'Help'))
+      ])
+    ]
+  })
+  expect(get(root, '.nav-center').checkVisibility()).toBe(false)
+})

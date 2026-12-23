@@ -13,6 +13,7 @@ const navClasses = computed(() => [
   'navbar-nav',
   {
     'nav-start': props.position === 'start',
+    'nav-center': props.position === 'center',
     'nav-end': props.position === 'end'
   },
   props.customClass

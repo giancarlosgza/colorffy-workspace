@@ -252,6 +252,10 @@
           margin-inline-end: auto;
         }
 
+        &.nav-center {
+          margin-inline: auto;
+        }
+
         &.nav-end {
           margin-inline-start: auto;
         }
@@ -390,6 +394,23 @@
           --_navbar-link-padding-inline: var(--cffy-navbar-link-padding-inline, var(--cffy-space-8));
 
           flex-direction: row;
+        }
+      }
+
+      // The title and the end group share the free space equally, so the center group sits in the middle
+      > :where(.container, .container-fluid):has(> .nav-title):has(.nav-center):has(.nav-end):not(:has(.nav-start)) {
+        .navbar-collapse {
+          display: contents;
+        }
+
+        .nav-title,
+        .nav-end {
+          flex: 1 1 0;
+        }
+
+        .nav-end {
+          justify-content: flex-end;
+          min-inline-size: max-content;
         }
       }
     }

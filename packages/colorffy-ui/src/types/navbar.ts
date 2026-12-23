@@ -196,10 +196,11 @@ export interface INavbarNavProps {
   /**
    * Navigation position.
    * - start: Align left (.nav-start)
+   * - center: Middle of the navbar (.nav-center). Next to a `start` group, middle of the space left
    * - end: Align right (.nav-end)
    * @default 'start'
    */
-  position?: 'start' | 'end'
+  position?: 'start' | 'center' | 'end'
 
   /**
    * Optional custom CSS classes.

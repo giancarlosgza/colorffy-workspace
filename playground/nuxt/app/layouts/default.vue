@@ -197,7 +197,7 @@ onMounted(() => {
         </UiNavbarMobileMenu>
 
         <UiNavbarCollapse>
-          <UiNavbarNav position="start">
+          <UiNavbarNav position="center">
             <UiNavbarItem>
               <UiInputSearch
                 id="global-search"
