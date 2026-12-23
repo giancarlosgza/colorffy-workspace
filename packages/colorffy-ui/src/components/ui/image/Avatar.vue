@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { IAvatarProps } from '@/types/avatar'
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useLabels } from '@/composables/useColorffyConfig'
 
 /** Props */
@@ -20,6 +20,7 @@ const l10n = useLabels('avatar')
 
 /** Data */
 const imageError = ref(false)
+const imageRef = ref<HTMLImageElement | null>(null)
 
 /** Computed */
 const altText = computed(() => props.alt ?? l10n.value.alt)
@@ -95,6 +96,19 @@ const statusDotClasses = computed(() => {
 function handleImageError() {
   imageError.value = true
 }
+
+/** Watchers */
+watch(() => props.src, () => {
+  imageError.value = false
+})
+
+/** Lifecycle */
+onMounted(() => {
+  const image = imageRef.value
+  // A server-rendered image can fail before hydration adds the listener, so load it again
+  if (image?.complete && !image.naturalWidth)
+    image.src = props.src
+})
 </script>
 
 <template>
@@ -106,6 +120,7 @@ function handleImageError() {
     <!-- Image avatar -->
     <img
       v-if="src && !imageError"
+      ref="imageRef"
       :src="src"
       :class="avatarClasses"
       :alt="altText"
@@ -139,6 +154,7 @@ function handleImageError() {
   <!-- Image avatar -->
   <img
     v-else-if="src && !imageError"
+    ref="imageRef"
     :src="src"
     :class="avatarClasses"
     :alt="altText"

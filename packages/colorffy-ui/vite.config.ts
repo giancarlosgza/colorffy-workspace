@@ -71,6 +71,9 @@ export default defineConfig({
     projects: [
       {
         extends: true,
+        optimizeDeps: {
+          include: ['vue/server-renderer']
+        },
         test: {
           name: 'unit',
           include: ['tests/**/*.test.ts'],
