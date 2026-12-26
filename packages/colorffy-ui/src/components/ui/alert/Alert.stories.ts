@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import UiButton from '../button/Button.vue'
 import UiButtonGroup from '../button/ButtonGroup.vue'
+import UiIconMaterial from '../icon/Material.vue'
+import UiIconTile from '../icon/Tile.vue'
+import UiAvatar from '../image/Avatar.vue'
 import UiAlert from './Alert.vue'
 
 const meta = {
@@ -116,6 +119,37 @@ export const WithMessageSlot: Story = {
           <p>This is a <strong>custom message</strong> using the message slot.</p>
           <p class="mb-0">You can add any HTML content here.</p>
         </template>
+      </UiAlert>
+    `
+  })
+}
+
+export const WithMediaSlot: Story = {
+  args: {
+    type: 'banner',
+    variant: 'info',
+    title: 'Maya Chen invited you',
+    message: 'Join the Mobile app project to see its tasks.'
+  },
+  render: args => ({
+    components: {
+      UiAlert,
+      UiAvatar,
+      UiIconMaterial,
+      UiIconTile
+    },
+    setup() {
+      return { args }
+    },
+    template: `
+      <UiAlert v-bind="args">
+        <template #media><UiIconMaterial icon-code="&#xe7f4;" decorative /></template>
+      </UiAlert>
+      <UiAlert v-bind="args">
+        <template #media><UiIconTile icon-code="&#xe7f4;" color="accent" size="sm" /></template>
+      </UiAlert>
+      <UiAlert v-bind="args">
+        <template #media><UiAvatar initials="MC" alt="Maya Chen" size="sm" /></template>
       </UiAlert>
     `
   })

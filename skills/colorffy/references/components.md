@@ -261,7 +261,7 @@ Versatile alert component with multiple types and variants.
 
 **Events:** `dismiss` - Emitted when the alert is closed via the close button or the `duration` auto-hide timer
 
-**Slots:** `content` - extra content below the message; `actions` - controls before the close button
+**Slots:** `media` - replaces the variant icon with a `UiIconMaterial`, `UiIconSvg`, `UiIconTile`, `UiAvatar` or `<img>` (cropped to `--cffy-alert-image-size`, default `2.5rem`); `content` - extra content below the message; `actions` - controls before the close button
 
 **Types:**
 - `banner` - Inline alert on a neutral surface with a variant-colored icon
@@ -296,6 +296,8 @@ function onSave() {
 - `snackbarMessage` (string, default: '') - Toast text
 - `snackbarVariant` (alert variant, default: 'success')
 - `placement` ('top' | 'top-left' | 'top-right' | 'bottom' | 'bottom-left' | 'bottom-right', default: 'bottom')
+
+**Slots:** `media` (scope: `variant`, `message`) - replaces the variant icon
 
 **Exposed:** `showToast({ message?, variant?, placement?, duration? })` - shows the toast; auto-hides after `duration` ms (default: 3000)
 **useToast(ref):** `success` / `warning` / `danger` / `info` / `primary(message, { duration })`, plus `onToastMessage(variant, message, opts)`

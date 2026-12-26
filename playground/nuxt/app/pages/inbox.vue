@@ -287,6 +287,9 @@ function enableDesktopNotifications() {
         class="mb-3"
         @dismiss="showDesktopTip = false"
       >
+        <template #media>
+          <UiIconTile icon-code="&#xe7f4;" color="info" size="sm" />
+        </template>
         <template #actions>
           <UiButton text="Turn on" variant="filled" color="primary" size="sm" @click="enableDesktopNotifications" />
         </template>

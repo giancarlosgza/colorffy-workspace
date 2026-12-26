@@ -74,6 +74,10 @@ defineExpose({
       :variant="variant"
       :placement="placement"
       type="snackbar"
-    />
+    >
+      <template v-if="$slots.media" #media>
+        <slot name="media" :variant="variant" :message="message" />
+      </template>
+    </UiAlert>
   </Transition>
 </template>

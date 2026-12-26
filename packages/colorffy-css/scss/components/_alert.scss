@@ -123,6 +123,7 @@
     --_alert-font-size: var(--cffy-alert-font-size, var(--cffy-fs-3xs));
     --_alert-font-weight: var(--cffy-alert-font-weight, var(--cffy-fw-400));
     --_alert-icon-size: var(--cffy-alert-icon-size, 1.75em);
+    --_alert-image-size: var(--cffy-alert-image-size, 2.5rem);
     --_alert-padding-block: var(--cffy-alert-padding-block, var(--cffy-space-12));
     --_alert-padding-inline: var(--cffy-alert-padding-inline, var(--cffy-space-12));
     --_alert-gap: var(--cffy-alert-gap, var(--cffy-space-8));
@@ -146,7 +147,8 @@
     background-color: var(--_alert-bg-color);
     border: var(--cffy-border-width-sm) solid var(--_alert-border-color);
 
-    i {
+    // An icon tile keeps its own icon size and color
+    i:where(:not(.icon-tile *)) {
       font-size: var(--_alert-icon-size);
       font-variation-settings: var(--cffy-iw-bold);
       color: var(--_alert-icon-color);
@@ -197,6 +199,26 @@
       align-items: center;
       min-inline-size: 0;
       @include m.text-wrap-pretty;
+
+      > :last-child {
+        min-inline-size: 0;
+      }
+
+      // Media
+      > :not(:last-child) {
+        flex-shrink: 0;
+      }
+
+      > .icon-svg {
+        color: var(--_alert-icon-color);
+      }
+
+      > img:not(.img-avatar) {
+        inline-size: var(--_alert-image-size);
+        block-size: var(--_alert-image-size);
+        object-fit: cover;
+        border-radius: min(var(--cffy-radius-md), var(--cffy-shape-container));
+      }
 
       .alert-title {
         --_alert-font-size: var(--cffy-alert-title-font-size, var(--cffy-fs-xs));
@@ -251,6 +273,7 @@
     // Variants
     &.alert-sm {
       --_alert-icon-size: 1.5em;
+      --_alert-image-size: 2rem;
       --_alert-padding-block: var(--cffy-space-8);
       --_alert-padding-inline: var(--cffy-space-8);
     }
@@ -355,7 +378,7 @@
       }
 
       // Variants
-      & i {
+      & i:where(:not(.icon-tile *)) {
         font-variation-settings: var(--cffy-iw-bold);
         color: var(--_alert-icon-color);
       }
@@ -404,7 +427,7 @@
     @container AlertContainer (width <= 350px) {
       --_alert-columns: minmax(0, 1fr);
 
-      &:has(i) {
+      &:has(i, .alert-content > :nth-child(2)) {
         --_alert-flex-direction: column;
 
         align-items: flex-start;
