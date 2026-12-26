@@ -469,6 +469,7 @@ onBeforeUnmount(() => {
           as="h2"
           title="Recent activity"
           subtitle="Updates from projects you follow"
+          :badge="{ text: 'Beta', variant: 'tonal', color: 'info' }"
           gutter="none"
         >
           <template #actions>

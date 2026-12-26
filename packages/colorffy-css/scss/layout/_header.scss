@@ -65,6 +65,10 @@
           &:not(:last-child) {
             margin-bottom: var(--cffy-space-4);
           }
+
+          > .badge {
+            vertical-align: middle;
+          }
         }
 
         & .text-description {

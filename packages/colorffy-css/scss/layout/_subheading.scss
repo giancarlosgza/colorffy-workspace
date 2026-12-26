@@ -20,6 +20,10 @@
       }
     }
 
+    .text-subheading > .badge {
+      vertical-align: middle;
+    }
+
     // Actions
     & .subheading-actions {
       display: flex;

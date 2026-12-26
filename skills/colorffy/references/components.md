@@ -77,6 +77,7 @@ Page header with title, subtitle, optional back button and actions. Renders the 
 **Props:**
 - `title` / `subtitle` (string | null) - Heading and description
 - `headline` (string | null) - Small eyebrow label above the title
+- `badge` (Partial<IBadgeProps> | null) - Badge after the title, inside the heading, e.g. `{ text: 'Beta', variant: 'tonal', color: 'info' }`
 - `as` (string, default: 'h1') - Heading element for the title
 - `headingId` (string, optional) - Id of the title element (generated when omitted)
 - `size` ('sm' | 'md' | 'lg' | 'xl' | '2xl', default: 'sm') - Title size
@@ -148,6 +149,7 @@ Section subheading with an optional description.
 **Props:**
 - `as` (string, default: 'h3') - Heading element, keeps the heading order valid
 - `title` / `subtitle` (string | null)
+- `badge` (Partial<IBadgeProps> | null) - Badge after the title, `size: 'sm'` by default
 - `gutter` ('none' | 'sm' | 'md', default: 'md') - Space below the block; the title-to-description gap is fixed
 - `customClass` (string | string[] | object) - Extra classes on the wrapper
 

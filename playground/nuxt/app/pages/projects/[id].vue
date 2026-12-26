@@ -489,6 +489,7 @@ watch(() => route.params.id, () => {
         <UiHeaderContent
           :headline="`${project.key} · Led by ${owner.name}`" :title="project.name"
           :subtitle="project.description" size="md" class="flex-grow-1"
+          :badge="{ text: statusMeta[status].label, variant: 'tonal', color: themeColor(statusMeta[status].color), iconCode: statusMeta[status].icon }"
         >
           <template #actions>
             <UiButtonGroup>
@@ -539,10 +540,6 @@ watch(() => route.params.id, () => {
 
       <!-- Properties -->
       <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
-        <UiBadge
-          :text="statusMeta[status].label" variant="tonal" :color="themeColor(statusMeta[status].color)"
-          :icon-code="statusMeta[status].icon"
-        />
         <UiBadge
           :text="`${priorityMeta[project.priority].label} priority`"
           variant="tonal" :color="themeColor(priorityMeta[project.priority].color)"

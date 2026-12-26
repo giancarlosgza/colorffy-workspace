@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import type { ISubheadingContentProps } from '@/types/layout'
 import { computed } from 'vue'
+import UiBadge from '../ui/badge/Badge.vue'
 
 /** Props */
 const props = withDefaults(defineProps<ISubheadingContentProps>(), {
   as: 'h3',
   title: null,
   subtitle: null,
+  badge: null,
   gutter: 'md',
   customClass: null
 })
@@ -33,6 +35,7 @@ const headingClasses = computed(() => ['text-subheading', GUTTER_CLASSES[props.g
         :class="headingClasses"
       >
         {{ title }}
+        <UiBadge v-if="badge" size="sm" v-bind="badge" />
       </component>
 
       <p v-if="subtitle">

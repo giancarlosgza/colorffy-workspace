@@ -1,3 +1,4 @@
+import type { IBadgeProps } from '@/types/badge'
 import type { ClassValue } from '@/types/shared'
 
 export type HeaderContentSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl'
@@ -41,6 +42,12 @@ export interface IHeaderContentProps {
    * Subtitle text to display below the title.
    */
   subtitle?: string | null
+
+  /**
+   * Badge after the title, such as a status or "Beta". It's part of the heading,
+   * so screen readers read it with the title.
+   */
+  badge?: Partial<IBadgeProps> | null
 
   /**
    * Title size. `sm` is the default page-header title; every step above it
@@ -214,6 +221,12 @@ export interface ISubheadingContentProps {
    * Supporting description below the subheading.
    */
   subtitle?: string | null
+
+  /**
+   * Badge after the title, such as a status or "Beta". It's part of the heading,
+   * so screen readers read it with the title. Its default size is `sm`.
+   */
+  badge?: Partial<IBadgeProps> | null
 
   /**
    * Space below the subheading block: `md` is the default, `sm` tightens it

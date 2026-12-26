@@ -2,6 +2,7 @@
 import type { IHeaderContentEmits, IHeaderContentProps } from '@/types/layout'
 import { computed, useId, useSlots } from 'vue'
 import { useLabels } from '@/composables/useColorffyConfig'
+import UiBadge from '../ui/badge/Badge.vue'
 import UiButtonTooltip from '../ui/button/ButtonTooltip.vue'
 import UiIconMaterial from '../ui/icon/Material.vue'
 
@@ -11,6 +12,7 @@ const props = withDefaults(defineProps<IHeaderContentProps>(), {
   headline: null,
   title: null,
   subtitle: null,
+  badge: null,
   size: 'sm',
   hideActionsWhenNarrow: false,
   backButton: false,
@@ -104,6 +106,7 @@ function handleBackClick() {
             :style="titleStyle"
           >
             {{ title }}
+            <UiBadge v-if="badge" v-bind="badge" />
           </component>
 
           <p

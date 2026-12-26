@@ -136,6 +136,14 @@ export const TitleOnly: Story = {
   }
 }
 
+export const WithBadge: Story = {
+  args: {
+    title: 'Reports',
+    subtitle: 'Activation, retention and revenue.',
+    badge: { text: 'Beta', variant: 'tonal', color: 'info' }
+  }
+}
+
 export const LongContent: Story = {
   args: {
     title: 'Very Long Page Title That Might Wrap',

@@ -69,6 +69,7 @@ function cancelShipment(): void {
       headline="Mediterranean, Balkans and North Africa"
       title="ILFG-2026-MED-00012840 Valencia to Thessaloniki, pharmaceutical cold chain"
       subtitle="Twelve refrigerated containers for the Hellenic Pharmaceuticals Procurement Organization, booked by María Fernanda Gutiérrez-Villalobos de la Torre."
+      :badge="{ text: 'Waiting for export clearance', variant: 'tonal', color: 'warning' }"
       back-button
     >
       <template #actions>
