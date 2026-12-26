@@ -4,6 +4,18 @@
 @use "../abstracts/functions" as f;
 
 @layer components.dialog {
+  @keyframes dialog-blocked {
+    50% {
+      scale: 1.02;
+    }
+  }
+
+  @keyframes dialog-blocked-outline {
+    from {
+      outline-color: var(--cffy-primary-a10);
+    }
+  }
+
   // ==========================================================================
   // DIALOG COMPONENT
   // ==========================================================================
@@ -348,6 +360,18 @@
     &.dialog-backdrop-blur {
       &::backdrop {
         backdrop-filter: blur(var(--_dialog-backdrop-blur));
+      }
+    }
+
+    // Blocked: a click outside that can't close the dialog. Without discrete transitions, it would replay the opening animation
+    @supports (transition-behavior: allow-discrete) {
+      &.dialog-blocked[open] {
+        animation: dialog-blocked var(--cffy-duration-300) var(--cffy-ease-sine-in-out);
+
+        @media (prefers-reduced-motion: reduce) {
+          outline: var(--cffy-border-width-md) solid transparent;
+          animation: dialog-blocked-outline var(--cffy-duration-600) var(--cffy-ease-sine-in-out);
+        }
       }
     }
 

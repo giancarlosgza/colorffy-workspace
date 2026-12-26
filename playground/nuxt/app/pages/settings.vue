@@ -1487,6 +1487,9 @@ onBeforeUnmount(() => {
           confirm-label="Delete workspace"
           loading-label="Deleting…"
           :is-loading="deletingWorkspace"
+          :close-on-click-outside="!deletingWorkspace"
+          :close-on-esc="!deletingWorkspace"
+          backdrop-blur
           @confirm="confirmDeleteWorkspace"
         >
           <template #messages>

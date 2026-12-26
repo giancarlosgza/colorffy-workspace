@@ -54,10 +54,23 @@ export interface IDialogProps {
   variant?: DialogVariant | null
 
   /**
-   * When false, clicking outside the dialog will not close it.
+   * When false, a click outside doesn't close the dialog: it pulses once instead.
    * @default true
    */
   closeOnClickOutside?: boolean
+
+  /**
+   * When false, Esc doesn't close the dialog: it pulses once instead. Give the
+   * dialog a visible button that closes it.
+   * @default true
+   */
+  closeOnEsc?: boolean
+
+  /**
+   * Blurs the page behind the dialog. `--cffy-dialog-backdrop-blur` sets how much.
+   * @default false
+   */
+  backdropBlur?: boolean
 
   /**
    * Optional custom class for the dialog root.

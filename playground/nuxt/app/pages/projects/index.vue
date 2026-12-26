@@ -588,7 +588,7 @@ onMounted(() => {
     </Transition>
 
     <!-- New project wizard -->
-    <UiModal ref="wizardRef" size="md" :close-on-click-outside="false">
+    <UiModal ref="wizardRef" size="md" :close-on-click-outside="false" :close-on-esc="false" backdrop-blur>
       <template #header>
         <div>
           <p class="dialog-title">

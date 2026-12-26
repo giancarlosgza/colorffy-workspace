@@ -3,6 +3,7 @@ import type { IConfirmModalEmits, IConfirmModalProps } from '@/types/dialog'
 import { vOnClickOutside } from '@vueuse/components'
 import { computed, ref } from 'vue'
 import { useLabels } from '@/composables/useColorffyConfig'
+import { useDialogDismiss } from '@/composables/useDialogDismiss'
 import UiButton from '../button/Button.vue'
 import UiIconMaterial from '../icon/Material.vue'
 
@@ -10,6 +11,8 @@ import UiIconMaterial from '../icon/Material.vue'
 const props = withDefaults(defineProps<IConfirmModalProps>(), {
   showAsModal: true,
   closeOnClickOutside: true,
+  closeOnEsc: true,
+  backdropBlur: false,
   mode: undefined,
   size: undefined,
   title: null,
@@ -27,6 +30,15 @@ const l10n = useLabels('confirmModal')
 
 /** Data */
 const dialogRef = ref<HTMLDialogElement | null>(null)
+
+/** Composables */
+const {
+  isBlocked,
+  onOutsideClick,
+  onKeydown,
+  onCancel,
+  clearBlocked
+} = useDialogDismiss(dialogRef, props)
 
 /** Computed */
 const dialogClasses = computed(() => {
@@ -54,6 +66,9 @@ const dialogClasses = computed(() => {
       classes.push('dialog-lg')
     }
   }
+
+  if (props.backdropBlur)
+    classes.push('dialog-backdrop-blur')
 
   if (props.customClass) {
     if (Array.isArray(props.customClass)) {
@@ -121,10 +136,6 @@ function showDialog() {
 function closeDialog() {
   dialogRef.value?.close()
 }
-function closeFromOutside() {
-  if (props.closeOnClickOutside && dialogRef.value?.open)
-    closeDialog()
-}
 
 /** Expose */
 defineExpose({
@@ -137,14 +148,18 @@ defineExpose({
   <dialog
     ref="dialogRef"
     class="dialog"
-    :class="dialogClasses"
+    :class="[dialogClasses, { 'dialog-blocked': isBlocked }]"
     role="dialog"
     aria-modal="true"
     @close="emit('close')"
+    @keydown="onKeydown"
+    @cancel.self="onCancel"
+    @animationend.self="clearBlocked"
+    @animationcancel.self="clearBlocked"
   >
     <!-- Menus and tooltips opened from the dialog render outside this box -->
     <div
-      v-on-click-outside="[closeFromOutside, { ignore: ['.v-popper__popper'] }]"
+      v-on-click-outside="[onOutsideClick, { ignore: ['.v-popper__popper'] }]"
       class="dialog-content"
     >
       <div class="dialog-body">

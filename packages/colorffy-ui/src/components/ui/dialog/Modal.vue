@@ -2,11 +2,14 @@
 import type { IDialogEmits, IDialogProps } from '@/types/dialog'
 import { vOnClickOutside } from '@vueuse/components'
 import { computed, ref } from 'vue'
+import { useDialogDismiss } from '@/composables/useDialogDismiss'
 
 /** Props */
 const props = withDefaults(defineProps<IDialogProps>(), {
   showAsModal: true,
   closeOnClickOutside: true,
+  closeOnEsc: true,
+  backdropBlur: false,
   mode: undefined,
   size: undefined,
   customClass: null,
@@ -18,6 +21,15 @@ const emit = defineEmits<IDialogEmits>()
 
 /** Data */
 const dialogRef = ref<HTMLDialogElement | null>(null)
+
+/** Composables */
+const {
+  isBlocked,
+  onOutsideClick,
+  onKeydown,
+  onCancel,
+  clearBlocked
+} = useDialogDismiss(dialogRef, props)
 
 /** Computed */
 const dialogClasses = computed(() => {
@@ -45,6 +57,9 @@ const dialogClasses = computed(() => {
     if (props.size === 'fullscreen')
       classes.push('dialog-fullscreen')
   }
+
+  if (props.backdropBlur)
+    classes.push('dialog-backdrop-blur')
 
   if (props.customClass) {
     if (Array.isArray(props.customClass))
@@ -78,10 +93,6 @@ function focusMarkedField(dialog: HTMLDialogElement) {
 function closeDialog() {
   dialogRef.value?.close()
 }
-function closeFromOutside() {
-  if (props.closeOnClickOutside && dialogRef.value?.open)
-    closeDialog()
-}
 
 /** Expose */
 defineExpose({
@@ -94,14 +105,18 @@ defineExpose({
   <dialog
     ref="dialogRef"
     class="dialog"
-    :class="dialogClasses"
+    :class="[dialogClasses, { 'dialog-blocked': isBlocked }]"
     role="dialog"
     aria-modal="true"
     @close="emit('close')"
+    @keydown="onKeydown"
+    @cancel.self="onCancel"
+    @animationend.self="clearBlocked"
+    @animationcancel.self="clearBlocked"
   >
     <!-- Menus and tooltips opened from the dialog render outside this box -->
     <div
-      v-on-click-outside="[closeFromOutside, { ignore: ['.v-popper__popper'] }]"
+      v-on-click-outside="[onOutsideClick, { ignore: ['.v-popper__popper'] }]"
       class="dialog-content"
     >
       <div class="dialog-header">

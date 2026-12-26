@@ -775,7 +775,9 @@ const modal = ref<IDialogDisplay | null>(null)
 - `message` (string | null) - Body text when the `body` slot is empty
 - `size` ('sm' | 'md' | 'lg' | 'fullscreen') - Widths snap to the container scale: `sm` ≤ 28rem, `md` ≤ 42rem, `lg` ≤ 56rem; `fullscreen` fills the viewport
 - `mode` ('modal' | 'side-sheet' | 'headless') - Dialog shape
-- `closeOnClickOutside` (boolean, default: true) - Clicking outside the content calls `closeDialog()`
+- `closeOnClickOutside` (boolean, default: true) - Clicking outside closes the dialog; with `false` it pulses once instead. Use `false` for forms with unsaved input
+- `closeOnEsc` (boolean, default: true) - Esc closes the dialog; with `false` it pulses once instead. Only for long forms or while saving, with a visible button that closes it
+- `backdropBlur` (boolean, default: false) - Blurs the page behind the dialog (CSS only: the `dialog-backdrop-blur` class)
 - `showAsModal` (boolean | null, default: true) - `false` opens with the non-modal `show()` instead of `showModal()`
 - `customClass` / `bodyDialogClass` (string | string[] | object | null) - Extra classes for the `<dialog>` / the body
 
@@ -838,7 +840,9 @@ async function handleConfirm() {
 - `isLoading` (boolean, default: false) - Confirm button shows `loadingLabel` with a spinner and is disabled
 - `loadingLabel` (string, default: 'Deleting...') - Set it whenever you set `confirmLabel`; without it a custom confirm button shows only the spinner
 - `size` ('sm' | 'lg') - Other sizes have no effect here
-- `closeOnClickOutside` (boolean, default: true) - Clicking outside the content closes the dialog
+- `closeOnClickOutside` (boolean, default: true) - Clicking outside closes the dialog; with `false` it pulses once instead
+- `closeOnEsc` (boolean, default: true) - Same for Esc, e.g. `:close-on-esc="!deleting"`
+- `backdropBlur` (boolean, default: false) - Blurs the page behind the dialog
 - `mode` ('modal' | 'side-sheet' | 'headless'), `showAsModal` (boolean, default: true), `customClass`
 
 **Exposed:** `showDialog()`, `closeDialog()`
