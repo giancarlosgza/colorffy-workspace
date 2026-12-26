@@ -7,6 +7,7 @@ import UiSidebar from '@/components/ui/sidebar/Sidebar.vue'
 import UiSidebarDropdown from '@/components/ui/sidebar/SidebarDropdown.vue'
 import UiSidebarGroup from '@/components/ui/sidebar/SidebarGroup.vue'
 import UiSidebarLink from '@/components/ui/sidebar/SidebarLink.vue'
+import UiSidebarText from '@/components/ui/sidebar/SidebarText.vue'
 import UiSidebarToggle from '@/components/ui/sidebar/SidebarToggle.vue'
 import { get, mount } from './mount'
 
@@ -65,6 +66,26 @@ it('keeps the rail dividers visible without a layout border', async () => {
   })
   expect(getComputedStyle(get(host, 'nav')).borderRightColor).toBe('rgba(0, 0, 0, 0)')
   expect(getComputedStyle(get(host, '.drawer-text'), '::after').borderTopColor).not.toBe('rgba(0, 0, 0, 0)')
+})
+
+it('centers the rail divider between the links', async () => {
+  await page.viewport(1200, 700)
+  const link = (text: string) => h(UiSidebarLink, { text, icon: '&#xe88a;', href: '#' })
+  const root = await mount(UiSidebar, { rail: true }, {
+    body: () => [
+      h(UiSidebarGroup, null, () => link('Home')),
+      h(UiSidebarGroup, { text: 'Favorites' }, () => link('Mobile app')),
+      h(UiSidebarText, { text: 'More' }),
+      link('Help')
+    ]
+  })
+  const links = [
+    ...root.querySelectorAll('.drawer-item')
+  ].map(item => item.getBoundingClientRect())
+  root.querySelectorAll('.drawer-text').forEach((text, index) => {
+    const line = text.getBoundingClientRect().top + Number.parseFloat(getComputedStyle(text, '::after').top)
+    expect(line - links[index].bottom).toBeCloseTo(links[index + 1].top - line, 0)
+  })
 })
 
 it.each([true, false])('moves the toggle under the logo in the rail, bordered: %s', async (bordered) => {

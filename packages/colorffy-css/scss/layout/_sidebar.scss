@@ -145,6 +145,10 @@
 
           & ~ .drawer-group {
             margin-top: var(--cffy-space-16);
+
+            > .drawer-text {
+              --_sidebar-divider-offset: calc((var(--cffy-space-8) - var(--cffy-space-16)) / 2);
+            }
           }
 
           & .drawer-group-content {
@@ -283,7 +287,11 @@
         }
 
         .drawer-text {
+          // Centers the rail divider between the links, whose margins differ above and below the text
+          --_sidebar-divider-offset: calc(var(--cffy-space-8) / 2);
+
           position: relative;
+          margin-block-end: var(--cffy-space-8);
           font-size: var(--_sidebar-item-font-size);
           color: var(--_sidebar-item-color);
           padding-inline: var(--_sidebar-item-padding-inline);
@@ -293,7 +301,7 @@
           &::after {
             content: '';
             position: absolute;
-            inset: 50% var(--_sidebar-spacing) auto;
+            inset: calc(50% + var(--_sidebar-divider-offset)) var(--_sidebar-spacing) auto;
             border-top: var(--cffy-border-width-sm) solid var(--_sidebar-divider-color);
             opacity: 0;
             transition: opacity var(--cffy-duration-150) ease-in-out;
