@@ -96,6 +96,26 @@ it.each([true, false])('shows all of a short badge in a menu item, pill: %s', as
   expect(text.scrollWidth).toBeLessThanOrEqual(text.clientWidth)
 })
 
+it.each([
+  { attached: true },
+  { class: 'position-absolute top-0 right-0' }
+])('shows all of a badge wider than the button under it: %o', async (props) => {
+  const root = await mount({
+    render: () => h('div', { class: 'position-relative', style: 'inline-size: 24px; block-size: 24px' }, [
+      h(UiBadge, {
+        text: '1000',
+        max: 999,
+        size: 'sm',
+        pill: true,
+        ...props
+      })
+    ])
+  })
+  const text = get(root, '.badge > span')
+  expect(text.scrollWidth).toBeLessThanOrEqual(text.clientWidth)
+  expect(box(root, '.badge').width).toBeGreaterThan(24)
+})
+
 it('shortens a long breadcrumb before it reaches the avatar', async () => {
   await page.viewport(375, 700)
   const items = [

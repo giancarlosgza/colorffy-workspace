@@ -193,6 +193,11 @@
       margin: 0;
     }
 
+    // An overlay can be wider than the button or avatar under it
+    &:is(.badge-attached, .position-absolute) {
+      max-inline-size: none;
+    }
+
     // Overlay
     &.badge-attached {
       position: absolute;
