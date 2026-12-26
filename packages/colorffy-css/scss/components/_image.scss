@@ -22,38 +22,38 @@
     transition: border-radius var(--_avatar-duration) var(--_avatar-easing),
     translate var(--_avatar-duration) var(--_avatar-easing);
 
-    @include m.make-image(100px);
+    @include m.make-image(6.25rem);
 
     // Avatar placeholder
     &.avatar-placeholder {
       display: inline-block;
       @include m.bg-gradient(45deg, v.$gradient-primary);
-      @include m.make-image(35px);
+      @include m.make-image(2.1875rem);
     }
 
     // Avatar sizes
     &.avatar-sm {
       position: relative;
-      @include m.make-image(24px);
+      @include m.make-image(1.5rem);
     }
 
     &.avatar-md {
       position: relative;
-      @include m.make-image(100px);
+      @include m.make-image(6.25rem);
     }
 
     &.avatar-lg {
       position: relative;
-      @include m.make-image(150px);
+      @include m.make-image(9.375rem);
     }
 
     // Custom avatar sizes
     &.avatar-navbar {
-      @include m.make-image(35px);
+      @include m.make-image(2.1875rem);
     }
 
     &.avatar-menu {
-      @include m.make-image(50px);
+      @include m.make-image(3.125rem);
     }
   }
 
@@ -66,8 +66,8 @@
 
     display: inline-grid;
     place-items: center;
-    height: 24px;
-    width: 24px;
+    height: 1.5rem;
+    width: 1.5rem;
     aspect-ratio: 1;
     margin-block: auto;
     margin-inline: 0;

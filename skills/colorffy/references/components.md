@@ -1156,7 +1156,7 @@ const presets = [datePresets.today(), datePresets.lastDays(7), datePresets.lastD
 - `format` (Intl.DateTimeFormatOptions | null) - displayed value; default numeric (field) or short month (button)
 - `clearable` (boolean) · `labels` (`IDateInputLabels`: `toggle`, `clear`, `apply`, `cancel`, `presets`, `now`, `time`, `from`, `to`, `startDate`, `endDate`, `startTime`, `endTime`, `dayLetters` / `monthLetters` / `yearLetters` (typing hint), `dates` (`LabelTemplate`, "3 dates"), `times` ('Available times'), `pickDay` ('Pick a day to see the times') + calendar labels)
 - From/To date fields appear side by side above the calendar in range mode with `trigger="button"` or `time` (Now sits next to each label)
-- Below 600px the popup is a bottom sheet (backdrop, preset chips, stacked months, sticky Apply footer); backdrop tap = cancel
+- Below 600px, or below 992px wide and 480px tall (a phone in landscape), the popup is a bottom sheet (backdrop, preset chips, stacked months, sticky Apply footer); backdrop tap = cancel
 
 **Behavior:** typing accepts the locale's numeric order (`mm/dd/yyyy` en-US, `dd/mm/yyyy` es) or ISO; ranges `a – b`; commits on Enter or blur, invalid text reverts. Click opens without moving focus; ↓ or the calendar button focuses the calendar. Esc/outside click discards the draft; Esc never closes a surrounding dialog. Emits `update:modelValue` and `update`.
 

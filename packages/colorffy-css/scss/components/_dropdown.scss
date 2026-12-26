@@ -47,6 +47,8 @@
           border-radius: var(--_dropdown-radius);
           border: var(--cffy-border-width-sm) solid var(--_dropdown-border-color);
           min-width: var(--_dropdown-min-width);
+          overflow-y: auto;
+          overscroll-behavior: contain;
 
           & kbd {
             background-color: var(--cffy-surface-kbd);

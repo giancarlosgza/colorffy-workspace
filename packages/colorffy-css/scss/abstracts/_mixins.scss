@@ -661,7 +661,7 @@
 // GRID COLUMN & POSITION SYSTEM MIXINS
 // ==========================================================================
 @mixin make-grid-cols($columns) {
-  grid-template-columns: repeat($columns, 1fr);
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
 }
 
 @mixin make-grid-rows($rows) {

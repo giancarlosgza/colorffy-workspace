@@ -121,6 +121,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onDocumentKeydown,
     :placement="placement"
     :class="{ 'w-100': fluid }"
     no-auto-focus
+    auto-boundary-max-size
     @apply-show="onMenuShown"
     @apply-hide="onMenuHidden"
   >

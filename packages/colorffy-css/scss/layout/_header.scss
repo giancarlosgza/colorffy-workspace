@@ -34,7 +34,7 @@
     }
 
     & .header {
-      --_header-columns: 1fr;
+      --_header-columns: minmax(0, 1fr);
       --_header-gap: var(--cffy-header-gap, var(--cffy-space-16));
       --_header-back-gap: var(--cffy-space-4);
 
@@ -46,6 +46,10 @@
 
       // Text title
       & .header-title {
+        & .header-content {
+          min-inline-size: 0;
+        }
+
         // Texts
         & .header-content > .caption {
           margin-bottom: var(--cffy-space-4);
@@ -55,6 +59,7 @@
           font-size: var(--_header-title-font-size);
           line-height: var(--_header-title-line-height);
           letter-spacing: -.15px;
+          max-inline-size: 100%;
           margin-bottom: 0;
 
           &:not(:last-child) {
@@ -65,7 +70,7 @@
         & .text-description {
           font-size: var(--cffy-header-description-font-size, var(--cffy-fs-xs));
           color: var(--cffy-header-description-color, var(--cffy-muted-a10));
-          max-inline-size: var(--cffy-header-description-max-width, 50ch);
+          max-inline-size: min(var(--cffy-header-description-max-width, 50ch), 100%);
           margin-bottom: 0;
           @include m.text-wrap-pretty;
         }
@@ -86,7 +91,7 @@
 
       // Actions
       &:has(.page-header-actions) {
-        --_header-columns: 1fr auto;
+        --_header-columns: minmax(min(16rem, 50%), 1fr) auto;
       }
 
       & .header-actions {
@@ -101,7 +106,7 @@
       // CQ
       @container HeaderContainer (width <= 700px) {
         &:has(.page-header-actions) {
-          --_header-columns: 1fr;
+          --_header-columns: minmax(0, 1fr);
 
           & .header-actions {
             text-align: start;

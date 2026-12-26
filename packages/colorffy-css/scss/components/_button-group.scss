@@ -211,6 +211,7 @@
 
       & .toggle-btn-inner {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-areas: 'icon' 'text' 'badge';
         gap: var(--cffy-space-12);
 

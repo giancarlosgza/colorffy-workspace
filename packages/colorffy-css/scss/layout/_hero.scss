@@ -11,6 +11,7 @@
     --_hero-max-width: var(--cffy-hero-max-width, 60ch);
 
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     text-align: start;
     gap: var(--_hero-gap);
@@ -30,7 +31,7 @@
     // Texts
     & .hero-title {
       margin-bottom: 0;
-      max-inline-size: var(--_hero-max-width);
+      max-inline-size: min(var(--_hero-max-width), 100%);
       text-wrap: balance;
     }
 
@@ -38,7 +39,7 @@
       font-size: var(--cffy-hero-description-font-size, var(--cffy-fs-lg));
       line-height: var(--cffy-hero-description-line-height, var(--cffy-fs-lg--line-height));
       color: var(--cffy-hero-description-color, var(--cffy-muted-a10));
-      max-inline-size: var(--_hero-max-width);
+      max-inline-size: min(var(--_hero-max-width), 100%);
       margin-bottom: 0;
       @include m.text-wrap-pretty;
     }

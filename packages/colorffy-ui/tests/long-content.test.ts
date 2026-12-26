@@ -1,7 +1,10 @@
 import { expect, it } from 'vitest'
 import { page } from 'vitest/browser'
 import { h, reactive } from 'vue'
+import UiHeaderContent from '@/components/layout/HeaderContent.vue'
+import UiAlert from '@/components/ui/alert/Alert.vue'
 import UiBadge from '@/components/ui/badge/Badge.vue'
+import UiButton from '@/components/ui/button/Button.vue'
 import UiChip from '@/components/ui/chip/Chip.vue'
 import UiModal from '@/components/ui/dialog/Modal.vue'
 import UiListGroup from '@/components/ui/list/ListGroup.vue'
@@ -229,4 +232,51 @@ it('keeps navigation bar labels on one line', async () => {
   ].map(label => label.getBoundingClientRect())
   expect(long.height).toBe(short.height)
   expect(long.width).toBeLessThanOrEqual(375 / 5)
+})
+
+it.each([300, 516, 900])('keeps the text of an alert readable next to two long actions at %ipx', async (width) => {
+  const root = await mount({
+    render: () => h('div', { style: `inline-size: ${width}px` }, [
+      h(UiAlert, {
+        variant: 'warning',
+        title: 'Export clearance is blocked',
+        message: LONG_WORD,
+        dismissible: true
+      }, {
+        actions: () => [
+          h(UiButton, { text: 'Upload a new certificate' }),
+          h(UiButton, { text: 'Ask the customs broker for help' })
+        ]
+      })
+    ])
+  })
+  expect(box(root, '.alert-title').width).toBeGreaterThan(150)
+  expect(box(root, '.alert-title').height).toBeLessThan(60)
+  expect(box(root, '.alert-actions').right).toBeLessThanOrEqual(box(root, '.alert').right)
+})
+
+it.each([
+  {},
+  { viewTransitionName: 'title' }
+])('breaks a word longer than the page header', async (props) => {
+  const root = await mount({
+    render: () => h('div', { style: 'inline-size: 280px' }, [
+      h(UiHeaderContent, { title: LONG_WORD, ...props })
+    ])
+  })
+  expect(box(root, '.text-title').width).toBeLessThanOrEqual(280)
+  expect(get(root, '.text-title').scrollWidth).toBeLessThanOrEqual(281)
+})
+
+it('keeps equal grid columns equal', async () => {
+  const root = await mount({
+    render: () => h('div', { class: 'd-grid grid-repeat-cols-2', style: 'inline-size: 200px' }, [
+      h('p', LONG_WORD),
+      h('p', 'Short')
+    ])
+  })
+  const [first, second] = [
+    ...root.querySelectorAll('p')
+  ].map(item => item.getBoundingClientRect().width)
+  expect(first).toBeCloseTo(second, 0)
 })

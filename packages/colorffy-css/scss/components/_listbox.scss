@@ -47,10 +47,22 @@
     @supports (position-try-fallbacks: flip-block) {
       &.listbox-popup-anchored {
         position-area: block-end span-inline-end;
-        position-try-fallbacks: flip-block;
+        position-try-fallbacks: flip-block, --cffy-listbox-below, --cffy-listbox-above;
         min-width: anchor-size(width);
       }
     }
+  }
+
+  // Neither side has room for the whole list, so it scrolls in the space left
+  @position-try --cffy-listbox-below {
+    position-area: block-end span-inline-end;
+    min-block-size: 8rem;
+    max-block-size: calc(100% - var(--cffy-space-8));
+  }
+
+  @position-try --cffy-listbox-above {
+    position-area: block-start span-inline-end;
+    max-block-size: calc(100% - var(--cffy-space-8));
   }
 
   // ==========================================================================

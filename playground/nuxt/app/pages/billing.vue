@@ -255,7 +255,7 @@ onMounted(() => {
         <UiCard custom-class="bg-primary text-on-primary h-100" variant="pane" class="shadow-sm">
           <template #body>
             <div class="d-flex flex-column gap-4 text-on-primary">
-              <div class="d-flex justify-content-between align-items-start gap-2">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
                 <div>
                   <p class="overline mb-1 opacity-80">
                     Current plan
@@ -386,7 +386,7 @@ onMounted(() => {
               <UiCard selectable :custom-class="planCardClass(plan)" variant="pane" class="shadow-sm" @click="selectedPlanId = plan.id">
                 <template #body>
                   <div class="d-flex flex-column gap-3">
-                    <div class="d-flex justify-content-between align-items-start gap-2">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
                       <UiInputRadio
                         :id="`plan-${plan.id}`"
                         v-model="selectedPlanId"

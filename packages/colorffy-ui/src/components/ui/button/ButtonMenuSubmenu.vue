@@ -85,6 +85,7 @@ function onMenuKeydown(event: KeyboardEvent): void {
       :placement="placement"
       class="w-100"
       no-auto-focus
+      auto-boundary-max-size
       @apply-show="onMenuShown"
     >
       <button

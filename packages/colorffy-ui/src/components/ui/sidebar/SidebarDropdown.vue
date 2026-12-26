@@ -51,7 +51,7 @@ function toggleDropdown() {
 
 <template>
   <!-- With dropdown -->
-  <VDropdown v-if="interactive" v-model:shown="isShown" class="d-flex flex-grow-1" v-bind="floatingProps" :placement="menuPlacement">
+  <VDropdown v-if="interactive" v-model:shown="isShown" class="d-flex flex-grow-1" v-bind="floatingProps" :placement="menuPlacement" auto-boundary-max-size>
     <!-- Trigger content -->
     <div
       :class="contentClasses"

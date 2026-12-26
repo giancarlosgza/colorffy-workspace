@@ -746,7 +746,7 @@ function onBackdrop(event: PointerEvent): boolean {
 }
 // The bottom sheet is placed by the stylesheet
 function isSheet(): boolean {
-  return typeof matchMedia === 'function' && matchMedia('(width < 600px)').matches
+  return typeof matchMedia === 'function' && matchMedia('(width < 600px), ((width < 992px) and (height < 480px))').matches
 }
 
 /** Watchers */

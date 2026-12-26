@@ -127,7 +127,8 @@
     --_alert-padding-inline: var(--cffy-alert-padding-inline, var(--cffy-space-12));
     --_alert-gap: var(--cffy-alert-gap, var(--cffy-space-8));
     --_alert-stack-gap: var(--cffy-alert-stack-gap, var(--_alert-padding-block));
-    --_alert-columns: 1fr auto;
+    // The text keeps this width before the actions wrap
+    --_alert-columns: minmax(min(14rem, 60%), 1fr) auto;
     --_alert-flex-direction: row;
 
     display: grid;
@@ -165,6 +166,11 @@
       line-height: 1.5;
     }
 
+    // Sized to its content
+    &:where(.alert-snackbar) {
+      --_alert-columns: 1fr auto;
+    }
+
     &:has(i) {
       --_alert-flex-direction: row;
 
@@ -189,6 +195,7 @@
       flex-direction: var(--_alert-flex-direction);
       gap: var(--_alert-gap);
       align-items: center;
+      min-inline-size: 0;
       @include m.text-wrap-pretty;
 
       .alert-title {
@@ -203,6 +210,7 @@
     // Actions column
     .alert-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
       gap: var(--cffy-space-8);
@@ -394,7 +402,7 @@
 
     // Container queries
     @container AlertContainer (width <= 350px) {
-      --_alert-columns: 1fr;
+      --_alert-columns: minmax(0, 1fr);
 
       &:has(i) {
         --_alert-flex-direction: column;
@@ -408,7 +416,7 @@
     }
 
     @container AlertContainer (width <= 450px) {
-      --_alert-columns: 1fr;
+      --_alert-columns: minmax(0, 1fr);
     }
   }
 

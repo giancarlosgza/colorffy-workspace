@@ -256,9 +256,22 @@
     @supports (position-try-fallbacks: flip-block) {
       &.calendar-popup-anchored {
         position-area: block-end span-inline-end;
-        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+        // Browsers may ignore anything after the fifth
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --cffy-calendar-below, --cffy-calendar-above;
       }
     }
+  }
+
+  // Neither side has room for the whole calendar, so it scrolls in the space left
+  @position-try --cffy-calendar-below {
+    position-area: block-end;
+    min-block-size: 12rem;
+    max-block-size: calc(100% - var(--cffy-space-8));
+  }
+
+  @position-try --cffy-calendar-above {
+    position-area: block-start;
+    max-block-size: calc(100% - var(--cffy-space-8));
   }
 
   .calendar-popup-body {
@@ -461,7 +474,7 @@
   }
 
   // Bottom sheet: presets become a row of chips and the months scroll
-  @include m.media-query(600) {
+  @media (width < 600px), ((width < 992px) and (height < 480px)) {
     .calendar-popup,
     .calendar-popup.calendar-popup-anchored {
       position-area: none;
