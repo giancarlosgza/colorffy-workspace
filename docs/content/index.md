@@ -15,7 +15,7 @@ seo:
   target: _blank
   trailing-icon: i-lucide-arrow-right
   ---
-  v3.5.0 — Richer tables, proportional buttons & long content
+  v3.6.0 — Custom alert media, smarter lists & short screens
   :::
 
 #title
