@@ -218,21 +218,23 @@ describe('look', () => {
     expect(['th', 'td'].map(cell => getComputedStyle(get(root, cell)).paddingLeft)).toEqual([padding, padding])
   })
 
-  it.each([
-    [
-      '',
-      [255, 140]
-    ],
-    [
-      '--cffy-table-border-color: rgb(255, 0, 0)',
-      [255, 255]
-    ]
-  ])('softens the lines between rows, not the header line: %s', async (style, alpha) => {
-    const root = await mount(UiDatatable, { columns, items, style })
-    const lines = [
-      ...root.querySelectorAll('tbody tr')
-    ].slice(0, 2).map(row => pixel(getComputedStyle(get(row, 'td')).borderTopColor)[3])
-    expect(lines).toEqual(alpha)
+  it('colors the lines between rows with their own hook, not the header line', async () => {
+    const lines = async (style: string) => {
+      const root = await mount(UiDatatable, { columns, items, style })
+      return [
+        ...root.querySelectorAll('tbody tr')
+      ].slice(0, 2).map(row => pixel(getComputedStyle(get(row, 'td')).borderTopColor))
+    }
+    const [header, row] = await lines('')
+    expect(row).toEqual(header)
+    expect(await lines('--cffy-table-border-color: rgb(255 0 0)')).toEqual([
+      [255, 0, 0, 255],
+      [255, 0, 0, 255]
+    ])
+    expect(await lines('--cffy-table-row-border-color: rgb(255 0 0)')).toEqual([
+      header,
+      [255, 0, 0, 255]
+    ])
   })
 
   it('keeps header titles on one line, unless the column wraps', async () => {

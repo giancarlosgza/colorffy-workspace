@@ -112,7 +112,7 @@
     --_table-color: var(--cffy-table-color, currentColor);
     --_table-border-color: var(--cffy-table-border-color, var(--cffy-outline-surface));
     --_table-border-width: var(--cffy-table-border-width, var(--cffy-border-width-sm));
-    --_table-row-border-color: var(--cffy-table-row-border-color, var(--cffy-table-border-color, color-mix(in oklab, var(--cffy-outline-surface) 55%, transparent)));
+    --_table-row-border-color: var(--cffy-table-row-border-color, var(--_table-border-color));
     --_table-cell-padding-inline: var(--cffy-table-cell-padding-inline, var(--cffy-space-12));
     --_table-cell-padding-block: var(--cffy-table-cell-padding-block, var(--cffy-space-8));
     --_table-header-padding-block: var(--cffy-table-header-padding-block, var(--_table-cell-padding-block));

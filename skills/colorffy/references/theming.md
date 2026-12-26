@@ -202,6 +202,7 @@ Group tokens for surfaces without an outline variant; `transparent` removes the 
 - `--cffy-outline-overlay`: dialogs, popovers, popover menus, dropdowns, listboxes, date popup
 - `--cffy-outline-layout`: sidebar (edge, child line), `bordered` navbar and footer; unset by default, falls back to `--cffy-outline-surface`; rail dividers always use `--cffy-outline-surface`
 - `--cffy-outline-surface`: cards, tables, dividers, lists; `--cffy-outline-button` / `--cffy-outline-text-field`: buttons and fields
+- Defaults are see-through primary (surface and overlay 12%, button 20%, text-field 24%); on a colored background set the token to a contrasting color
 
 A component hook (`--cffy-popover-border-color`) wins over them.
 

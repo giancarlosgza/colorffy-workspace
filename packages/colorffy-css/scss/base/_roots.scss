@@ -83,10 +83,10 @@
     --cffy-surface-accordion: light-dark(var(--cffy-surface-container-low), var(--cffy-surface-container));
 
     /* outline colors */
-    --cffy-outline-button: var(--cffy-surface-a60);
-    --cffy-outline-text-field: var(--cffy-surface-a60);
-    --cffy-outline-surface: light-dark(var(--cffy-surface-a40), var(--cffy-surface-a60));
-    --cffy-outline-overlay: light-dark(var(--cffy-surface-a40), var(--cffy-surface-a60));
+    --cffy-outline-button: color-mix(in oklab, var(--cffy-primary-base) 20%, transparent);
+    --cffy-outline-text-field: color-mix(in oklab, var(--cffy-primary-base) 24%, transparent);
+    --cffy-outline-surface: color-mix(in oklab, var(--cffy-primary-base) 12%, transparent);
+    --cffy-outline-overlay: color-mix(in oklab, var(--cffy-primary-base) 12%, transparent);
     --cffy-overlay-backdrop: rgb(from var(--cffy-black-base-fixed) r g b / 0.5);
 
     /* image filters */
