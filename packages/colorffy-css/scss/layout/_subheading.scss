@@ -3,24 +3,28 @@
   // SUBHEADING LAYOUT COMPONENT
   // ==========================================================================
   .subheading-content {
-    --_subheading-columns: 1fr;
     --_subheading-gap: var(--cffy-subheading-gap, var(--cffy-space-16));
 
-    display: grid;
-    grid-template-columns: var(--_subheading-columns);
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--_subheading-gap);
 
-    // Actions
-    &:has(.subheading-actions) {
-      --_subheading-columns: 1fr auto;
+    // Text
+    & > :first-child {
+      flex: 1 1 8rem;
+      min-inline-size: 0;
+
+      &:empty {
+        flex-basis: 0;
+      }
     }
 
+    // Actions
     & .subheading-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-end;
       gap: var(--cffy-subheading-actions-gap, var(--cffy-space-8));
     }
   }

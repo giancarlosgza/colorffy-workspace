@@ -113,6 +113,7 @@ const projectNotes: Record<string, ProjectNotes> = {
 }
 const activeTab = ref('overview')
 const briefOpen = ref(true)
+const hideDone = ref(false)
 const statusOverrides = ref<Record<string, ProjectStatus>>({})
 const taskOverrides = ref<Record<string, TaskStatus>>({})
 const localEvents = ref<ITimelineItem[]>([])
@@ -157,7 +158,7 @@ const taskGroups = computed(() => TASK_ORDER
     status: key,
     items: projectTasks.value.filter(task => task.status === key)
   }))
-  .filter(group => group.items.length > 0))
+  .filter(group => group.items.length > 0 && !(hideDone.value && group.status === 'done')))
 const openTasks = computed(() => projectTasks.value.filter(task => task.status !== 'done').length)
 const tasksDone = computed(() => {
   const current = project.value
@@ -466,11 +467,15 @@ function onFileSelected(file: File | null) {
 function downloadFile(file: FileItem) {
   notify('Download started', `${file.name} · ${file.size}`, 'info')
 }
+function downloadAllFiles() {
+  notify('Download started', `${fileList.value.length} files from ${project.value?.name}, in one ZIP.`, 'info')
+}
 
 /** Watchers */
 watch(() => route.params.id, () => {
   activeTab.value = 'overview'
   briefOpen.value = true
+  hideDone.value = false
   localEvents.value = []
 })
 </script>
@@ -676,9 +681,21 @@ watch(() => route.params.id, () => {
 
       <!-- Tasks -->
       <section v-show="activeTab === 'tasks'" id="project-panel-tasks" role="tabpanel" aria-labelledby="tab-tasks">
+        <UiSubheadingContent v-if="projectTasks.length" as="h2" :title="`${openTasks} open ${openTasks === 1 ? 'task' : 'tasks'}`">
+          <template v-if="openTasks < projectTasks.length" #actions>
+            <UiButton :text="hideDone ? 'Show done' : 'Hide done'" variant="text" size="sm" @click="hideDone = !hideDone" />
+          </template>
+        </UiSubheadingContent>
+
         <UiCard v-if="!taskGroups.length" variant="pane" class="shadow-sm">
           <template #body>
             <UiEmpty
+              v-if="projectTasks.length"
+              title="Every task is done"
+              subtitle="Show the done tasks to look back at them."
+            />
+            <UiEmpty
+              v-else
               title="No tasks yet"
               :subtitle="`Tasks you add to ${project.name} show up here, grouped by status.`"
             />
@@ -735,12 +752,15 @@ watch(() => route.params.id, () => {
           @update:model-value="onFileSelected"
         />
 
-        <div class="d-flex align-items-center justify-content-between mb-2">
-          <p class="subtitle-1 fw-700 mb-0">
-            Shared files
-          </p>
-          <span class="subtitle-2 text-muted">{{ fileList.length }} files</span>
-        </div>
+        <UiSubheadingContent as="h2" title="Shared files" :subtitle="`${fileList.length} files that everyone on ${project.name} can open.`">
+          <template #actions>
+            <UiButton text="Download all" variant="tonal" color="primary" @click="downloadAllFiles">
+              <template #icon>
+                <UiIconMaterial icon-code="&#xf090;" />
+              </template>
+            </UiButton>
+          </template>
+        </UiSubheadingContent>
         <UiListGroup>
           <TransitionGroup name="list">
             <UiListItem

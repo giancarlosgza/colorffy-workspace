@@ -126,6 +126,18 @@ function cancelShipment(): void {
       />
     </div>
 
+    <UiSubheadingContent
+      id="subheading"
+      as="h2"
+      title="Documents, people and activity for the whole shipment"
+      subtitle="48 documents in 6 languages, shared with 1,204 people in Valencia, Rotterdam and Thessaloniki."
+    >
+      <template #actions>
+        <UiButton text="Request a missing document" variant="outline" size="sm" />
+        <UiButton text="Approve every document" variant="tonal" size="sm" />
+      </template>
+    </UiSubheadingContent>
+
     <div class="d-grid grid-repeat-cols-1 grid-repeat-cols-xl-2 gap-3 align-items-start">
       <!-- Documents -->
       <UiCard id="list" title="Customs documents that need your approval before the vessel leaves" variant="pane" class="shadow-sm">

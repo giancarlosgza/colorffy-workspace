@@ -151,7 +151,7 @@ Section subheading with an optional description.
 - `gutter` ('none' | 'sm' | 'md', default: 'md') - Space below the block; the title-to-description gap is fixed
 - `customClass` (string | string[] | object) - Extra classes on the wrapper
 
-**Slots:** `actions` - badge or control beside the subheading
+**Slots:** `actions` - badge or buttons beside the subheading; they move below it when the text would get under 8rem
 
 ### UiPaneContent
 Content pane: a `<section class="pane-content">` inside a `.row > .col-md-12` wrapper.

@@ -330,6 +330,29 @@
     }
   }
 
+  // Here and not in the subheading layout: that layer can't override the text margins
+  .subheading-content:has(.text-subheading):has(.subheading-actions) {
+    --_subheading-gutter: var(--cffy-space-16);
+
+    padding-block-end: var(--_subheading-gutter);
+
+    &:has(.subheading-m0) {
+      --_subheading-gutter: 0px;
+    }
+
+    &:has(.subheading-m1) {
+      --_subheading-gutter: var(--cffy-space-4);
+    }
+
+    > :first-child > :last-child {
+      margin-block-end: 0;
+    }
+
+    .subheading-actions {
+      margin-block: calc(min(var(--_subheading-gutter), var(--cffy-space-4)) * -1);
+    }
+  }
+
   .text-title-description {
     display: inline-block;
     font-size: var(--cffy-fs-base);
