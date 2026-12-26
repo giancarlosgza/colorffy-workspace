@@ -7,6 +7,7 @@ import UiBadge from '@/components/ui/badge/Badge.vue'
 import UiButton from '@/components/ui/button/Button.vue'
 import UiChip from '@/components/ui/chip/Chip.vue'
 import UiModal from '@/components/ui/dialog/Modal.vue'
+import UiIconSvg from '@/components/ui/icon/Svg.vue'
 import UiListGroup from '@/components/ui/list/ListGroup.vue'
 import UiListItem from '@/components/ui/list/ListItem.vue'
 import UiNavbar from '@/components/ui/navbar/Navbar.vue'
@@ -232,6 +233,75 @@ it('keeps navigation bar labels on one line', async () => {
   ].map(label => label.getBoundingClientRect())
   expect(long.height).toBe(short.height)
   expect(long.width).toBeLessThanOrEqual(375 / 5)
+})
+
+it('moves wide list actions below the text instead of squeezing it', async () => {
+  const root = await mount({
+    render: () => h('div', { style: 'inline-size: 262px' }, [
+      h(UiListGroup, null, () => h(UiListItem, { title: 'Review onboarding prototype', hasActions: true }, {
+        'list-action': () => h(UiBadge, { text: 'Waiting for the customer' })
+      }))
+    ])
+  })
+  expect(box(root, '.list-item').width).toBeGreaterThan(200)
+  expect(box(root, '.list-item-actions').top).toBeGreaterThanOrEqual(box(root, '.list-item').bottom)
+  expect(box(root, '.list-item-actions').right).toBeLessThanOrEqual(box(root, '.list-group').right)
+})
+
+it.each(['icon', 'image'])('lines the moved list actions up with the text, media: %s', async (media) => {
+  const root = await mount({
+    render: () => h('div', { style: 'inline-size: 314px' }, [
+      h(UiListGroup, { size: 'md' }, () => h(UiListItem, {
+        title: 'Google',
+        text: 'You can sign in with your Google account.',
+        hasActions: true,
+        icon: media === 'icon'
+          ? '&#xe88a;'
+          : undefined,
+        imageUrl: media === 'image'
+          ? 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
+          : undefined
+      }, {
+        'list-action': () => [
+          h(UiButton, { text: 'Connected' }),
+          h(UiButton, { text: 'Disconnect' })
+        ]
+      }))
+    ])
+  })
+  expect(box(root, '.list-item-actions').top).toBeGreaterThanOrEqual(box(root, '.list-item').bottom)
+  expect(box(root, '.list-item-actions .btn').left).toBeCloseTo(box(root, '.subtitle-1').left, 0)
+})
+
+it('gives a font icon and an SVG icon the same box in a list', async () => {
+  const root = await mount(UiListGroup, { size: 'md' }, {
+    default: () => [
+      h(UiListItem, { title: 'Font', icon: '&#xe88a;' }),
+      h(UiListItem, { title: 'SVG' }, {
+        media: () => h('span', { class: 'list-item-icon-wrapper' }, [
+          h(UiIconSvg, { content: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" /></svg>', size: 'xs' })
+        ])
+      })
+    ]
+  })
+  const [font, svg] = [
+    ...root.querySelectorAll('.list-item-icon-wrapper')
+  ].map(item => item.getBoundingClientRect())
+  expect(svg.width).toBeCloseTo(font.width, 0)
+  expect(svg.height).toBeCloseTo(font.height, 0)
+  const icon = box(root, '.icon-svg svg')
+  expect(icon.left + icon.width / 2).toBeCloseTo(svg.left + svg.width / 2, 0)
+})
+
+it('keeps short list actions beside the text', async () => {
+  const root = await mount({
+    render: () => h('div', { style: 'inline-size: 262px' }, [
+      h(UiListGroup, null, () => h(UiListItem, { title: 'Review onboarding prototype', hasActions: true }, {
+        'list-action': () => h(UiBadge, { text: 'High' })
+      }))
+    ])
+  })
+  expect(box(root, '.list-item-actions').left).toBeGreaterThanOrEqual(box(root, '.list-item').right)
 })
 
 it.each([300, 516, 900])('keeps the text of an alert readable next to two long actions at %ipx', async (width) => {

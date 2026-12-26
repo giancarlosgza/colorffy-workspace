@@ -59,8 +59,16 @@
 
     & > .list-group-item {
       --_list-state: 0%;
+      --_list-item-gap: var(--cffy-list-item-gap, var(--cffy-space-14));
+      --_list-item-padding: var(--cffy-list-item-padding, var(--cffy-space-8));
+      --_list-icon-padding: var(--cffy-list-icon-padding, calc(var(--cffy-space-20) / 2));
+      --_list-icon-size: var(--cffy-list-icon-size, var(--cffy-fs-lg));
+      --_list-image-size: var(--cffy-list-image-size, 2.75rem);
+      // Where the actions start once they move below the text: at the end after custom media
+      --_list-actions-indent: 100%;
 
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       width: 100%;
@@ -85,12 +93,6 @@
 
       // Item
       & > .list-item {
-        --_list-item-gap: var(--cffy-list-item-gap, var(--cffy-space-14));
-        --_list-item-padding: var(--cffy-list-item-padding, var(--cffy-space-8));
-        --_list-icon-padding: var(--cffy-list-icon-padding, calc(var(--cffy-space-20) / 2));
-        --_list-icon-size: var(--cffy-list-icon-size, var(--cffy-fs-lg));
-        --_list-image-size: var(--cffy-list-image-size, 2.75rem);
-
         display: flex;
         flex-wrap: nowrap;
         align-items: center;
@@ -130,6 +132,8 @@
 
         // Icon
         & .list-item-icon-wrapper {
+          display: grid;
+          place-items: center;
           flex-shrink: 0;
           border-radius: var(--cffy-list-icon-radius, min(var(--cffy-radius-md), var(--cffy-shape-container)));
           padding: var(--_list-icon-padding);
@@ -137,8 +141,16 @@
           background-color: var(--_list-icon-bg-color);
 
           & i {
+            justify-content: center;
+            min-inline-size: 1em;
+            line-height: 1;
             font-size: var(--_list-icon-size);
             color: var(--_list-icon-color);
+          }
+
+          // Takes the space of a font icon, so every box has the same size
+          & > .icon-svg {
+            margin: max((var(--_list-icon-size) - var(--_icon-svg-size)) / 2, var(--_list-icon-padding) * -1);
           }
         }
 
@@ -195,10 +207,44 @@
 
       & > .list-item-actions {
         display: flex;
-        flex-shrink: 0;
+        flex: 1 1 auto;
+        flex-wrap: wrap;
         align-items: center;
         gap: var(--cffy-space-8);
+        min-inline-size: 0;
+        padding-block: var(--cffy-space-4);
         padding-right: var(--cffy-space-16);
+
+        // Only has room to grow when the actions are on their own line
+        &::before {
+          content: '';
+          flex: 1 0 0;
+          max-inline-size: var(--_list-actions-indent);
+          margin-inline-end: calc(var(--cffy-space-8) * -1);
+        }
+      }
+
+      // The actions move below the text when it would be narrower than this
+      &:has(> .list-item-actions) > .list-item {
+        flex-grow: 999;
+        min-width: auto;
+        max-inline-size: 100%;
+
+        > :last-child:not(.list-item-icon-wrapper, .list-item-image) {
+          min-inline-size: 8rem;
+        }
+      }
+
+      &:has(> .list-item > :only-child) {
+        --_list-actions-indent: var(--_list-item-padding);
+      }
+
+      &:has(> .list-item > .list-item-icon-wrapper) {
+        --_list-actions-indent: calc(var(--_list-item-padding) + var(--_list-icon-size) + var(--_list-icon-padding) * 2 + var(--_list-item-gap));
+      }
+
+      &:has(> .list-item > .list-item-image) {
+        --_list-actions-indent: calc(var(--_list-item-padding) + var(--_list-image-size) + var(--_list-item-gap));
       }
     }
 
@@ -213,25 +259,21 @@
     // ==========================================================================
     &.list-group-sm {
       > .list-group-item {
-        & > .list-item {
-          --_list-item-gap: var(--cffy-space-6);
-          --_list-item-padding: var(--cffy-space-4);
-          --_list-icon-padding: var(--cffy-space-6);
-          --_list-icon-size: var(--cffy-fs-sm);
-          --_list-image-size: 1.75rem;
-        }
+        --_list-item-gap: var(--cffy-space-6);
+        --_list-item-padding: var(--cffy-space-4);
+        --_list-icon-padding: var(--cffy-space-6);
+        --_list-icon-size: var(--cffy-fs-sm);
+        --_list-image-size: 1.75rem;
       }
     }
 
     &.list-group-md {
       > .list-group-item {
-        & > .list-item {
-          --_list-item-gap: calc(var(--cffy-space-20) / 2);
-          --_list-item-padding: var(--cffy-space-6);
-          --_list-icon-padding: var(--cffy-space-8);
-          --_list-icon-size: var(--cffy-fs-base);
-          --_list-image-size: 2.25rem;
-        }
+        --_list-item-gap: calc(var(--cffy-space-20) / 2);
+        --_list-item-padding: var(--cffy-space-6);
+        --_list-icon-padding: var(--cffy-space-8);
+        --_list-icon-size: var(--cffy-fs-base);
+        --_list-image-size: 2.25rem;
       }
     }
 
