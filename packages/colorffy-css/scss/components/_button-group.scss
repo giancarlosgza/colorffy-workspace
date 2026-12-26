@@ -256,7 +256,7 @@
 
         aspect-ratio: 1;
 
-        & span {
+        > span:not(.icon-spinner-stack) {
           display: none;
         }
       }
@@ -272,9 +272,10 @@
     }
   }
 
-  @include m.media-query(768) {
+  // A header in a .container hides its narrow actions at this width
+  @include m.media-query(992) {
     .fab-mobile {
-      display: inline-flex;
+      display: inline-grid;
     }
   }
 }

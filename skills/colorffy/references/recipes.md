@@ -142,7 +142,7 @@ Full screens assembled from Colorffy components, taken from Orbit, the project-m
 - Task checkbox goes in `UiListItem #media` with `label` = task title and `hide-label`; confirm toggles with the shared toast.
 - Card headers: `UiSubheadingContent as="h2" gutter="none"` with at most one `text` "All …" link in `#actions`. Layout: `col-lg-7` + `col-lg-5`, both `custom-class="h-100"`; activity full width below.
 - Skeleton loading: one `role="status"` wrapper with `aria-label`; silence each `UiBaseSkeleton` (`role=""`, `aria-label=""`, `aria-live="off"`).
-- `hide-actions-when-narrow` on the header pairs with a `btn-fab fab-mobile` FAB (shows only below 768px) in `UiButtonFabGroup`; give it `aria-label` + `aria-expanded`.
+- `hide-actions-when-narrow` on the header pairs with a `btn-fab fab-mobile` FAB (shows only below 992px) in `UiButtonFabGroup`; give it `aria-label` + `aria-expanded`.
 - Progress `bar-class`: `bg-warning` at risk, `bg-danger` off track; percentages `tabular-numbers`.
 
 ## Collection index
