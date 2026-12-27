@@ -94,4 +94,18 @@ describe('subheading actions', () => {
     })
     expect(height(root)).toBe(get(root, '.subheading-actions').getBoundingClientRect().height)
   })
+
+  it('only clear the space below the last text', async () => {
+    const root = document.createElement('div')
+    root.innerHTML = `<div class="subheading-content">
+      <div><h3 class="text-subheading">Title</h3><p>One</p><p>Two</p></div>
+      <div class="subheading-actions"><div><h4 class="text-subheading">Inside</h4><p>Text</p></div></div>
+    </div>`
+    document.body.append(root)
+    const margins = [
+      ...root.querySelectorAll('h3, h4, p')
+    ].map(text => getComputedStyle(text).marginBottom)
+    root.remove()
+    expect(margins).toEqual(['8px', '16px', '0px', '8px', '16px'])
+  })
 })

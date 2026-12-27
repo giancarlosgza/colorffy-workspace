@@ -447,14 +447,16 @@
 
               // A link without an icon shows its first letter
               > span:first-child:not(:has(+ i)) {
+                --_sidebar-letter-size: var(--_sidebar-item-font-size);
+
                 inline-size: 1rem;
                 font-size: 0;
                 letter-spacing: 0;
                 text-align: center;
+              }
 
-                &::first-letter {
-                  font-size: var(--_sidebar-item-font-size);
-                }
+              > span:first-child::first-letter {
+                font-size: var(--_sidebar-letter-size, inherit);
               }
 
               // The arrow takes the icon column

@@ -66,6 +66,7 @@
       --_list-image-size: var(--cffy-list-image-size, 2.75rem);
       // Where the actions start once they move below the text: at the end after custom media
       --_list-actions-indent: 100%;
+      --_list-text-min-size: 0;
 
       display: flex;
       flex-wrap: wrap;
@@ -105,6 +106,10 @@
         > :not(.list-item-icon-wrapper, .list-item-image) {
           min-inline-size: 0;
           overflow-wrap: anywhere;
+        }
+
+        > :last-child:not(.list-item-icon-wrapper, .list-item-image) {
+          min-inline-size: var(--_list-text-min-size);
         }
 
         // Text
@@ -225,13 +230,13 @@
       }
 
       // The actions move below the text when it would be narrower than this
-      &:has(> .list-item-actions) > .list-item {
-        flex-grow: 999;
-        min-width: auto;
-        max-inline-size: 100%;
+      &:has(> .list-item-actions) {
+        --_list-text-min-size: 8rem;
 
-        > :last-child:not(.list-item-icon-wrapper, .list-item-image) {
-          min-inline-size: 8rem;
+        > .list-item {
+          flex-grow: 999;
+          min-width: auto;
+          max-inline-size: 100%;
         }
       }
 
