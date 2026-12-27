@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { h } from 'vue'
+import UiAccordion from '@/components/ui/accordion/Accordion.vue'
 import UiAccordionGroup from '@/components/ui/accordion/AccordionGroup.vue'
 import UiBadge from '@/components/ui/badge/Badge.vue'
 import UiButtonToggleGroup from '@/components/ui/button/ButtonToggleGroup.vue'
 import UiIconSvg from '@/components/ui/icon/Svg.vue'
 import UiIconTile from '@/components/ui/icon/Tile.vue'
+import UiListGroup from '@/components/ui/list/ListGroup.vue'
+import UiListItem from '@/components/ui/list/ListItem.vue'
 import UiTabs from '@/components/ui/navigation/Tabs.vue'
 import { get, mount } from './mount'
 
@@ -149,6 +152,26 @@ describe('tabs and accordion', () => {
     const current = await mount(UiAccordionGroup, { variant: 'transparent' })
     expect(get(current, '.accordion-group').className).toBe(get(old, '.accordion-group').className)
   })
+
+  it.each([1, 2, 3])('squares every corner of %i accordions', async (count) => {
+    const root = await mount(UiAccordionGroup, { shape: 'square' }, {
+      default: () => Array.from({ length: count }, () => h(UiAccordion, { title: 'Question' }))
+    })
+    const corners = [
+      ...root.querySelectorAll('.accordion, .accordion-header')
+    ].map(item => getComputedStyle(item).borderRadius)
+    expect(corners).toEqual(Array.from({ length: count * 2 }).fill('0px'))
+  })
+})
+
+it.each([1, 2, 3])('squares every corner of a flush list with %i items', async (count) => {
+  const root = await mount(UiListGroup, { variant: 'flush' }, {
+    default: () => Array.from({ length: count }, () => h(UiListItem, { title: 'Item' }))
+  })
+  const corners = [
+    ...root.querySelectorAll('.list-group-item, .list-item')
+  ].map(item => getComputedStyle(item).borderRadius)
+  expect(corners).toEqual(Array.from({ length: count * 2 }).fill('0px'))
 })
 
 describe('icon tile', () => {

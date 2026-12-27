@@ -182,7 +182,7 @@
       }
     }
 
-    &:not(:has(> .accordion:nth-child(2))) {
+    &:where(:not(:has(> .accordion:nth-child(2)))) {
       > .accordion:nth-child(1) {
         --_accordion-radius: var(--cffy-accordion-radius, var(--cffy-shape-container));
       }
