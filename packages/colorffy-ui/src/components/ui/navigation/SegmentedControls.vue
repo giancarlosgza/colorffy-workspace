@@ -108,6 +108,7 @@ watch(() => props.activeTab, (newVal) => {
         <button
           :id="`${idPrefix}-${tab.id}`"
           :ref="(el) => setTabButton(el, tabIndex)"
+          type="button"
           class="segmented-control-link"
           :role="isRadio ? 'radio' : 'tab'"
           :class="{ active: isActiveTab(tab), disabled: tab.disabled }"
